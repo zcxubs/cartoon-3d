@@ -1,0 +1,9 @@
+node_modules
+engine/out/
+engine/frames/
+engine/assets/rigs/
+engine/film/*.ttf
+engine/film/*.otf
+out/
+*.mp4
+*.wav

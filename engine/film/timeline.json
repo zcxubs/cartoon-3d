@@ -1,0 +1,65 @@
+{
+  "duration": 15.0,
+  "cues": {
+    "paper_throw": 0.9,
+    "paper_hit": 1.55,
+    "guru_turn": 2.7,
+    "board_tap1": 3.15,
+    "board_tap2": 3.6,
+    "freeze": 4.8,
+    "budi_book": 4.3,
+    "call_budi": 5.7,
+    "gulp": 7.0,
+    "chair_scrape": 7.15,
+    "walk_start": 8.1,
+    "walk_end": 11.7,
+    "chalk_start": 11.9,
+    "chalk_end": 13.15,
+    "boom": 13.3,
+    "laugh_start": 13.45
+  },
+  "subs": [
+    {
+      "t0": 0.35,
+      "t1": 2.55,
+      "who": "narasi",
+      "text": "Jam terakhir. Pelajaran Matematika."
+    },
+    {
+      "t0": 3.05,
+      "t1": 4.75,
+      "who": "Bu Guru",
+      "text": "Nomor lima. Siapa yang mau maju?"
+    },
+    {
+      "t0": 5.7,
+      "t1": 6.55,
+      "who": "Bu Guru",
+      "text": "Budi."
+    },
+    {
+      "t0": 6.8,
+      "t1": 7.75,
+      "who": "Budi",
+      "text": "S-saya, Bu...?"
+    },
+    {
+      "t0": 7.8,
+      "t1": 8.95,
+      "who": "Bu Guru",
+      "text": "Iya. Kamu. Maju."
+    },
+    {
+      "t0": 9.2,
+      "t1": 11.5,
+      "who": "narasi",
+      "text": "(3 meter terasa seperti 3 kilometer)"
+    },
+    {
+      "t0": 14.25,
+      "t1": 15.0,
+      "who": "Budi",
+      "text": "Laper, Bu."
+    }
+  ]
+}

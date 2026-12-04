@@ -1,0 +1,120 @@
+name: Render video
+
+# Dijalankan manual: tab Actions -> "Render video" -> Run workflow.
+#  - mode "preview": render beberapa still saja (±1 menit) untuk cek tampilan, hasilnya contact sheet JPG.
+#  - mode "video"  : render semua frame paralel di beberapa job (shard), lalu rangkai + SFX jadi MP4.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "preview = beberapa still saja, video = render penuh"
+        type: choice
+        options: [preview, video]
+        default: preview
+      width:
+        description: Lebar (px)
+        default: "1080"
+      height:
+        description: Tinggi (px)
+        default: "1920"
+      fps:
+        description: FPS
+        default: "30"
+      ao:
+        description: Ambient occlusion (lebih bagus, ±2x lebih lambat)
+        type: boolean
+        default: false
+
+env:
+  CHROME: /usr/bin/google-chrome
+  SHARDS: 6
+
+jobs:
+  preview:
+    if: inputs.mode == 'preview'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+      - run: npm ci
+        working-directory: engine
+      - run: bash scripts/fetch-assets.sh
+      - name: Render stills
+        working-directory: engine
+        env:
+          XQ: ${{ inputs.ao && '&ao=1' || '' }}
+        run: node render-classroom.cjs out/still.mp4 540 960 30 0.8 3.4 5.9 7.6 9.6 11.2 12.6 13.5 14.0 14.8
+      - name: Contact sheet
+        working-directory: engine/out
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+          montage still-*.jpg -tile 5x2 -geometry 270x480+4+4 -background '#161616' sheet.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview
+          path: |
+            engine/out/sheet.jpg
+            engine/out/still-*.jpg
+          retention-days: 7
+
+  render:
+    if: inputs.mode == 'video'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+      - run: npm ci
+        working-directory: engine
+      - run: bash scripts/fetch-assets.sh
+      - name: Render frames (shard ${{ matrix.shard }} dari ${{ env.SHARDS }})
+        working-directory: engine
+        env:
+          SHARD_INDEX: ${{ matrix.shard }}
+          SHARD_COUNT: ${{ env.SHARDS }}
+          FRAMES_DIR: out/frames
+          XQ: ${{ inputs.ao && '&ao=1' || '' }}
+        run: node render-classroom.cjs out/x.mp4 ${{ inputs.width }} ${{ inputs.height }} ${{ inputs.fps }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.shard }}
+          path: engine/out/frames
+          retention-days: 1
+
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: frames
+      - name: Install ffmpeg + python deps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install --quiet numpy scipy
+      - name: Assemble video (frames + SFX)
+        run: bash scripts/assemble.sh frames ${{ inputs.fps }} out/budi-maju-ke-depan.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: budi-maju-ke-depan
+          path: |
+            out/budi-maju-ke-depan.mp4
+            out/sfx.wav
+          retention-days: 14
