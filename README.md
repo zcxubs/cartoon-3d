@@ -52,3 +52,13 @@ Butuh Google Chrome/Chromium (`CHROME=/path/ke/chrome` jika tidak di lokasi stan
 ## Sumber kode
 
 `engine/stickrig.js` dan `engine/post.js` berasal dari [thuann-vn/claude-3d-animated-shorts](https://github.com/thuann-vn/claude-3d-animated-shorts) (MIT, lihat `LICENSE`). Skit kelas, set, SFX, dan workflow render ditulis khusus untuk repo ini.
+
+## Video 2: "Perang Dunia I" (edukasi, 1:49)
+
+Peta 3D (negara diekstrusi dari world-atlas), orang-orang anonim, narasi ElevenLabs + subtitle per kata + SFX tipis. 720x1280, 30 fps.
+
+- Render: Actions -> **Render Perang Dunia I** -> `preview` (contact sheet) atau `video` (8 shard paralel, hasil artifact `perang-dunia-1`).
+- Suara: `assets/audio/ww1-voice.mp3`; naskah per kalimat: `engine/film/ww1-script.txt`.
+- Sinkron suara-naskah: `python3 tools/align_audio.py assets/audio/ww1-voice.mp3 engine/film/ww1-script.txt engine/film/ww1-timeline.json`.
+- Cue visual/SFX: `engine/film/ww1-cues.json`. Adegan: `engine/ww1.js`. SFX: `tools/make_sfx_ww1.py` (volume lewat input `sfx_volume`, 0 = tanpa SFX).
+- Catatan: batas negara di peta adalah negara modern (aproksimasi, bukan batas 1914).
