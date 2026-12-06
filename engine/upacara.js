@@ -190,7 +190,16 @@ function person(c, t, x, z, ry, act = 'stand', o = {}) {
     case 'fan': idle(c, t); arm(c, 'Right', Lw(c, -0.2, 1.1 + 0.06 * s, 0.35 + 0.05 * Math.cos(t * 9)), dirW(c, -0.7, -0.4, 0)); mood = 'sleep'; break;
     case 'point': idle(c, t); arm(c, 'Right', Lw(c, -0.16, 1.18, 0.82), dirW(c, -0.7, -0.5, 0)); mood = o.mood || 'proud'; break;
     case 'wave': idle(c, t); arm(c, 'Right', Lw(c, -0.32, 1.45 + 0.12 * s, 0.08), dirW(c, -0.8, 0, -0.2)); break;
-    case 'run': walkClip(o.sp || 2.3); spine(c, 0, 0.2); hips(c, 0.02 * Math.abs(s)); mood = o.mood || 'wide'; break;
+    case 'run': {   // real run cycle: airborne phase, knee lift, pumping bent arms, forward lean
+      const p = (t * (o.cad || 1.7) + c.phase) * Math.PI * 2, A = 0.42, H = 0.5;
+      idle(c, 0); spine(c, 0.12 * Math.sin(p), 0.42); hips(c, 0.1 * Math.abs(Math.sin(p)) - 0.1, 0.1); headTurn(c, 0.05 * Math.sin(p), -0.12);
+      for (const [side, sg, off] of [['Left', 1, 0], ['Right', -1, Math.PI]]) {
+        const ph = p + off, fz = A * Math.sin(ph), fy = 0.04 + H * Math.max(0, Math.cos(ph)) ** 1.2;
+        leg(c, side, Lw(c, sg * 0.1, fy, fz), dirW(c, 0, 0.3, 1));
+        const aph = ph + Math.PI, hz = 0.45 * Math.sin(aph) + 0.2, hy = 1.0 + 0.22 * Math.sin(aph);
+        arm(c, side, Lw(c, sg * 0.26, hy, hz), dirW(c, sg * 0.5, -0.3, -0.9));
+      }
+      mood = o.mood || 'wide'; } break;
     case 'walk': walkClip(o.sp || 1.0); mood = o.mood || 'calm'; break;
     case 'limp': walkClip(o.sp || 0.7); spine(c, 0, 0.3); headTurn(c, 0, 0.4); mood = 'sleep'; break;
     case 'pant': idle(c, t); spine(c, 0, 0.55 + 0.05 * s); hips(c, -0.15, 0.06); arm(c, 'Left', Lw(c, 0.17, 0.62, 0.3), dirW(c, 0.5, -0.3, 0.3)); arm(c, 'Right', Lw(c, -0.17, 0.62, 0.3), dirW(c, -0.5, -0.3, 0.3)); headTurn(c, 0, -0.2); mood = 'palet'; break;
@@ -552,7 +561,19 @@ function frame(t) {
   drawTitle(t); drawSubs(t); drawEnd(t);
   return out2.toDataURL('image/jpeg', 0.93);
 }
-if (Q.get('lineup') === '1') {
+if (Q.get('runlab') === '1') {
+  const Rk = CAST.raka; const bg = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: '#cfd6de', roughness: 1 })); bg.rotation.x = -Math.PI / 2; bg.receiveShadow = true; scene.add(bg);
+  window.frame = k => {   // k = phase index 0..7 of one cycle
+    scene.children.forEach(o => { if (!o.isLight && o !== bg && o !== Rk.root) o.visible = false; }); ALL.forEach(c => c.root.visible = false);
+    const t = (k / 8) / 1.7;
+    person(Rk, t - Rk.phase / 1.7, 0, 0, Math.PI / 2 * 0 + 0, 'run', { cad: 1.7 }); Rk.root.rotation.y = 0; Rk.root.updateMatrixWorld(true); SR.updateLimbs(Rk);
+    scene.background.set('#dfe7ef'); scene.fog = null; look(V(-8, 0.9, 0), V(0, 0.82, 0), 15); focus = V(0, 1, 0);
+    hemi.intensity = 1.1; sun.intensity = 2.4; U.uSat.value = 1.1; U.uVig.value = 0.1; renderer.toneMappingExposure = 0.85; dof(0); post.bokeh.enabled = false;
+    sun.target.position.set(0, 1, 0); sun.position.set(-3, 8, -6); const sc = sun.shadow.camera; sc.left = sc.bottom = -4; sc.right = sc.top = 4; sc.near = 1; sc.far = 40; sc.updateProjectionMatrix();
+    U.uTime.value = 0.3; post.render(); og.clearRect(0, 0, WW, HH); og.drawImage(canvas, 0, 0); return out2.toDataURL('image/jpeg', 0.95);
+  };
+  window.DUR = 3; window.ready = true;
+} else if (Q.get('lineup') === '1') {
   const pack = (c, col, col2 = '#1e4378') => { const g = new THREE.Group(); bx(g, 0.42, 0.55, 0.22, col, 0, 0, 0); bx(g, 0.34, 0.2, 0.06, col2, 0, -0.12, 0.13, { ink: false }); g.position.set(0, 1.0, -0.3); c.root.add(g); return g; };
   const L = window.LINEUP = [];
   const add = (name, c, bag) => { if (bag) pack(c, bag); L.push([name, c]); };
