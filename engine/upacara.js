@@ -619,7 +619,7 @@ if (Q.get('runlab') === '1') {
     if (o.porch) {
       const pw = 14, pz = fz + 3.8;
       bx(b, pw, H + 1.2, 4.2, '#efe3c6', 0, (H + 1.2) / 2, pz - 0.2, { ink: false });
-      const prm = new THREE.Mesh(roofGeo(pw + 1.2, 6.4, 3.4), fm('#b4533a')); prm.position.set(0, H + 1.35, pz - 0.2); prm.castShadow = true; b.add(prm); prm.rotation.y = Math.PI / 2; prm.scale.set(0.66, 1, 1.0);
+      const prm = new THREE.Mesh(roofGeo(pw + 1.4, 6.0, 2.6), fm('#b4533a')); prm.position.set(0, H + 1.2, pz - 0.2); prm.castShadow = true; b.add(prm); bx(b, pw + 1.4, 0.3, 6.0, '#9a4630', 0, H + 1.1, pz - 0.2, { ink: false });
       plane(b, 11, 1.7, sTex('SMA HARAPAN BANGSA', '#1f4e8c', '#fff', 1100, 170, 96), 0, H - 1.3, pz + 1.92);
       plane(b, 6, 1.0, sTex('SELAMAT DATANG DI SEKOLAH KAMI', '#f2c230', '#222', 1200, 160, 70), 0, 4.7, pz + 1.93);
       const cl = new THREE.Mesh(new THREE.CircleGeometry(0.85, 28), new THREE.MeshBasicMaterial({ color: '#fbfbf5' })); cl.position.set(0, H + 0.8, pz + 1.93); b.add(cl); tor(b, 0.85, 0.07, '#2a2a30', 0, H + 0.8, pz + 1.94); bx(b, 0.06, 0.55, 0.04, '#222', 0, H + 0.95, pz + 1.97, { ink: false }); bx(b, 0.4, 0.06, 0.04, '#222', 0.18, H + 0.8, pz + 1.97, { ink: false });
@@ -717,7 +717,6 @@ if (Q.get('runlab') === '1') {
   bx(S, 14, 0.14, 400, ASPH, 66, -0.04, 0, { ink: false }); bx(S, 4, 0.12, 400, SIDEW, 57, -0.05, 0, { ink: false }); bx(S, 4, 0.12, 400, SIDEW, 75, -0.05, 0, { ink: false });  // side roads
   bx(S, 14, 0.14, 400, ASPH, -66, -0.04, 0, { ink: false }); bx(S, 4, 0.12, 400, SIDEW, -57, -0.05, 0, { ink: false }); bx(S, 4, 0.12, 400, SIDEW, -75, -0.05, 0, { ink: false });
   for (let i = -24; i <= 24; i++) { bx(S, 0.22, 0.02, 2.6, '#ece7d4', 66, 0.04, i * 8, { ink: false }); bx(S, 0.22, 0.02, 2.6, '#ece7d4', -66, 0.04, i * 8, { ink: false }); }
-  for (let i = 0; i < 6; i++) bx(S, 3.4, 0.03, 0.5, '#ece7d4', -3 + i * 1.1, 0.05, 45, { ink: false }); // zebra cross at gate
   for (let i = 0; i < 7; i++) bx(S, 0.5, 0.03, 12, '#ece7d4', -3.3 + i * 1.1, 0.05, 45, { ink: false });
   const winTex = (base, lit) => { const c = document.createElement('canvas'); c.width = 128; c.height = 256; const g = c.getContext('2d'); g.fillStyle = base; g.fillRect(0, 0, 128, 256); for (let r = 0; r < 16; r++) for (let q = 0; q < 6; q++) { g.fillStyle = rnd(r * 7 + q * 3 + lit) > 0.86 ? '#f6dc8e' : (rnd(r + q * 11) > 0.5 ? '#3d5f80' : '#4a6d8c'); g.fillRect(8 + q * 20, 6 + r * 15.5, 14, 10); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
   const TEX = [winTex('#d9dee4', 1), winTex('#e4dccd', 2), winTex('#cfd8d2', 3), winTex('#d6d2e2', 4)];
@@ -757,7 +756,7 @@ if (Q.get('runlab') === '1') {
   // ---------- frame: k = view index
   const VIEWS = [
     (t) => look(V(-62, 46, 78), V(0, 4, -6), 44),
-    (t) => look(V(0, 2.4, 44), V(0, 7.5, -22), 56),
+    (t) => look(V(-4, 3.4, 61), V(0, 7.5, -22), 50),
     (t) => look(V(2, 3.2, 19), V(19, 2.4, 3), 52),
     (t) => look(V(-4, 2.3, 10), V(2, 7.5, 62), 50),
     (t) => look(V(-4, 2.6, 6), V(0, 9, -34), 50),
