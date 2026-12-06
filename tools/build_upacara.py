@@ -31,4 +31,10 @@ if len(sys.argv) > 1:
     for o in out:
         a, b = max(0, int((o['s0'] - PAD) * SR)), int((o['s1'] + PAD) * SR); seg = pcm[o['voice']][a:b].copy(); f = int(0.015 * SR)
         seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f); i = int((o['t0'] - PAD) * SR); i = max(0, i); mix[i:i + len(seg)] += seg
-    mix = mix[:int(total * SR)]; wavfile.write(sys.argv[1], SR, (np.clip(mix, -1, 1) * 32767).astype(np.int16)); print('voice ->', sys.argv[1])
+    mix = mix[:int(total * SR)]
+    # mouth envelope (60 Hz) for lip-sync: smoothed RMS, normalised, little noise floor
+    hop = SR // 60; n = len(mix) // hop; rms = np.sqrt(np.convolve(mix ** 2, np.ones(int(0.03 * SR)) / int(0.03 * SR), 'same'))[:n * hop:hop]
+    rms = np.convolve(rms, np.ones(2) / 2, 'same'); ref = np.percentile(rms[rms > 0.01], 92) if (rms > 0.01).any() else 1.0
+    env = np.clip((rms - 0.012) / max(1e-6, ref - 0.012), 0, 1.2)
+    json.dump({'fps': 60, 'env': [round(float(x), 3) for x in env]}, open('engine/film/upacara-mouth.json', 'w'))
+    wavfile.write(sys.argv[1], SR, (np.clip(mix, -1, 1) * 32767).astype(np.int16)); print('voice ->', sys.argv[1])

@@ -15,7 +15,7 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const UP = V(0, 1, 0);
 const rnd = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 
-for (const [fam, url, w] of [['Anton', './node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2', '400'], ['PopB', './node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2', '800'], ['PopX', './node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2', '900']]) {
+for (const [fam, url, w] of [['Anton', './node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2', '400'], ['PopB', './node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2', '800'], ['PopX', './node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2', '900'], ['Lilita', './node_modules/@fontsource/lilita-one/files/lilita-one-latin-400-normal.woff2', '400']]) {
   try { const f = new FontFace(fam, `url(${url})`, { weight: w }); await f.load(); document.fonts.add(f); } catch (e) { console.log('font not available:', fam); }
 }
 const TL = await (await fetch('./film/upacara-timeline.json')).json();
@@ -35,7 +35,9 @@ const post = makePost({ renderer, scene, camera, W: WW, H: HH }); const U = post
 post.bloomPass.threshold = 0.95; post.bloomPass.strength = 0.3;
 { const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js'); const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.5; }
 if (Q.get('ao') === '1') await post.addAO();
-const { face } = makeFaces(SR);
+const { face, faceTalk } = makeFaces(SR);
+const MOUTHENV = (await (await fetch('./film/upacara-mouth.json')).json()).env;
+const mouthLvl = t => { const i = Math.max(0, Math.min(MOUTHENV.length - 1, Math.round(t * 60))); const e = Math.max(MOUTHENV[i], 0.6 * Math.max(MOUTHENV[Math.max(0, i - 2)] || 0, MOUTHENV[Math.min(MOUTHENV.length - 1, i + 2)] || 0)); return e < 0.1 ? 0 : e < 0.3 ? 1 : e < 0.55 ? 2 : e < 0.85 ? 3 : 4; };
 
 // ---------- cast factory (same look as the classroom skit) ----------
 const base = { headCol: '#ffffff', headR: 0.3, bodyW: 0.82, headInk: 0.004, headInkClean: true, inkPx: 4.5, headLift: 0.78, headFwd: 0.55, flatHead: true, bodyInk: 0.02, headShape: 'rround', roundBottom: true, limbK: 0.6, head: 'ball', face: () => {}, rick: true, shoe: '#111', sole: '#111', armCol: '#3a2418', legCol: '#2b2230', shoeCol: '#3a2b26', flatCloth: true, noodle: true, mitten: true, style: 'tunic', civil: true };
@@ -131,7 +133,7 @@ HATS.topi = (c, col) => {
   part(c, new THREE.CylinderGeometry(0.045, 0.045, 0.012, 14), '#e9c04a', [0, 0.2, 0.325], [Math.PI / 2 - 0.5, 0, 0], [1, 1, 1], 0);
 };
 HATS.peci = (c, col) => { part(c, new THREE.CylinderGeometry(0.25, 0.27, 0.2, 24), col, [0, 0.27, 0]); };
-HATS.beret = (c, col) => { part(c, new THREE.SphereGeometry(0.3, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2.4), col, [0.03, 0.1, 0], [0.12, 0, 0.14], [1.1, 0.7, 1.1]); };
+HATS.beret = (c, col) => { part(c, new THREE.CylinderGeometry(0.31, 0.34, 0.1, 28), col, [0.0, 0.34, 0.0], [0.0, 0, 0.0], [1, 1, 1]); part(c, new THREE.CylinderGeometry(0.28, 0.31, 0.05, 28), col, [0.0, 0.4, 0.0], [0, 0, 0], [1, 1, 1]); part(c, new THREE.SphereGeometry(0.04, 8, 6), '#8a1a20', [0.0, 0.44, 0.0], [0, 0, 0], [1, 1, 1]); };
 const glasses = c => { for (const x of [-0.1, 0.1]) part(c, new THREE.TorusGeometry(0.07, 0.014, 8, 20), '#20202a', [x, 0.02, 0.285], [0, 0, 0], [1, 1, 1], 0.0); part(c, new THREE.BoxGeometry(0.06, 0.012, 0.012), '#20202a', [0, 0.03, 0.29], [0, 0, 0], [1, 1, 1], 0); };
 const mustache = c => part(c, new THREE.BoxGeometry(0.15, 0.03, 0.03), '#201a18', [0, -0.07, 0.285], [0, 0, 0], [1, 1, 1], 0.0);
 const skirt = (c, col) => { const m = cy(c.root, 0.3, 0.43, 0.3, col, 0, 0.72, 0, { seg: 24 }); return m; };
@@ -169,17 +171,26 @@ CAST.pmr = student(108, { girl: true, hijab: true, hc: '#ffffff' }); part(CAST.p
 CAST.pmr2 = student(109, { girl: false, hair: 'short', noHat: true }); CAST.pmr3 = student(110, { girl: false, hair: 'spiky', noHat: true });
 CAST.pask = [0, 1, 2].map(i => { const c = student(120 + i, { girl: i === 1, hijab: false, noHat: true }); HATS.beret(c, '#f4f4f4'); return c; });
 CAST.fallen = student(130, { girl: false, hair: 'short' });
-const EXTRA = []; for (let i = 0; i < 46; i++) EXTRA.push(student(i + 1, { girl: i % 3 === 1 }));
+const EXTRA = []; for (let i = 0; i < 74; i++) EXTRA.push(student(i + 1, { girl: i % 3 === 1 }));
 const ALL = [...Object.values(CAST).flat(), ...EXTRA];
 // sub-cast names -> ranks grid, facing the podium (-z)
-const RANK = { cols: 8, rows: 6, x0: -3.85, dx: 1.1, z0: -4.8, dz: 1.4 };
+const RANK = { cols: 8, rows: 9, x0: -3.85, dx: 1.1, z0: -4.8, dz: 1.4 };
 const slot = (r, c) => [RANK.x0 + c * RANK.dx, RANK.z0 + r * RANK.dz];
 const NAMED = { '3,6': 'budi', '3,7': 'raka', '0,6': 'dimas', '5,1': 'bagas', '1,2': 'murid1', '2,3': 'murid2', '4,4': 'murid3' };
 
 // ================= acts =================
 const SPK = () => 0;
 const talking = (id, t) => { const u = UN[id]; return t >= u.t0 && t <= u.t1; };
+const angLerp = (a, b, k) => { let d = ((b - a + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; return a + d * k; };
 function person(c, t, x, z, ry, act = 'stand', o = {}) {
+  // ---- motion state from the real displacement since the previous frame (seek-safe fallbacks for stills)
+  let v = null, dist = 0; const H = c._h;
+  if (H && t > H.t && t - H.t < 0.2) { const dx = x - H.x, dz = z - H.z; dist = Math.hypot(dx, dz); v = dist / (t - H.t); if (v > 7) { dist = 0; v = 0; } else if (dist > 1e-4 && v > 0.3) { const hd = Math.atan2(dx, dz); c._hd = c._hd === undefined ? hd : angLerp(c._hd, hd, 1 - Math.exp(-14 * (t - H.t))); } }
+  if (!H || t - H.t >= 0.2 || t <= H.t) { if (!(H && t === H.t)) { v = null; c._hd = undefined; } }
+  if (!H || t !== H.t) c._h = { t, x, z };
+  if (c._wd === undefined) c._wd = x * 0.9 + z * 0.6 + c.phase * 2;
+  c._wd += dist;
+  if ((act === 'walk' || act === 'limp' || act === 'run') && v !== null && v > 0.3 && c._hd !== undefined) ry = c._hd;
   place(c, x, z, ry, o.y || 0); if (o.rz) { c.root.rotation.z = o.rz; c.root.updateMatrixWorld(true); } const ph = c.phase, s = Math.sin(t * 8 + ph); let mood = o.mood || 'calm';
   const walkClip = sp => { SR.clipAt(c, 'walk', t * sp + ph); const f = dirW(c, 0, 0, 1); SR.rotWorld(c.bone('LeftArm'), f, 0.45); SR.rotWorld(c.bone('RightArm'), f, -0.45); };
   switch (act) {
@@ -190,18 +201,33 @@ function person(c, t, x, z, ry, act = 'stand', o = {}) {
     case 'fan': idle(c, t); arm(c, 'Right', Lw(c, -0.2, 1.1 + 0.06 * s, 0.35 + 0.05 * Math.cos(t * 9)), dirW(c, -0.7, -0.4, 0)); mood = 'sleep'; break;
     case 'point': idle(c, t); arm(c, 'Right', Lw(c, -0.16, 1.18, 0.82), dirW(c, -0.7, -0.5, 0)); mood = o.mood || 'proud'; break;
     case 'wave': idle(c, t); arm(c, 'Right', Lw(c, -0.32, 1.45 + 0.12 * s, 0.08), dirW(c, -0.8, 0, -0.2)); break;
-    case 'run': {   // real run cycle: airborne phase, knee lift, pumping bent arms, forward lean
-      const p = (t * (o.cad || 1.7) + c.phase) * Math.PI * 2, A = 0.42, H = 0.5;
-      idle(c, 0); spine(c, 0.12 * Math.sin(p), 0.42); hips(c, 0.1 * Math.abs(Math.sin(p)) - 0.1, 0.1); headTurn(c, 0.05 * Math.sin(p), -0.12);
+    case 'run': {   // run cycle phase follows distance travelled (no foot sliding), airborne phase, knee lift, pumping arms
+      if (v !== null && v < 0.25) { idle(c, t); mood = o.mood || 'calm'; break; }
+      const p = (v === null ? (t * 1.7 + c.phase) : c._wd / 1.34) * Math.PI * 2, A = 0.42, Hh = 0.5;
+      idle(c, 0); spine(c, 0.12 * Math.sin(p), 0.4); hips(c, 0.1 * Math.abs(Math.sin(p)) - 0.1, 0.1); headTurn(c, 0.05 * Math.sin(p), -0.12);
       for (const [side, sg, off] of [['Left', 1, 0], ['Right', -1, Math.PI]]) {
-        const ph = p + off, fz = A * Math.sin(ph), fy = 0.04 + H * Math.max(0, Math.cos(ph)) ** 1.2;
+        const ph = p + off, fz = A * Math.sin(ph), fy = 0.04 + Hh * Math.max(0, Math.cos(ph)) ** 1.2;
         leg(c, side, Lw(c, sg * 0.1, fy, fz), dirW(c, 0, 0.3, 1));
         const aph = ph + Math.PI, hz = 0.45 * Math.sin(aph) + 0.2, hy = 1.0 + 0.22 * Math.sin(aph);
         arm(c, side, Lw(c, sg * 0.26, hy, hz), dirW(c, sg * 0.5, -0.3, -0.9));
       }
       mood = o.mood || 'wide'; } break;
-    case 'walk': walkClip(o.sp || 1.0); mood = o.mood || 'calm'; break;
-    case 'limp': walkClip(o.sp || 0.7); spine(c, 0, 0.3); headTurn(c, 0, 0.4); mood = 'sleep'; break;
+    case 'walk': case 'limp': {   // walk cycle phase follows distance travelled
+      if (v !== null && v < 0.2) { idle(c, t); mood = act === 'limp' ? 'sleep' : (o.mood || 'calm'); break; }
+      const lim = act === 'limp', L = lim ? 1.0 : 1.2, A0 = L / 3.2, p = (v === null ? (t * 1.0 + c.phase) : c._wd / L) * Math.PI * 2;
+      idle(c, 0); spine(c, 0.05 * Math.sin(p), lim ? 0.28 : 0.07); hips(c, -0.03 + 0.03 * Math.abs(Math.cos(p)), 0.02); headTurn(c, -0.04 * Math.sin(p), lim ? 0.35 : -0.02);
+      for (const [side, sg, off] of [['Left', 1, 0], ['Right', -1, Math.PI]]) {
+        const ph = p + off, bad = lim && sg < 0, A = bad ? A0 * 0.55 : A0, fz = A * Math.sin(ph), fy = 0.04 + (bad ? 0.07 : 0.15) * Math.max(0, Math.cos(ph)) ** 1.3;
+        leg(c, side, Lw(c, sg * 0.1, fy, fz), dirW(c, 0, 0.3, 1));
+        const aph = ph + Math.PI; arm(c, side, Lw(c, sg * 0.24, 0.8 + 0.03 * Math.sin(aph), 0.2 * Math.sin(aph) + 0.04), dirW(c, sg * 0.6, -0.3, -0.6));
+      }
+      mood = lim ? 'sleep' : (o.mood || 'calm'); } break;
+    case 'faint': {   // wobble -> knees buckle -> roll over sideways and lie on the ground (k: 0..1)
+      const k = o.k || 0, wob = Math.min(1, k / 0.35), buckle = ease(seg(k, 0.25, 0.5)), roll = ease(seg(k, 0.42, 0.92)), th = Math.PI / 2 * roll + 0.05 * Math.sin(roll * Math.PI) * Math.sin(k * 28) * (1 - roll * 0.3);
+      c.root.rotation.z = -th; c.root.position.y = (o.y || 0) + 0.28 * Math.sin(th); c.root.updateMatrixWorld(true);
+      idle(c, t * 0.3); spine(c, 0.12 * Math.sin(t * 3) * wob, 0.15 * wob + 0.2 * buckle); hips(c, -0.38 * buckle * (1 - roll), 0.04 * buckle); headTurn(c, 0.3 * Math.sin(t * 2.5) * wob, 0.2 * wob + 0.3 * buckle);
+      for (const [side, sg] of [['Left', 1], ['Right', -1]]) { leg(c, side, Lw(c, sg * 0.12, 0.05, 0.05 + 0.12 * buckle), dirW(c, 0, 0.4, 1)); arm(c, side, Lw(c, sg * (0.3 + 0.1 * roll), 0.6 - 0.1 * buckle, 0.05 + 0.15 * (1 - roll)), dirW(c, sg * 0.6, -0.3, -0.3)); }
+      mood = k < 0.5 ? 'palet' : 'sleep'; } break;
     case 'pant': idle(c, t); spine(c, 0, 0.55 + 0.05 * s); hips(c, -0.15, 0.06); arm(c, 'Left', Lw(c, 0.17, 0.62, 0.3), dirW(c, 0.5, -0.3, 0.3)); arm(c, 'Right', Lw(c, -0.17, 0.62, 0.3), dirW(c, -0.5, -0.3, 0.3)); headTurn(c, 0, -0.2); mood = 'palet'; break;
     case 'pat': idle(c, t); arm(c, 'Right', Lw(c, -0.12, 1.5, 0.02), dirW(c, -0.8, 0, -0.3)); headTurn(c, 0.3 * Math.sin(t * 5), -0.1); mood = 'wide'; break;
     case 'shout': idle(c, t); spine(c, 0, -0.12); arm(c, 'Right', Lw(c, -0.3, 1.0, 0.45), dirW(c, -0.7, -0.4, 0)); arm(c, 'Left', Lw(c, 0.3, 1.0, 0.45), dirW(c, 0.7, -0.4, 0)); mood = 'shout'; break;
@@ -216,7 +242,7 @@ function person(c, t, x, z, ry, act = 'stand', o = {}) {
     case 'sit': SR.clipAt(c, 'idle', ph * 3); hips(c, -0.38, -0.06); leg(c, 'Left', Lw(c, 0.14, 0.07, 0.5), dirW(c, 0, 0.5, 1)); leg(c, 'Right', Lw(c, -0.14, 0.07, 0.5), dirW(c, 0, 0.5, 1)); arm(c, 'Left', Lw(c, 0.2, 0.5, 0.3)); arm(c, 'Right', Lw(c, -0.2, 0.5, 0.3)); mood = o.mood || 'sleep'; break;
   }
   if (o.look) lookAtPt(c, o.look[0], o.look[1], o.look[2] ?? 1);
-  if (o.talk) mood = talkFlap(t, ph) ? 'talk' : (o.rest || mood);
+  if (o.talk) { const em = o.rest || mood; faceTalk(c, em === 'sleep' ? 'calm' : em, mouthLvl(t)); return c; }
   face(c, mood); return c;
 }
 
@@ -432,7 +458,7 @@ const CAMP_F = buildCampus(field, { noFlag: true, court: { x: 0, z: 17 } });
 for (let i = 0; i < 4; i++) bx(field, 0.5, 2, 0.1, '#e8e0cc', POD.x - 2.4 + i * 1.6, 1.5, POD.z - 1.5, { ink: false });
 // props that move
 const bag = new THREE.Group(); bx(bag, 0.42, 0.55, 0.22, '#2c5fa8', 0, 0, 0); bx(bag, 0.34, 0.2, 0.06, '#1e4378', 0, -0.12, 0.13, { ink: false }); scene.add(bag); bag.visible = false;
-const paper = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.3, 4, 1), fm('#fbfaf2')); scene.add(paper); paper.visible = false; paper.geometry.rotateY(Math.PI / 4);
+const paper = (() => { const sh = new THREE.Shape(); sh.moveTo(-0.2, 0); sh.lineTo(0.2, 0); sh.lineTo(0.17, 0.08); sh.lineTo(0.0, 0.2); sh.lineTo(-0.17, 0.08); sh.closePath(); const g = new THREE.ExtrudeGeometry(sh, { depth: 0.18, bevelEnabled: false }); g.translate(0, 0, -0.09); const m = new THREE.Mesh(g, fm('#fbfaf2')); const fold = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.02, 0.19), fm('#d9d6c8')); fold.position.set(0, 0.04, 0); m.add(fold); return m; })(); scene.add(paper); paper.visible = false;
 const band = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.016, 6, 12), new THREE.MeshBasicMaterial({ color: '#e63946' })); scene.add(band); band.visible = false;
 const tandu = new THREE.Group(); bx(tandu, 0.8, 0.06, 1.9, '#d8584a', 0, 0.5, 0); for (const x of [-0.45, 0.45]) bx(tandu, 0.05, 0.05, 2.6, '#6b4a2a', x, 0.55, 0, { ink: false }); scene.add(tandu); tandu.visible = false;
 const glass = new THREE.Group(); cy(glass, 0.06, 0.05, 0.14, '#d9953a', 0, 0, 0, { ink: false }); cy(glass, 0.008, 0.008, 0.2, '#fff', 0.02, 0.1, 0, { ink: false }); scene.add(glass); glass.visible = false;
@@ -457,7 +483,7 @@ function rakaGate(t) {
 }
 function leafX(t) { const a = ut0(1), b = ut1(2), c = ut1(4) - 0.3; return t < a ? -0.5 : t < b ? lerp(-0.5, 2.0, ease(seg(t, a, b))) : lerp(2.0, 3.65, ease(seg(t, b, c))); }
 function gateScene(t) {
-  CAMP_G.tick(t); G.gate.visible = true; scene.background.set('#a8d4f2'); scene.fog = new THREE.Fog('#bfe0f5', 40, 110); sunGlow.visible = true;
+  CAMP_G.tick(t); G.gate.visible = true; scene.background.set('#a8d4f2'); scene.fog = null; sunGlow.visible = true;
   const xr = leafX(t); gateLeaf.position.set(xr - 4.2, 0, 0.25);
   const [rx, rz] = rakaGate(t); const R = CAST.raka, moving = t > ut0(2) && t < ut0(6) + 1.6, sq = clamp(1 - Math.abs(rz - 0.1) / 1.6);
   let ry = rz > -1.5 && t < ut1(5) ? Math.PI : Math.PI; const act = !moving ? (t >= ut0(6) + 1.6 ? 'pant' : 'stand') : 'run';
@@ -485,7 +511,7 @@ function gateScene(t) {
 }
 
 // ================= scene: field (units 7..61) =================
-const NAMED2 = { '3,6': 'budi', '3,7': 'raka', '0,6': 'dimas', '4,6': 'bagas', '2,1': 'fallen', '2,7': 'murid1', '0,3': 'murid2', '0,4': 'murid3' };
+const NAMED2 = { '3,6': 'budi', '3,7': 'raka', '0,6': 'dimas', '4,6': 'bagas', '2,0': 'fallen', '2,7': 'murid1', '0,3': 'murid2', '0,4': 'murid3' };
 const RAKA_RANK = slot(3, 7), RAKA_SP = [3.3, -6.6];
 const GURU_EDGE = [5.15, -0.6], GURU_FRONT = [-3.4, -5.9];
 const BUBAR0 = () => ut0(57) + 0.3;
@@ -494,7 +520,7 @@ const headOf = c => headC(c);
 const wordAt = (id, re) => { const w = UN[id].words.find(x => re.test(x.w)); return w ? w.t0 : UN[id].t0; };
 let hatState = { on: false };
 function fieldScene(t) {
-  CAMP_F.tick(t); G.field.visible = true; scene.background.set('#9fd0f0'); scene.fog = new THREE.Fog('#bfe0f5', 45, 120); sunGlow.visible = true;
+  CAMP_F.tick(t); G.field.visible = true; scene.background.set('#9fd0f0'); scene.fog = null; sunGlow.visible = true;
   const u = unitAt(t);
   const salute = t >= ut0(29) && t < ut0(32) - 0.2, siap = (t >= ut0(19) && t < ut0(22)) || (t >= ut0(27) && t < ut0(29)) || (t >= ut0(32) && t < ut0(34));
   const heat = t >= ut0(34) && t < ut0(47), calm = t < ut0(19);
@@ -553,22 +579,31 @@ function fieldScene(t) {
   // Flag rising (u29..u31)
   const fy = lerp(1.6, 8.2, ease(seg(t, ut0(29), ut1(30) + 0.8))); flagAt(t < ut0(29) ? 1.6 : fy, t);
   // PMR + stretcher (u37) + fallen student (u36)
-  const F = CAST.fallen, fs = slot(2, 1);
-  let fz = 0, fy_ = 0, fact = (t >= ut0(34)) ? 'sway' : 'stand', fpos = fs;
-  if (t >= ut0(36)) { fz = ease(seg(t, ut0(36) + 0.3, ut0(36) + 1.4)) * 1.5; fy_ = 0.0; fact = 'stand'; }
-  if (t >= ut0(38) + 0.8) fz = 1.5 * (1 - ease(seg(t, ut0(38) + 0.8, ut0(38) + 2.0)) * 0.55);
-  if (dispers) { const d = dispersal(17, fs[0], fs[1], t); fpos = [d[0], d[1]]; }
-  person(F, t, fpos[0], fpos[1], t >= ut0(36) ? FR + 1.0 : FR, fact, { rz: fz, mood: t >= ut0(36) ? 'palet' : 'sleep' }); F.root.updateMatrixWorld(true);
-  const Pr = CAST.pmr, Pr2 = CAST.pmr2, Pr3 = CAST.pmr3, tgt = [fs[0] + 1.0, fs[1] + 0.2];
-  if (t >= ut0(37) && t < ut0(57)) {
-    const a = ut0(37), b = ut1(37);
-    const run = t < b ? lin(t, a, b, [-9.5, 3.4], [tgt[0] - 0.4, tgt[1] + 0.9]) : [tgt[0] - 0.4, tgt[1] + 0.9]; const mv = t < b ? 'run' : 'stand';
-    person(Pr2, t, run[0] - 0.55, run[1] - 0.8, 1.1, mv, { sp: 2.0, mood: 'serious' }); person(Pr3, t, run[0] + 0.55 - 0.9, run[1] - 0.8 + 0.2, 1.1, mv, { sp: 2.0, mood: 'serious' });
-    tandu.visible = true; tandu.position.set(run[0] - 0.45, 0.0, run[1] - 0.6); tandu.rotation.y = Math.PI / 2 - 0.2; tandu.position.y = t < b ? 0.5 : 0.0;
-    const pk = t < b ? lin(t, a, b, [-9.5, 3.4], [tgt[0] - 0.0, tgt[1] - 0.2]) : [tgt[0], tgt[1] - 0.2];
-    person(Pr, t, pk[0] - 0.8, pk[1] + 0.2, 1.1, t < b ? 'run' : 'kneel', { sp: 2.2, mood: 'calm', talk: spk(t, [38]), rest: 'calm', look: t >= b ? [fs[0], fs[1], 1] : null });
-    if (t >= ut0(38)) { glass.visible = true; const h = hand(Pr); glass.position.copy(h).add(V(0.0, 0.06, 0)); }
-  } else { [Pr, Pr2, Pr3].forEach(c => c.root.visible = false); }
+  const F = CAST.fallen, fs = slot(2, 0), TZ = -1.15, TXR = -6.2;
+  const a37 = ut0(37), b37 = ut1(37) - 1.4, c38 = ut0(38), d38 = ut1(38), carry0 = d38 + 0.4, carry1 = carry0 + 4.6;
+  const liftK = ease(seg(t, carry0, carry0 + 0.9)), raise = ease(seg(t, carry0 + 0.9, carry0 + 1.6)), go = ease(seg(t, carry0 + 1.6, carry1));
+  const tanduX = t < b37 ? lerp(-19, TXR, ease(seg(t, a37, b37))) : lerp(TXR, -19, go);
+  const tanduY = t < b37 ? 0.3 : t < carry0 + 0.9 ? 0.3 * (1 - ease(seg(t, b37, b37 + 0.5))) : 0.3 * raise;
+  const fk = seg(t, ut0(36) + 0.15, ut0(36) + 1.55), carried = t >= carry0, gone = t >= carry1 - 0.2;
+  if (!gone) {
+    if (t < ut0(36) + 0.15) person(F, t, fs[0], fs[1], FR, (t >= ut0(34)) ? 'sway' : 'stand', { mood: 'sleep' });
+    else { const fx = carried ? lerp(fs[0], tanduX + 0.7, liftK) : fs[0], fz = carried ? lerp(fs[1], TZ, liftK) : fs[1], surf = tanduY + 0.53; person(F, t, fx, fz, FR, 'faint', { k: fk, y: carried ? lerp(0, surf, liftK) : 0 }); }
+    F.root.updateMatrixWorld(true);
+  } else F.root.visible = false;
+  const Pr = CAST.pmr, Pr2 = CAST.pmr2, Pr3 = CAST.pmr3;
+  if (t >= a37 && !gone) {
+    tandu.visible = true; tandu.rotation.y = Math.PI / 2; tandu.position.set(tanduX, tanduY, TZ);
+    const face = angLerp(Math.PI / 2, -Math.PI / 2, seg(t, carry0 - 0.8, carry0)), mvg = t < b37 ? 'run' : (t >= carry0 + 1.6 ? 'walk' : 'stand');
+    const holdPole = (c, xe, dirx) => { for (const [side, zz] of [['Left', dirx > 0 ? -0.45 : 0.45], ['Right', dirx > 0 ? 0.45 : -0.45]]) arm(c, side, V(xe, tanduY + 0.58, TZ + zz), dirW(c, side === 'Left' ? 0.6 : -0.6, -0.5, 0)); };
+    const dirx = t < carry0 - 0.8 ? 1 : -1;
+    person(Pr2, t, tanduX + 1.6, TZ, face, mvg, { mood: 'serious' }); holdPole(Pr2, tanduX + 1.3, dirx);
+    person(Pr3, t, tanduX - 1.6, TZ, face, mvg, { mood: 'serious' }); holdPole(Pr3, tanduX - 1.3, dirx);
+    const kneelPos = [-5.0, -2.75], follow = [tanduX + 0.4, TZ - 1.05], tg = seg(t, carry0, carry0 + 1.2);
+    const prp = t < b37 ? [tanduX + 0.4, -2.75] : [lerp(kneelPos[0], follow[0], ease(tg)), lerp(kneelPos[1], follow[1], ease(tg))];
+    const prAct = t < b37 ? 'run' : (t < carry0 ? 'kneel' : (t >= carry0 + 1.6 ? 'walk' : 'stand'));
+    person(Pr, t, prp[0], prp[1], t < b37 ? Math.PI / 2 : t < carry0 ? angLerp(Math.PI / 2, 0, seg(t, b37, b37 + 0.5)) : angLerp(0, -Math.PI / 2, tg), prAct, { mood: 'calm', talk: spk(t, [38]), rest: 'calm', look: (t >= b37 && t < carry0) ? [fs[0] - 1.1, fs[1], 1] : null });
+    if (t >= c38 && t < carry0) { glass.visible = true; const h = hand(Pr); glass.position.copy(h).add(V(0.0, 0.06, 0)); } else glass.visible = false;
+  } else { [Pr, Pr2, Pr3].forEach(c => c.root.visible = false); tandu.visible = false; glass.visible = false; }
   // Bu Sri (end)
   const BS = CAST.busri, bsPos = [1.0, 11.5]; if (t >= ut0(58) - 3) { person(BS, t, bsPos[0], bsPos[1], FR + 0.0 * 0, spk(t, [60]) ? 'hold' : 'hold', { mood: spk(t, [60]) ? 'talk' : 'serious', talk: spk(t, [60]), rest: 'serious', look: [R.root.position.x, R.root.position.z, 0.8] }); mapSheet.visible = true; const h = hand(BS, 'Left'); mapSheet.position.copy(h).add(V(0, 0.02, 0.05)); } else BS.root.visible = false;
   // murid cewek
@@ -593,8 +628,8 @@ function fieldScene(t) {
   const Rh = headOf(R);
   if (t >= ut0(13) && R.root.visible) { paper.visible = true; const tFold = ut0(13) + 0.55 * (ut1(13) - ut0(13)), tOn = ut1(13) - 0.1;
     if (t < tFold) { const bh = Lw(B, 0.0, 1.0, 0.42); paper.position.copy(bh); paper.scale.set(1.3, 0.25 + 0.75 * seg(t, ut0(13) + 0.6, tFold), 0.6 + 0.4 * seg(t, ut0(13) + 0.6, tFold)); paper.rotation.set(0.4, t * 3, 0.3 * Math.sin(t * 9)); }
-    else if (t < tOn) { const k = ease(seg(t, tFold, tOn)); const th = Rh.clone().add(V(0, 0.36, 0)); paper.position.copy(Lw(B, 0, 1.0, 0.42).lerp(th, k)); paper.scale.set(1, 1, 1); paper.rotation.set(0, t * 2, 0); }
-    else { const dr = seg(t, ut0(31), ut0(39)); paper.position.copy(Rh).add(V(0.04 * dr, 0.36 - 0.05 * dr, 0)); paper.scale.set(1.5 + 0.15 * dr, 0.9 - 0.35 * dr, 0.55 + 0.1 * dr); paper.rotation.set(0, 0, 0.1 + 0.5 * dr + 0.04 * Math.sin(t * 2)); paper.rotation.y = 0.2;
+    else if (t < tOn) { const k = ease(seg(t, tFold, tOn)); const th = Rh.clone().add(V(0, 0.1, 0)); paper.position.copy(Lw(B, 0, 1.0, 0.42).lerp(th, k)); paper.scale.set(1, 1, 1); paper.rotation.set(0, t * 2, 0); }
+    else { const dr = seg(t, ut0(31), ut0(39)); paper.position.copy(Rh).add(V(0.04 * dr, 0.1 - 0.04 * dr, 0)); paper.scale.set(1.5 + 0.15 * dr, 0.9 - 0.35 * dr, 0.55 + 0.1 * dr); paper.rotation.set(0, 0, 0.1 + 0.5 * dr + 0.04 * Math.sin(t * 2)); paper.rotation.y = 0.2;
       if (t >= ut0(58)) { const h = hand(R, 'Right'); paper.position.copy(h).add(V(0, -0.1, 0)); paper.scale.set(1.1, 0.4, 1.1); paper.rotation.set(0, 0, 1.2); } }
   } else paper.visible = false;
   band.visible = false;
@@ -617,7 +652,7 @@ function lookCam(c, tx, tz, dist = 2.4, side = 0.5, h = 0.0, fov = 28) {
   const hp = headC(c), d = V(tx - c.root.position.x, 0, tz - c.root.position.z).normalize(), r = V(d.z, 0, -d.x), p = hp.clone().addScaledVector(d, dist).addScaledVector(r, side); p.y = hp.y + h; look(p, hp.clone().add(V(0, -0.05, 0)), fov); dof(dist, 0.004);
 }
 function fieldCamera(t, u, o) {
-  const { R, B, Bg, D, G_, F } = o; const rp = R.root.position, bp = B.root.position, dp = D.root.position, gp = G_.root.position, fp = F.root.position;
+  const { R, B, Bg, D, G_, F } = o; const fs0 = slot(2, 0); const rp = R.root.position, bp = B.root.position, dp = D.root.position, gp = G_.root.position, fp = F.root.position;
   const T = i => ut0(i), E = i => ut1(i), P = (a, b) => seg(t, T(a), E(b));
   const at = (x, y, z) => V(x, y, z); dof(0);
   const two = (c1, c2, dist, fov, side = 0.0, h = 0.1) => { const m = headC(c1).add(headC(c2)).multiplyScalar(0.5), f = fwdOf(c1), r = V(f.z, 0, -f.x), p = m.clone().addScaledVector(f, dist).addScaledVector(r, side); p.y = m.y + h; look(p, m.clone().add(V(0, -0.05, 0)), fov); dof(dist, 0.003); };
@@ -642,9 +677,9 @@ function fieldCamera(t, u, o) {
   else if (u === 33) faceCam(CAST.pembina, 3.2, 0.5, 0.0, 28);
   else if (u === 34) { look(at(-2.0, 1.8, -7.6), at(0, 1.2, 0), 42); }
   else if (u === 35) { const k = P(35, 35); look(at(lerp(-3.0, -0.4, k), 1.4, -6.2), at(lerp(0.5, 2.4, k), 1.3, -2.8), 36); }
-  else if (u === 36) look(at(fp.x - 1.8, 1.7, fp.z - 4.4), at(fp.x, 0.9, fp.z), 40);
-  else if (u === 37) { look(at(-5.0, 2.0, -4.4), at(-3.4, 0.8, 1.0), 46); }
-  else if (u === 38) look(at(fp.x - 2.4, 1.4, fp.z - 3.4), at(fp.x + 0.2, 0.6, fp.z + 0.2), 38);
+  else if (u === 36) look(at(fs0[0] + 1.4, 1.6, fs0[1] - 4.6), at(fs0[0] - 0.7, 0.8, fs0[1]), 40);
+  else if (u === 37) { const k = P(37, 37); look(at(lerp(-12, -7.2, k), 1.6, -5.6), at(lerp(-13, -6.0, k), 0.6, -1.3), 46); }
+  else if (u === 38) look(at(-3.6, 1.3, 1.6), at(-5.3, 0.5, -2.2), 40);
   else if (u === 39) two(R, D, 3.4, 38, 0.2);
   else if (u === 40 || u === 42 || u === 44) faceCam(D, 2.5, 0.6, 0.0, 28);
   else if (u === 41 || u === 43) lookCam(R, dp.x, dp.z, 2.4, 0.5, 0, 28);
@@ -685,15 +720,22 @@ function drawSubs(t) {
   og.restore();
 }
 function drawTitle(t) {
-  if (t > 3.3) return; const k = clamp(t / 0.35), out = clamp((3.3 - t) / 0.3), a = Math.min(ease(k), out);
-  og.save(); og.globalAlpha = a; og.textAlign = 'center'; og.textBaseline = 'middle'; og.lineJoin = 'round'; og.translate(WW / 2, HH * 0.2); const sc = 0.85 + 0.15 * ease(k); og.scale(sc, sc);
-  og.font = `${150 * K}px Anton, Impact, sans-serif`; og.lineWidth = 26 * K; og.strokeStyle = '#14101c'; og.strokeText('SENIN', 0, -80 * K); og.fillStyle = '#ffd23f'; og.fillText('SENIN', 0, -80 * K);
-  og.strokeText('PALING SIAL', 0, 80 * K); og.fillStyle = '#ffffff'; og.fillText('PALING SIAL', 0, 80 * K);
-  og.font = `900 ${46 * K}px PopX, sans-serif`; og.lineWidth = 12 * K; og.strokeText('PART 1 · UPACARA', 0, 215 * K); og.fillStyle = '#ffd23f'; og.fillText('PART 1 · UPACARA', 0, 215 * K); og.restore();
+  if (t > 3.3) return; const k = clamp(t / 0.45), out = clamp((3.3 - t) / 0.3), a = Math.min(ease(k), out);
+  const pop = 1 + 0.08 * Math.sin(Math.min(1, t / 0.6) * Math.PI) * (1 - Math.min(1, t / 0.6));
+  og.save(); og.globalAlpha = a; og.textAlign = 'center'; og.textBaseline = 'middle'; og.lineJoin = 'round'; og.miterLimit = 2; og.translate(WW / 2, HH * 0.2); og.rotate(-0.04); const sc = (0.8 + 0.2 * ease(k)) * pop; og.scale(sc, sc);
+  const word = (txt, y, fs, c1, c2) => {
+    og.font = `${fs * K}px Lilita, Anton, sans-serif`;
+    og.lineWidth = 34 * K; og.strokeStyle = '#14101c'; og.shadowColor = 'rgba(0,0,0,.35)'; og.shadowBlur = 0; og.shadowOffsetY = 12 * K; og.strokeText(txt, 0, y * K); og.shadowColor = 'transparent';
+    og.lineWidth = 34 * K; og.strokeStyle = '#14101c'; og.strokeText(txt, 0, y * K);
+    const gr = og.createLinearGradient(0, (y - fs * 0.5) * K, 0, (y + fs * 0.5) * K); gr.addColorStop(0, c1); gr.addColorStop(1, c2); og.fillStyle = gr; og.fillText(txt, 0, y * K);
+    og.save(); og.globalCompositeOperation = 'source-atop'; og.restore();
+  };
+  word('SENIN', -85, 170, '#fff3a6', '#ffb400'); word('PALING SIAL', 85, 150, '#ffffff', '#ffd1d1');
+  og.font = `${52 * K}px Lilita, sans-serif`; og.lineWidth = 16 * K; og.strokeStyle = '#14101c'; og.strokeText('PART 1 · UPACARA', 0, 220 * K); og.fillStyle = '#ffd23f'; og.fillText('PART 1 · UPACARA', 0, 220 * K); og.restore();
 }
 function drawEnd(t) {
   const a = ut0(61); if (t < a + 0.2) return; const k = clamp((t - a - 0.2) / 0.4);
-  og.save(); og.globalAlpha = ease(k); og.textAlign = 'center'; og.textBaseline = 'middle'; og.lineJoin = 'round'; og.font = `${128 * K}px Anton, Impact, sans-serif`; og.lineWidth = 22 * K; og.strokeStyle = '#14101c'; og.translate(WW / 2, HH * 0.3);
+  og.save(); og.globalAlpha = ease(k); og.textAlign = 'center'; og.textBaseline = 'middle'; og.lineJoin = 'round'; og.font = `${128 * K}px Lilita, Anton, sans-serif`; og.lineWidth = 26 * K; og.strokeStyle = '#14101c'; og.translate(WW / 2, HH * 0.3);
   og.strokeText('BERSAMBUNG...', 0, 0); og.fillStyle = '#ffd23f'; og.fillText('BERSAMBUNG...', 0, 0); og.font = `900 ${44 * K}px PopX, sans-serif`; og.lineWidth = 11 * K; og.strokeText('PART 2 · ULANGAN', 0, 105 * K); og.fillStyle = '#ffffff'; og.fillText('PART 2 · ULANGAN', 0, 105 * K); og.restore();
 }
 const toScreen = v => { const p = v.clone().project(camera); return [(p.x * 0.5 + 0.5) * WW, (-p.y * 0.5 + 0.5) * HH, p.z]; };
@@ -714,7 +756,10 @@ function frame(t) {
   hemi.intensity = 0.95; sun.intensity = 2.7; U.uSat.value = 1.18; U.uCon.value = 1.1; U.uWarm.value = heat ? 0.1 : 0.0; U.uVig.value = 0.55; renderer.toneMappingExposure = 0.78;
   if (end) { U.uSat.value = 0.7; U.uVig.value = 0.95; }
   { const cp = camera.position, dir = focus.clone().sub(cp), L = dir.length(); dir.normalize();   // clear the line of sight: hide anyone standing between lens and subject
-    ALL.forEach(c => { if (!c.root.visible) return; const v = c.root.position.clone().add(V(0, 1.0, 0)).sub(cp), s = v.dot(dir); if (s < 0.2) { if (v.length() < 1.4) c.root.visible = false; return; } if (s > L - 0.7) return; if (v.sub(dir.clone().multiplyScalar(s)).length() < 0.85) c.root.visible = false; }); }
+    const ex = new Set(EXTRA);   // extras are nudged aside (no popping); cast members are hidden only when truly in the way
+    ALL.forEach(c => { if (!c.root.visible) return; const v = c.root.position.clone().add(V(0, 1.0, 0)).sub(cp), s = v.dot(dir); if (s < 0.2) { if (v.length() < 1.4) c.root.visible = false; return; } if (s > L - 0.7) return; const w = v.sub(dir.clone().multiplyScalar(s)); w.y = 0; const wl = w.length();
+      if (wl < 0.85) { if (ex.has(c)) { if (wl < 1e-3) w.set(-dir.z, 0, dir.x); w.normalize().multiplyScalar(0.9 - wl); c.root.position.add(w); } else c.root.visible = false; } });
+  }
   ALL.forEach(c => SR.updateLimbs(c));
   const f = focus.clone(); sun.target.position.copy(f); sun.position.copy(f).addScaledVector(SUNDIR, 40); const sc = sun.shadow.camera; sc.left = sc.bottom = -14; sc.right = sc.top = 14; sc.near = 1; sc.far = 100; sc.updateProjectionMatrix();
   post.bokeh.enabled = dofD > 0; if (dofD > 0) { post.bokeh.uniforms.focus.value = dofD; post.bokeh.uniforms.aperture.value = dofA; }
@@ -786,7 +831,7 @@ if (Q.get('runlab') === '1') {
   window.frame = k => {
     const t = 2.3 + 0.0;
     scene.children.forEach(o => { if (!o.isLight && o !== S && !KEEP.has(o)) o.visible = false; }); S.visible = true;
-    scene.background.set('#8ec8ef'); scene.fog = new THREE.Fog('#cfe6f5', 90, 430);
+    scene.background.set('#8ec8ef'); scene.fog = null;
     waveFlag(t);
     crowd.forEach(([c, x, z, ry, act, i]) => { const upper = x === -31.4 || (act === 'stand' && z < -10 && Math.abs(z) < 30 && ['0', '1', '2', '3', '4', '5'].includes(String(i))); const y = (i >= 0 && i <= 5) ? (i <= 2 ? fl(1) : i === 3 ? fl(2) : fl(1)) : (i === 6 ? fl(0) : i === 7 ? fl(1) : i === 8 ? fl(2) : 0); const zz = (i <= 5) ? -24.0 + (i > 2 && i !== 3 ? 0 : 0) : z; const px = i <= 5 ? x : x; const pz = i <= 5 ? -24.0 : (i >= 6 && i <= 8 ? 0 : z); person(c, t + i * 0.37, i >= 6 && i <= 8 ? -31.4 : px, i >= 6 && i <= 8 ? [-14, -8, 2][i - 6] : (i <= 5 ? -24.4 : z), ry, act, { y, mood: 'calm', talk: act === 'whisper', rest: 'calm', sp: 1 }); });
     XT.forEach(([c, x, z, y, ry, act, i]) => person(c, t + i * 0.31, x, z, ry, act, { y, mood: 'calm', talk: act === 'whisper', rest: 'calm' }));

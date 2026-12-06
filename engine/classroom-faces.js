@@ -41,12 +41,25 @@ const FACES = {
   proud: g => { dots(g, 0, -0.1, 0.9); brows(g, -0.3, -125); mSmile(g, 95, 185, 0.7); },
 };
 
+const EYES = {
+  calm: g => lidEyes(g), talk: g => { dots(g); brows(g, 0.05); }, wide: g => { ringEyes(g, 20); brows(g, -0.5, -150, 34); }, shout: g => { dots(g, 0, 0, 0.85); brows(g, 0.7, -108); },
+  listen: g => { lidEyes(g); brows(g, 0.5, -84); }, serious: g => { lidEyes(g); brows(g, 0.45, -88); }, serioust: g => { lidEyes(g); brows(g, 0.45, -88); },
+  laugh: g => { happyEyes(g); brows(g, -0.25, -120, 34); }, smug: g => { lidEyes(g); brows(g, 0.2, -86); }, flat: g => { dots(g, 0, 0.2, 0.9); brows(g, -0.15); },
+  pale: g => { ringEyes(g, 18); brows(g, -0.55, -152, 32); sweat(g); }, palet: g => { ringEyes(g, 18); brows(g, -0.55, -152, 32); sweat(g); },
+  grin: g => { dots(g); brows(g, -0.2, -125); }, shy: g => { lidEyes(g); blush(g); brows(g, -0.1, -90); }, sideeye: g => { dots(g, 1.7, 0, 0.95); brows(g, 0.3, -100); },
+  proud: g => { dots(g, 0, -0.1, 0.9); brows(g, -0.3, -125); }, sleep: g => { sleepEyes(g); }, squint: g => { g.strokeStyle = IK; g.lineWidth = 30; for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(sd * EX - 55, 6); g.lineTo(sd * EX + 55, 0); g.stroke(); } brows(g, 0.4, -70); },
+};
+// mouth shapes for lip-sync, level 0 (closed) .. 4 (wide open)
+const MOUTH = [g => mFlat(g, 36, 208), g => mOpen(g, 40, 24, 200), g => mOpen(g, 50, 46, 198), g => mOpen(g, 58, 70, 195), g => mOpen(g, 66, 94, 190)];
+
 export function makeFaces(SR) {
   const big = f => g => { g.translate(0, -24); g.scale(1.42, 1.22); f(g); };
   const FT = {};
   for (const k in FACES) FT[k] = SR.faceTex(big(FACES[k]), false, true);
+  const FTALK = {}; for (const m in EYES) FTALK[m] = MOUTH.map(mo => SR.faceTex(big(g => { EYES[m](g); mo(g); }), false, true));
   return {
     moods: Object.keys(FACES),
     face(c, mood) { c.faceMesh.material.map = FT[mood] || FT.calm; },
+    faceTalk(c, mood, lvl) { const a = FTALK[mood] || FTALK.talk; c.faceMesh.material.map = a[Math.max(0, Math.min(4, lvl))]; },
   };
 }
