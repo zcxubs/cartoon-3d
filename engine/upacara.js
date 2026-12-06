@@ -53,8 +53,9 @@ const HAIR = {
   bun: (c, col) => { dome(c, col); part(c, new THREE.SphereGeometry(0.095, 16, 12), col, [0, R * 0.98, -0.12]); },
   pony: (c, col) => { dome(c, col); part(c, new THREE.CapsuleGeometry(0.05, 0.2, 6, 12), col, [0, -0.02, -0.33], [0.5, 0, 0]); },
   hijab: (c, col) => {
-    part(c, new THREE.SphereGeometry(R * 1.07, 40, 20, 0, Math.PI * 2, 0, 1.0), col, [0, 0, 0], [-0.08, 0, 0], [1, 1, 1], 0.045);
-    part(c, new THREE.SphereGeometry(R * 1.1, 40, 24, Math.PI / 2 + 0.95, Math.PI * 2 - 1.9, 0, Math.PI * 0.8), col, [0, -0.005, -0.01], [0, 0, 0], [1, 1, 1], 0.04).material.side = THREE.DoubleSide;
+    part(c, new THREE.SphereGeometry(R * 1.1, 40, 22, 0, Math.PI * 2, 0, 1.35), col, [0, 0, -0.02], [-0.1, 0, 0], [1, 1, 1], 0.04);
+    part(c, new THREE.SphereGeometry(R * 1.1, 40, 24, Math.PI / 2 + 0.72, Math.PI * 2 - 1.44, 0, Math.PI * 0.82), col, [0, -0.01, -0.03], [0, 0, 0], [1, 1, 1], 0.04).material.side = THREE.DoubleSide;
+    part(c, new THREE.SphereGeometry(0.3, 24, 14), col, [0, -0.34, -0.02], [0, 0, 0], [1.05, 0.5, 0.95], 0.04);
   },
 };
 // uniform paint on the pear body: shirt colour above, trousers/skirt colour below, split where the belt sits
@@ -70,7 +71,7 @@ function mk(o) {
   const c = SR.build({ ...base, ...o.build });
   c.root.scale.setScalar(0.8); c.root.rotation.order = 'YXZ'; c.phase = (_ph += 0.37); face(c, 'calm');
   if (o.paint) paintBody(c, ...o.paint);
-  if (o.hair) HAIR[o.hair](c, o.hc || '#1d1b20');
+  if (o.hair) HAIR[o.hair === 'long' || o.hair === 'bun' || o.hair === 'pony' ? 'short' : o.hair](c, o.hc || '#1d1b20');
   return c;
 }
 const Lw = (c, x, y, z) => { c.root.updateMatrixWorld(true); return c.root.localToWorld(V(x, y, z)); };
@@ -123,17 +124,30 @@ const HATS = {
 };
 
 // ================= cast =================
-HATS.topi = (c, col) => { part(c, new THREE.SphereGeometry(0.28, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2.1), col, [0, 0.1, 0]); part(c, new THREE.BoxGeometry(0.3, 0.022, 0.16), col, [0, 0.2, 0.27], [-0.25, 0, 0]); part(c, new THREE.BoxGeometry(0.06, 0.05, 0.01), '#e9c04a', [0, 0.27, 0.262]); };
+HATS.topi = (c, col) => {
+  part(c, new THREE.SphereGeometry(0.335, 32, 16, 0, Math.PI * 2, 0, 1.12), col, [0, 0.03, -0.01], [-0.2, 0, 0], [1, 0.95, 1.02], 0.035);
+  part(c, new THREE.SphereGeometry(0.17, 20, 8, 0, Math.PI * 2, 0, Math.PI / 2), '#667086', [0, 0.17, 0.27], [0.05, 0, 0], [1.1, 0.22, 0.8], 0.06);
+  part(c, new THREE.SphereGeometry(0.028, 10, 8), col, [0, 0.35, -0.03], [0, 0, 0], [1, 1, 1], 0.06);
+  part(c, new THREE.CylinderGeometry(0.045, 0.045, 0.012, 14), '#e9c04a', [0, 0.2, 0.325], [Math.PI / 2 - 0.5, 0, 0], [1, 1, 1], 0);
+};
 HATS.peci = (c, col) => { part(c, new THREE.CylinderGeometry(0.25, 0.27, 0.2, 24), col, [0, 0.27, 0]); };
 HATS.beret = (c, col) => { part(c, new THREE.SphereGeometry(0.3, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2.4), col, [0.03, 0.1, 0], [0.12, 0, 0.14], [1.1, 0.7, 1.1]); };
 const glasses = c => { for (const x of [-0.1, 0.1]) part(c, new THREE.TorusGeometry(0.07, 0.014, 8, 20), '#20202a', [x, 0.02, 0.285], [0, 0, 0], [1, 1, 1], 0.0); part(c, new THREE.BoxGeometry(0.06, 0.012, 0.012), '#20202a', [0, 0.03, 0.29], [0, 0, 0], [1, 1, 1], 0); };
 const mustache = c => part(c, new THREE.BoxGeometry(0.15, 0.03, 0.03), '#201a18', [0, -0.07, 0.285], [0, 0, 0], [1, 1, 1], 0.0);
+const skirt = (c, col) => { const m = cy(c.root, 0.3, 0.43, 0.3, col, 0, 0.72, 0, { seg: 24 }); return m; };
+const bow = (c, col, x, y = 0.1, z = 0.2) => { part(c, new THREE.SphereGeometry(0.05, 10, 8), col, [x, y, z], [0, 0, 0], [1.5, 1, 0.8], 0.08); };
+const GIRLHAIR = {
+  pony: (c, col) => { part(c, new THREE.CapsuleGeometry(0.07, 0.3, 6, 12), col, [0.2, 0.2, -0.3], [0.5, 0, -0.9], [1, 1, 1], 0.06); bow(c, '#e0507a', 0.22, 0.2, -0.22); for (const sx of [-1, 1]) part(c, new THREE.CapsuleGeometry(0.06, 0.12, 6, 10), col, [sx * 0.265, -0.02, -0.05], [0, 0, 0], [1, 1, 1], 0.06); },
+  bun: (c, col) => { part(c, new THREE.SphereGeometry(0.13, 16, 12), col, [0, 0.36, -0.1], [0, 0, 0], [1, 1, 1], 0.06); for (const sx of [-1, 1]) part(c, new THREE.CapsuleGeometry(0.06, 0.12, 6, 10), col, [sx * 0.265, -0.02, -0.05], [0, 0, 0], [1, 1, 1], 0.06); },
+  long: (c, col) => { for (const sx of [-1, 1]) part(c, new THREE.CapsuleGeometry(0.1, 0.4, 6, 12), col, [sx * 0.24, -0.2, -0.06], [0, 0, sx * 0.06], [0.9, 1, 1.1], 0.05); bow(c, '#4a8fd8', 0.0, 0.33, 0.1); },
+};
 const UNI = { boy: '#6f7584', girl: '#8a8f9c', shirt: '#f3f3f0' };
 function student(i, o = {}) {
   const girl = o.girl ?? (i % 3 === 1), hijab = o.hijab ?? (girl && i % 2 === 0), bw = o.bw ?? (0.74 + 0.16 * rnd(i + 3)), bot = girl ? UNI.girl : UNI.boy;
-  const hair = hijab ? 'hijab' : girl ? ['long', 'bun', 'pony'][i % 3] : (o.hair || ['short', 'spiky', 'short'][i % 3]);
+  const hair = hijab ? 'hijab' : girl ? (o.gh || ['long', 'bun', 'pony'][i % 3]) : (o.hair || ['short', 'spiky', 'short'][i % 3]);
   const c = mk({ build: { jacket: UNI.shirt, jacket2: UNI.shirt, details: ['belt'], beltCol: '#2a2a30', bodyW: bw, armCol: '#ecece6', legCol: bot, shoeCol: '#1c1b20' }, paint: [UNI.shirt, bot, 0.45], hair, hc: hijab ? (o.hc || ['#f4f4f4', '#e9e3f0', '#dfe9f0'][i % 3]) : (o.hc || ['#1d1b20', '#2c1b12', '#4a3322'][i % 3]) });
-  if (!hijab && !o.noHat && !girl) HATS.topi(c, '#8c93a3'); else if (!hijab && girl && !o.noHat) HATS.topi(c, '#8c93a3');
+  if (girl) { skirt(c, bot); if (!hijab) GIRLHAIR[hair](c, o.hc || '#1d1b20'); }
+  if (!o.noHat) HATS.topi(c, '#8c93a3');
   if (o.glasses) glasses(c);
   return c;
 }
@@ -143,9 +157,9 @@ CAST.raka = student(100, { girl: false, noHat: true, hair: 'short', hc: '#1d1b20
 CAST.budi = student(101, { girl: false, hair: 'spiky', hc: '#2c1b12', bw: 1.0 });
 CAST.bagas = student(102, { girl: false, hair: 'short', hc: '#4a3322', bw: 0.82 });
 CAST.dimas = student(103, { girl: false, hair: 'short', hc: '#1d1b20', bw: 0.7, glasses: true });
-CAST.murid1 = student(104, { girl: true, hijab: true, hc: '#f4f4f4' });
+CAST.murid1 = student(104, { girl: true, hijab: true, hc: '#f4f4f4', noHat: true });
 CAST.murid2 = student(105, { girl: true, hijab: false, noHat: false });
-CAST.murid3 = student(106, { girl: true, hijab: true, hc: '#dfe9f0' });
+CAST.murid3 = student(106, { girl: true, hijab: true, hc: '#f4f4f4' });
 CAST.busri = adult({ arm: '#8a4b3a', leg: '#2b2430', w: 0.92 }, ['#8a4b3a', '#2b2430'], 'hijab', '#d98aa0'); glasses(CAST.busri);
 CAST.guru = adult({ arm: '#b5a07a', leg: '#3a3a40', w: 0.95 }, ['#b5a07a', '#3a3a40'], 'short', '#1d1b20', 'peci', '#17171c'); mustache(CAST.guru);
 CAST.satpam = adult({ arm: '#2b3a55', leg: '#2b3a55', w: 0.98 }, ['#2b3a55', '#252f45'], 'short', '#1d1b20', 'peak', '#2b3a55'); mustache(CAST.satpam);
@@ -538,4 +552,29 @@ function frame(t) {
   drawTitle(t); drawSubs(t); drawEnd(t);
   return out2.toDataURL('image/jpeg', 0.93);
 }
-window.DUR = DUR; window.frame = frame; window.ready = true;
+if (Q.get('lineup') === '1') {
+  const pack = (c, col, col2 = '#1e4378') => { const g = new THREE.Group(); bx(g, 0.42, 0.55, 0.22, col, 0, 0, 0); bx(g, 0.34, 0.2, 0.06, col2, 0, -0.12, 0.13, { ink: false }); g.position.set(0, 1.0, -0.3); c.root.add(g); return g; };
+  const L = window.LINEUP = [];
+  const add = (name, c, bag) => { if (bag) pack(c, bag); L.push([name, c]); };
+  const rows = [
+    [['Raka', CAST.raka, '#2c5fa8'], ['Budi', CAST.budi, '#c0392b'], ['Bagas', CAST.bagas, '#2e7d4f'], ['Dimas', CAST.dimas, '#5b3b8c'], ['Murid cowok', student(140, { girl: false, hair: 'spiky', hc: '#2c1b12' }), '#d98a1f']],
+    [['Cewek kuncir', student(141, { girl: true, hijab: false, gh: 'pony' }), '#e07aa0'], ['Cewek cepol', student(142, { girl: true, hijab: false, gh: 'bun', hc: '#3a2416' }), '#4aa3b8'], ['Cewek panjang', student(143, { girl: true, hijab: false, gh: 'long' }), '#8a63c8'], ['Hijab + topi', student(144, { girl: true, hijab: true, hc: '#f4f4f4' }), '#e0607a'], ['Hijab polos', CAST.murid3, '#3f8f6a']],
+    [['Bu Sri', CAST.busri, null], ['Guru piket', CAST.guru, null], ['Satpam', CAST.satpam, null], ['Pembina', CAST.pembina, null], ['Pemimpin upacara', CAST.pemimpin, null], ['PMR', CAST.pmr, null]],
+  ];
+  rows.forEach(r => r.forEach(([n, c, b]) => add(n, c, b)));
+  window.frame = row => {
+    scene.children.forEach(o => { if (!o.isLight && o !== window.__g && !L.some(([, c]) => c.root === o)) o.visible = false; });
+    ALL.forEach(c => { c.root.visible = false; }); L.forEach(([, c]) => { c.root.visible = false; });
+    for (const k in G) G[k].visible = false;
+    const r = rows[row]; const n = r.length, gap = 1.3;
+    scene.background.set('#dfe7ef'); scene.fog = null;
+    r.forEach(([, c], i) => { const x = (i - (n - 1) / 2) * gap; person(c, 0.3, x, 0, 0.12 * ((i % 2) ? -1 : 1), 'stand', { mood: 'calm' }); });
+    L.forEach(([, c]) => SR.updateLimbs(c));
+    const ground = (window.__g ||= (() => { const m = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: '#cfd6de', roughness: 1 })); m.rotation.x = -Math.PI / 2; m.receiveShadow = true; scene.add(m); return m; })());
+    look(V(0, 0.95, 9.4), V(0, 0.92, 0), 20); focus = V(0, 1, 0);
+    hemi.intensity = 1.1; sun.intensity = 2.4; U.uSat.value = 1.12; U.uCon.value = 1.05; U.uVig.value = 0.15; renderer.toneMappingExposure = 0.85; dof(0); post.bokeh.enabled = false;
+    sun.target.position.set(0, 1, 0); sun.position.set(-3, 8, 6); const sc = sun.shadow.camera; sc.left = sc.bottom = -6; sc.right = sc.top = 6; sc.near = 1; sc.far = 40; sc.updateProjectionMatrix();
+    U.uTime.value = 0.3; post.render(); og.clearRect(0, 0, WW, HH); og.drawImage(canvas, 0, 0); camera.updateMatrixWorld(); og.font = '700 24px PopB, sans-serif'; og.textAlign = 'center'; og.fillStyle = '#1b2430'; r.forEach(([nm], i) => { const [sx] = toScreen(V((i - (n - 1) / 2) * gap, 0, 0)); og.fillText(nm, sx, HH - 30); }); return out2.toDataURL('image/jpeg', 0.95);
+  };
+  window.DUR = 3; window.ready = true;
+} else { window.DUR = DUR; window.frame = frame; window.ready = true; }
