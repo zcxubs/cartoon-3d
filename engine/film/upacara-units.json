@@ -1,0 +1,436 @@
+[
+ {
+  "id": 0,
+  "kind": "N",
+  "who": "",
+  "text": "Pagi di gerbang SMA.",
+  "voice": "finn"
+ },
+ {
+  "id": 1,
+  "kind": "N",
+  "who": "",
+  "text": "Satpam mulai menutup gerbang pelan-pelan dan bel sekolah berbunyi.",
+  "voice": "finn"
+ },
+ {
+  "id": 2,
+  "kind": "N",
+  "who": "",
+  "text": "Raka berlari mengejar gerbang, tasnya goyang ke kiri-kanan, debu beterbangan di belakang kakinya.",
+  "voice": "finn"
+ },
+ {
+  "id": 3,
+  "kind": "D",
+  "who": "satpam",
+  "text": "Cepetan, Dek! Bapak itung sampai tiga!",
+  "voice": "finn"
+ },
+ {
+  "id": 4,
+  "kind": "D",
+  "who": "raka",
+  "text": "Satu... eh udah dua?!",
+  "voice": "finn"
+ },
+ {
+  "id": 5,
+  "kind": "N",
+  "who": "",
+  "text": "Raka menyelip lewat celah gerbang yang tinggal sedikit.",
+  "voice": "finn"
+ },
+ {
+  "id": 6,
+  "kind": "N",
+  "who": "",
+  "text": "Di tengah lari dia meraba kepalanya dan sadar topinya tidak ada, mukanya langsung freeze.",
+  "voice": "finn"
+ },
+ {
+  "id": 7,
+  "kind": "N",
+  "who": "",
+  "text": "Lapangan penuh murid berbaris rapi di bawah matahari terik, bendera sudah di tiang.",
+  "voice": "finn"
+ },
+ {
+  "id": 8,
+  "kind": "N",
+  "who": "",
+  "text": "Raka menyelip masuk ke barisan.",
+  "voice": "finn"
+ },
+ {
+  "id": 9,
+  "kind": "N",
+  "who": "",
+  "text": "Budi berbisik ke Raka.",
+  "voice": "finn"
+ },
+ {
+  "id": 10,
+  "kind": "D",
+  "who": "budi",
+  "text": "Topi lu mana?",
+  "voice": "finn"
+ },
+ {
+  "id": 11,
+  "kind": "D",
+  "who": "raka",
+  "text": "Ketinggalan di jemuran.",
+  "voice": "finn"
+ },
+ {
+  "id": 12,
+  "kind": "D",
+  "who": "budi",
+  "text": "Tenang. Gue ada solusi.",
+  "voice": "finn"
+ },
+ {
+  "id": 13,
+  "kind": "N",
+  "who": "",
+  "text": "Budi mengeluarkan kertas HVS dari tasnya, melipatnya cepat jadi topi, lalu memasangnya ke kepala Raka.",
+  "voice": "finn"
+ },
+ {
+  "id": 14,
+  "kind": "D",
+  "who": "raka",
+  "text": "Ini topi... koran?",
+  "voice": "finn"
+ },
+ {
+  "id": 15,
+  "kind": "D",
+  "who": "budi",
+  "text": "Hasil prakarya. Keren kan?",
+  "voice": "finn"
+ },
+ {
+  "id": 16,
+  "kind": "N",
+  "who": "",
+  "text": "Seorang murid cewek di sebelah melihat topi itu.",
+  "voice": "finn"
+ },
+ {
+  "id": 17,
+  "kind": "C",
+  "who": "murid1",
+  "text": "Eh, itu Raka pakai topi dari kertas?",
+  "voice": "naya"
+ },
+ {
+  "id": 18,
+  "kind": "N",
+  "who": "",
+  "text": "Guru piket berjalan menyusuri barisan memeriksa dasi, sabuk, dan kaos kaki.",
+  "voice": "finn"
+ },
+ {
+  "id": 19,
+  "kind": "N",
+  "who": "",
+  "text": "Murid-murid menarik perut dan meluruskan dasi.",
+  "voice": "finn"
+ },
+ {
+  "id": 20,
+  "kind": "N",
+  "who": "",
+  "text": "Guru piket berhenti di depan Raka dan menatap topi kertas itu lama sekali.",
+  "voice": "finn"
+ },
+ {
+  "id": 21,
+  "kind": "D",
+  "who": "guru",
+  "text": "Itu apa?",
+  "voice": "finn"
+ },
+ {
+  "id": 22,
+  "kind": "D",
+  "who": "raka",
+  "text": "Topi, Pak.",
+  "voice": "finn"
+ },
+ {
+  "id": 23,
+  "kind": "D",
+  "who": "guru",
+  "text": "Topi dari apa?",
+  "voice": "finn"
+ },
+ {
+  "id": 24,
+  "kind": "D",
+  "who": "raka",
+  "text": "Dari... niat.",
+  "voice": "finn"
+ },
+ {
+  "id": 25,
+  "kind": "D",
+  "who": "guru",
+  "text": "Maju ke depan. Barisan khusus.",
+  "voice": "finn"
+ },
+ {
+  "id": 26,
+  "kind": "N",
+  "who": "",
+  "text": "Raka berjalan sendirian ke depan lapangan di bawah sorotan semua murid yang menahan tawa.",
+  "voice": "finn"
+ },
+ {
+  "id": 27,
+  "kind": "N",
+  "who": "",
+  "text": "Pemimpin upacara cewek memberi aba-aba.",
+  "voice": "finn"
+ },
+ {
+  "id": 28,
+  "kind": "C",
+  "who": "pemimpin",
+  "text": "Siap, grak! Penghormatan kepada Sang Merah Putih, hormat, grak!",
+  "voice": "naya"
+ },
+ {
+  "id": 29,
+  "kind": "N",
+  "who": "",
+  "text": "Bendera naik pelan, lagu Indonesia Raya mulai.",
+  "voice": "finn"
+ },
+ {
+  "id": 30,
+  "kind": "N",
+  "who": "",
+  "text": "Dari barisan terdengar satu suara yang paling keras dan paling meleset: Budi menyanyi sepenuh hati, murid di sekitarnya menoleh.",
+  "voice": "finn"
+ },
+ {
+  "id": 31,
+  "kind": "N",
+  "who": "",
+  "text": "Raka di barisan khusus ikut hormat, topi kertasnya pelan-pelan melorot.",
+  "voice": "finn"
+ },
+ {
+  "id": 32,
+  "kind": "N",
+  "who": "",
+  "text": "Pembina upacara berpidato dari jauh, suaranya samar.",
+  "voice": "finn"
+ },
+ {
+  "id": 33,
+  "kind": "D",
+  "who": "pembina",
+  "text": "Anak-anakku sekalian, hari ini bapak ingin berbicara tentang disiplin.",
+  "voice": "finn"
+ },
+ {
+  "id": 34,
+  "kind": "N",
+  "who": "",
+  "text": "Matahari makin terik.",
+  "voice": "finn"
+ },
+ {
+  "id": 35,
+  "kind": "N",
+  "who": "",
+  "text": "Murid-murid mulai goyang, ada yang bersandar ke teman, ada yang diam-diam mengipas pakai topi.",
+  "voice": "finn"
+ },
+ {
+  "id": 36,
+  "kind": "N",
+  "who": "",
+  "text": "Satu murid oleng lalu jatuh.",
+  "voice": "finn"
+ },
+ {
+  "id": 37,
+  "kind": "N",
+  "who": "",
+  "text": "Petugas PMR cewek datang membawa tandu dan teh manis, murid di sekitarnya menonton dengan iri.",
+  "voice": "finn"
+ },
+ {
+  "id": 38,
+  "kind": "C",
+  "who": "pmr",
+  "text": "Minum dulu ya, ini teh manisnya.",
+  "voice": "naya"
+ },
+ {
+  "id": 39,
+  "kind": "N",
+  "who": "",
+  "text": "Dimas berbisik ke Raka dari barisan sebelah.",
+  "voice": "finn"
+ },
+ {
+  "id": 40,
+  "kind": "D",
+  "who": "dimas",
+  "text": "Eh, hari ini ulangan matematika lho.",
+  "voice": "finn"
+ },
+ {
+  "id": 41,
+  "kind": "D",
+  "who": "raka",
+  "text": "Hah?",
+  "voice": "finn"
+ },
+ {
+  "id": 42,
+  "kind": "D",
+  "who": "dimas",
+  "text": "Gue udah belajar semalam. Tapi lu jangan nyontek ke gue ya.",
+  "voice": "finn"
+ },
+ {
+  "id": 43,
+  "kind": "D",
+  "who": "raka",
+  "text": "Gue nggak ngomong apa-apa.",
+  "voice": "finn"
+ },
+ {
+  "id": 44,
+  "kind": "D",
+  "who": "dimas",
+  "text": "Iya, makanya gue ingetin duluan.",
+  "voice": "finn"
+ },
+ {
+  "id": 45,
+  "kind": "N",
+  "who": "",
+  "text": "Di barisan belakang Bagas nyengir, menarik karet gelang dari saku, membidik, lalu menyentilnya.",
+  "voice": "finn"
+ },
+ {
+  "id": 46,
+  "kind": "N",
+  "who": "",
+  "text": "Karet gelang mengenai peci guru piket yang sedang lewat dan peci itu miring.",
+  "voice": "finn"
+ },
+ {
+  "id": 47,
+  "kind": "N",
+  "who": "",
+  "text": "Lapangan mendadak sunyi total.",
+  "voice": "finn"
+ },
+ {
+  "id": 48,
+  "kind": "D",
+  "who": "guru",
+  "text": "Siapa?",
+  "voice": "finn"
+ },
+ {
+  "id": 49,
+  "kind": "N",
+  "who": "",
+  "text": "Semua murid refleks menunjuk ke depan, ke satu orang, yaitu Raka.",
+  "voice": "finn"
+ },
+ {
+  "id": 50,
+  "kind": "N",
+  "who": "",
+  "text": "Seorang murid cewek ikut menunjuk.",
+  "voice": "finn"
+ },
+ {
+  "id": 51,
+  "kind": "C",
+  "who": "murid2",
+  "text": "Itu, Pak, yang di depan!",
+  "voice": "naya"
+ },
+ {
+  "id": 52,
+  "kind": "D",
+  "who": "raka",
+  "text": "Lah, saya dari tadi di sini, Pak!",
+  "voice": "finn"
+ },
+ {
+  "id": 53,
+  "kind": "N",
+  "who": "",
+  "text": "Murid cewek lain menggeleng pelan.",
+  "voice": "finn"
+ },
+ {
+  "id": 54,
+  "kind": "C",
+  "who": "murid3",
+  "text": "Kasihan banget Raka.",
+  "voice": "naya"
+ },
+ {
+  "id": 55,
+  "kind": "N",
+  "who": "",
+  "text": "Budi berbisik ke Bagas.",
+  "voice": "finn"
+ },
+ {
+  "id": 56,
+  "kind": "D",
+  "who": "budi",
+  "text": "Gila lu.",
+  "voice": "finn"
+ },
+ {
+  "id": 57,
+  "kind": "N",
+  "who": "",
+  "text": "Upacara bubar.",
+  "voice": "finn"
+ },
+ {
+  "id": 58,
+  "kind": "N",
+  "who": "",
+  "text": "Raka berjalan lunglai sambil menyeret topi kertasnya yang sudah lemas.",
+  "voice": "finn"
+ },
+ {
+  "id": 59,
+  "kind": "N",
+  "who": "",
+  "text": "Di ujung lapangan Bu Sri berdiri memegang map lembar ulangan, sinar matahari memantul di kacamatanya.",
+  "voice": "finn"
+ },
+ {
+  "id": 60,
+  "kind": "C",
+  "who": "busri",
+  "text": "Raka. Kamu duluan masuk. Ulangannya dimulai sekarang.",
+  "voice": "naya"
+ },
+ {
+  "id": 61,
+  "kind": "N",
+  "who": "",
+  "text": "Layar freeze dengan bunyi dramatis.",
+  "voice": "finn"
+ }
+]

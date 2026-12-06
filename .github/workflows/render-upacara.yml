@@ -1,0 +1,97 @@
+name: Render Senin Paling Sial Part 1
+
+# Manual: Actions -> "Render Senin Paling Sial Part 1" -> Run workflow.
+#  - preview: a contact sheet of ~20 stills (about 1 minute) to check the look first.
+#  - video  : renders every frame in parallel shards, then adds voice + SFX -> MP4 (1080x1920, 30 fps).
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "preview = contact sheet, video = full render"
+        type: choice
+        options: [preview, video]
+        default: video
+      width:
+        description: Width (px)
+        default: "1080"
+      height:
+        description: Height (px)
+        default: "1920"
+      fps:
+        description: FPS
+        default: "30"
+      sfx_volume:
+        description: SFX volume (0 = none, 0.4 = subtle)
+        default: "0.4"
+
+env:
+  CHROME: /usr/bin/google-chrome
+  PAGE: upacara.html
+  SHARDS: 16
+
+jobs:
+  preview:
+    if: inputs.mode == 'preview'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: engine/package-lock.json }
+      - run: npm ci
+        working-directory: engine
+      - run: bash scripts/fetch-assets.sh
+      - name: Render stills
+        working-directory: engine
+        run: node render-page.cjs out/still.mp4 ${{ inputs.width }} ${{ inputs.height }} ${{ inputs.fps }} 1.2 8 13 16 20 27 35 45 55 72 80 90 100 110 114 122 130 142 148 155 163 172 180 184
+      - name: Contact sheet
+        working-directory: engine/out
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+          montage still-*.jpg -tile 8x -geometry 180x320+3+3 -background '#161616' sheet.jpg
+      - uses: actions/upload-artifact@v4
+        with: { name: preview-upacara, path: "engine/out/sheet.jpg\nengine/out/still-*.jpg", retention-days: 7 }
+
+  render:
+    if: inputs.mode == 'video'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: engine/package-lock.json }
+      - run: npm ci
+        working-directory: engine
+      - run: bash scripts/fetch-assets.sh
+      - name: Render frames (shard ${{ matrix.shard }} of ${{ env.SHARDS }})
+        working-directory: engine
+        env:
+          SHARD_INDEX: ${{ matrix.shard }}
+          SHARD_COUNT: ${{ env.SHARDS }}
+          FRAMES_DIR: out/frames
+        run: node render-page.cjs out/x.mp4 ${{ inputs.width }} ${{ inputs.height }} ${{ inputs.fps }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "frames-${{ matrix.shard }}", path: engine/out/frames, retention-days: 1 }
+
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "frames-*", merge-multiple: true, path: frames }
+      - name: Install ffmpeg + python deps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install --quiet numpy scipy
+      - name: Assemble (frames + narration + SFX)
+        env:
+          SFX_VOLUME: ${{ inputs.sfx_volume }}
+        run: bash scripts/assemble-upacara.sh frames ${{ inputs.fps }} out/senin-paling-sial-part1.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: senin-paling-sial-part1, path: "out/senin-paling-sial-part1.mp4\nout/sfx-upacara.wav", retention-days: 14 }

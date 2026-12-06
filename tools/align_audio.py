@@ -62,47 +62,45 @@ for s, e in seg:
     cum.append(acc)
 total_speech = acc
 
-# ---- 2. sentence boundaries by DP
+# ---- 2. assign contiguous groups of speech segments to sentences (duration-model DP)
+# Every unit gets >=1 segment; cost = squared log-ratio between its speech time and the time expected from its spoken length,
+# plus a small penalty for cutting at a short (comma-sized) pause.
+import math
 sents = [l.strip() for l in open(script, encoding='utf-8') if l.strip()]
 W = [sum(weight(w) for w in s.split()) for s in sents]
 S = len(sents)
-cw = []
-a = 0
-for w in W:
-    a += w
-    cw.append(a)
-exp = [cw[i] / cw[-1] * total_speech for i in range(S - 1)]
+rate = total_speech / sum(W)
+segd = [e - s for s, e in seg]
+pre = [0.0]
+for d in segd: pre.append(pre[-1] + d)
+def ucost(i, a, b):                      # unit i takes segments a..b-1
+    d = pre[b] - pre[a]; ex = W[i] * rate
+    c = math.log(max(d, 0.08) / ex) ** 2 * 10
+    if a > 0:                            # cut between segment a-1 and a
+        g = gap[a - 1]
+        if g < 0.28: c += (0.28 - g) * 40
+    return c
 INF = 1e18
-# a sentence boundary must sit in a real pause (commas are shorter); relax only if there are not enough long pauses
-MIN_B = 0.27
-while sum(1 for g in gap if g >= MIN_B) < S - 1 and MIN_B > 0.1: MIN_B -= 0.02
-bad = lambda k: 0 if gap[k] >= MIN_B else 400.0
-dp = [[INF] * (M - 1) for _ in range(S - 1)]
-bk = [[-1] * (M - 1) for _ in range(S - 1)]
-for k in range(M - 1):
-    dp[0][k] = (cum[k] - exp[0]) ** 2 - 4.0 * min(gap[k], 0.7) + bad(k)
-for i in range(1, S - 1):
-    best, bi = INF, -1
-    for k in range(i, M - 1):
-        kp = k - 1
-        if dp[i - 1][kp] < best: best, bi = dp[i - 1][kp], kp
-        if best < INF:
-            dp[i][k] = best + (cum[k] - exp[i]) ** 2 - 4.0 * min(gap[k], 0.7) + bad(k)
-            bk[i][k] = bi
-k = min(range(S - 2, M - 1), key=lambda j: dp[S - 2][j])
-cuts = [k]
-for i in range(S - 2, 0, -1):
-    k = bk[i][k]
-    cuts.append(k)
-cuts = cuts[::-1]                      # cut j = index of the segment that ENDS sentence j
+f = [[INF] * (M + 1) for _ in range(S + 1)]; bk = [[-1] * (M + 1) for _ in range(S + 1)]
+f[0][0] = 0.0
+for i in range(1, S + 1):
+    for m in range(i, M + 1):
+        best, bi = INF, -1
+        for k in range(i - 1, m):
+            if f[i - 1][k] >= INF: continue
+            v = f[i - 1][k] + ucost(i - 1, k, m)
+            if v < best: best, bi = v, k
+        f[i][m] = best; bk[i][m] = bi
+cuts = []; m = M
+for i in range(S, 0, -1):
+    k = bk[i][m]; cuts.append((k, m)); m = k
+groups = cuts[::-1]
+MIN_B = 0.0
 
 # ---- 3. words
 res = []
-prev = -1
 for i, text in enumerate(sents):
-    last = cuts[i] if i < S - 1 else M - 1
-    segs = seg[prev + 1:last + 1]
-    prev = last
+    segs = seg[groups[i][0]:groups[i][1]]
     words = text.split()
     ww = [weight(w) for w in words]
     tot = sum(ww)

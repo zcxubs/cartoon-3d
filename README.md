@@ -62,3 +62,6 @@ Peta 3D (negara diekstrusi dari world-atlas), orang-orang anonim, narasi ElevenL
 - Sinkron suara-naskah: `python3 tools/align_audio.py assets/audio/ww1-voice.mp3 engine/film/ww1-script.txt engine/film/ww1-timeline.json`.
 - Cue visual/SFX: `engine/film/ww1-cues.json`. Adegan: `engine/ww1.js`. SFX: `tools/make_sfx_ww1.py` (volume lewat input `sfx_volume`, 0 = tanpa SFX).
 - Catatan: batas negara di peta adalah negara modern (aproksimasi, bukan batas 1914).
+
+## Senin Paling Sial — Part 1 (Upacara)
+3D short from two ElevenLabs recordings (`assets/audio/upacara-finn.mp3`, `upacara-naya.mp3`). `engine/upacara.js` + `upacara.html`; timing comes from `tools/align_audio.py` → `tools/build_upacara.py`. Render with Actions → **Render Senin Paling Sial Part 1** (1080x1920, 30 fps, artifact `senin-paling-sial-part1`).
