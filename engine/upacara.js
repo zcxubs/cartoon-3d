@@ -222,7 +222,7 @@ function person(c, t, x, z, ry, act = 'stand', o = {}) {
 
 // ================= world: gate =================
 const MAT = { paving: '#bdb8aa', wall: '#ece4d0', roof: '#a8503a', grass: '#7aa956', asphalt: '#55565c' };
-const SIGN = (() => { const c = document.createElement('canvas'); c.width = 1024; c.height = 160; const g = c.getContext('2d'); g.fillStyle = '#1f4e8c'; g.fillRect(0, 0, 1024, 160); g.fillStyle = '#fff'; g.font = '84px Anton, Impact, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('SMA HARAPAN BANGSA', 512, 86); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const SIGN = (() => { const c = document.createElement('canvas'); c.width = 1024; c.height = 160; const g = c.getContext('2d'); g.fillStyle = '#1f4e8c'; g.fillRect(0, 0, 1024, 160); g.fillStyle = '#fff'; g.font = '84px Anton, Impact, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('SMA NEGERI 404', 512, 86); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
 const sunGlow = new THREE.Mesh(new THREE.CircleGeometry(5, 32), new THREE.MeshBasicMaterial({ color: '#fff7d6', transparent: true, opacity: 0.9, fog: false })); sunGlow.position.set(-26, 38, -60); scene.add(sunGlow); sunGlow.visible = false;
 function tree(g, x, z, s = 1) { cy(g, 0.15 * s, 0.22 * s, 2.4 * s, '#5a3d2a', x, 1.2 * s, z, { ink: false }); for (const [dx, dy, dz, r] of [[0, 3.2, 0, 1.5], [0.9, 2.7, 0.3, 1.1], [-0.8, 2.8, -0.2, 1.2]]) { const m = new THREE.Mesh(new THREE.SphereGeometry(r * s, 14, 10), fm(['#4c8f45', '#5aa04f'][Math.abs(Math.round(x + z)) % 2])); m.position.set(x + dx * s, dy * s, z + dz * s); m.castShadow = true; g.add(m); } }
 function building(g, cx, cz, w, ry = 0) {
@@ -620,7 +620,7 @@ if (Q.get('runlab') === '1') {
       const pw = 14, pz = fz + 3.8;
       bx(b, pw, H + 1.2, 4.2, '#efe3c6', 0, (H + 1.2) / 2, pz - 0.2, { ink: false });
       const prm = new THREE.Mesh(roofGeo(pw + 1.4, 6.0, 2.6), fm('#b4533a')); prm.position.set(0, H + 1.2, pz - 0.2); prm.castShadow = true; b.add(prm); bx(b, pw + 1.4, 0.3, 6.0, '#9a4630', 0, H + 1.1, pz - 0.2, { ink: false });
-      plane(b, 11, 1.7, sTex('SMA HARAPAN BANGSA', '#1f4e8c', '#fff', 1100, 170, 96), 0, H - 1.3, pz + 1.92);
+      plane(b, 11, 1.7, sTex('SMA NEGERI 404', '#1f4e8c', '#fff', 1100, 170, 96), 0, H - 1.3, pz + 1.92);
       plane(b, 6, 1.0, sTex('SELAMAT DATANG DI SEKOLAH KAMI', '#f2c230', '#222', 1200, 160, 70), 0, 4.7, pz + 1.93);
       const cl = new THREE.Mesh(new THREE.CircleGeometry(0.85, 28), new THREE.MeshBasicMaterial({ color: '#fbfbf5' })); cl.position.set(0, H + 0.8, pz + 1.93); b.add(cl); tor(b, 0.85, 0.07, '#2a2a30', 0, H + 0.8, pz + 1.94); bx(b, 0.06, 0.55, 0.04, '#222', 0, H + 0.95, pz + 1.97, { ink: false }); bx(b, 0.4, 0.06, 0.04, '#222', 0.18, H + 0.8, pz + 1.97, { ink: false });
       bx(b, 4.4, 3.0, 0.2, '#5a3d2a', 0, 1.8, pz + 1.95, { ink: false }); bx(b, 0.08, 2.8, 0.22, '#e0c88a', 0, 1.8, pz + 1.97, { ink: false });
@@ -636,7 +636,7 @@ if (Q.get('runlab') === '1') {
   // ---------- fence + gate at front
   for (const sx of [-1, 1]) { bx(S, 26, 1.1, 0.4, '#ece4d0', sx * 21, 0.55, 32, { ink: false }); for (let i = 0; i < 32; i++) cy(S, 0.03, 0.03, 1.2, '#2a2a30', sx * (8.4 + i * 0.8), 1.7, 32, { ink: false }); bx(S, 26, 0.09, 0.09, '#2a2a30', sx * 21, 2.3, 32, { ink: false }); bx(S, 26, 0.09, 0.09, '#2a2a30', sx * 21, 1.3, 32, { ink: false }); }
   for (const x of [-7.4, 7.4]) { bx(S, 0.8, 3.4, 0.8, '#ece4d0', x, 1.7, 32, { ink: false }); bx(S, 1.0, 0.2, 1.0, '#cfc7b2', x, 3.5, 32, { ink: false }); const gb = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 8), fm('#d4b24c')); gb.position.set(x, 3.85, 32); S.add(gb); }
-  bx(S, 14.8, 1.5, 0.5, '#1f4e8c', 0, 4.3, 32, { ink: true }); plane(S, 13.6, 1.3, sTex('SMA HARAPAN BANGSA', '#1f4e8c', '#fff', 1300, 150, 90), 0, 4.3, 32.28);
+  bx(S, 14.8, 1.5, 0.5, '#1f4e8c', 0, 4.3, 32, { ink: true }); plane(S, 13.6, 1.3, sTex('SMA NEGERI 404', '#1f4e8c', '#fff', 1300, 150, 90), 0, 4.3, 32.28);
   // ---------- flagpole (center of upacara field)
   const FP = { x: -12, z: -8 }; bx(S, 3, 0.35, 3, '#d6cdb5', FP.x, 0.18, FP.z); cy(S, 0.09, 0.13, 11.2, '#d9dde4', FP.x, 5.9, FP.z, { ink: true }); const fb = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), fm('#d4b24c')); fb.position.set(FP.x, 11.6, FP.z); S.add(fb);
   const sFlagGeo = new THREE.PlaneGeometry(3.0, 2.0, 16, 6), sFlag = new THREE.Mesh(sFlagGeo, new THREE.MeshBasicMaterial({ map: flagTex, side: THREE.DoubleSide })); S.add(sFlag); const sFlagBase = sFlagGeo.attributes.position.array.slice();
