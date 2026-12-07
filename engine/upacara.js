@@ -160,6 +160,18 @@ function paperHat(c, tilt = 0, fwd = 0, sx = 0) {
   const band = new THREE.Mesh(new THREE.CylinderGeometry(0.325, 0.335, 0.07, 28, 1, true), (() => { const mm = flat('#e2dfd0'); mm.side = THREE.DoubleSide; return mm; })()); band.position.set(0, Y0 - 0.2 + 0.0, 0); grp.add(band);
   grp.position.set(sx, 0.2 + 0.1, 0); grp.rotation.set(fwd, 0, tilt); c.head.add(grp); c.paperHat = grp; return grp;
 }
+// school backpack, parented to the Spine1 bone so it follows leaning/bending and never floats
+function backpack(c, col = '#2c5fa8', col2 = '#1e4378') {
+  const g = new THREE.Group(), rr = (w, h, r, d, bev) => { const sh = new THREE.Shape(); sh.moveTo(-w / 2 + r, -h / 2); sh.lineTo(w / 2 - r, -h / 2); sh.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r); sh.lineTo(w / 2, h / 2 - r); sh.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2); sh.lineTo(-w / 2 + r, h / 2); sh.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r); sh.lineTo(-w / 2, -h / 2 + r); sh.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2); const e = new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 3 }); e.translate(0, 0, -d / 2); return e; };
+  const add = (geo, color, x, y, z, ink = 0.03) => { const m = new THREE.Mesh(geo, flat(color)); m.position.set(x, y, z); m.castShadow = true; const k = new THREE.Mesh(geo, HAIR_INK); k.scale.setScalar(1 + ink); m.add(k); g.add(m); return m; };
+  add(rr(0.44, 0.54, 0.12, 0.16, 0.03), col, 0, 0, 0, 0.04);                 // main body
+  add(rr(0.34, 0.24, 0.08, 0.07, 0.02), col2, 0, -0.1, -0.13, 0.05);         // front pocket
+  add(new THREE.BoxGeometry(0.3, 0.014, 0.02), '#e9c04a', 0, 0.0, -0.17, 0); // zipper
+  add(new THREE.TorusGeometry(0.06, 0.016, 6, 14, Math.PI), col2, 0, 0.3, 0, 0.1);   // carry handle
+  for (const sx of [-1, 1]) add(new THREE.BoxGeometry(0.05, 0.4, 0.1), '#23262e', sx * 0.2, 0.02, 0.12, 0.05);
+  return g;
+}
+const attachPack = (c, col, col2, pos = [0, 1.14, -0.3]) => { const g = backpack(c, col, col2); g.position.set(...pos); c.root.add(g); c.root.updateMatrixWorld(true); c.bone('Spine1').attach(g); c.pack = g; return g; };
 const UNI = { boy: '#6f7584', girl: '#8a8f9c', shirt: '#f3f3f0' };
 function student(i, o = {}) {
   const girl = o.girl ?? (i % 3 === 1), hijab = o.hijab ?? (girl && i % 2 === 0), bw = o.bw ?? (0.74 + 0.16 * rnd(i + 3)), bot = girl ? UNI.girl : UNI.boy;
@@ -865,7 +877,7 @@ if (Q.get('runlab') === '1') {
   };
   window.DUR = 3; window.ready = true;
 } else if (Q.get('lineup') === '1') {
-  const pack = (c, col, col2 = '#1e4378') => { const g = new THREE.Group(); bx(g, 0.42, 0.55, 0.22, col, 0, 0, 0); bx(g, 0.34, 0.2, 0.06, col2, 0, -0.12, 0.13, { ink: false }); g.position.set(0, 1.0, -0.3); c.root.add(g); return g; };
+  const pack = (c, col, col2 = '#1e4378') => attachPack(c, col, col2);
   const L = window.LINEUP = [];
   const add = (name, c, bag) => { if (bag) pack(c, bag); L.push([name, c]); };
   const rows = [
@@ -876,18 +888,18 @@ if (Q.get('runlab') === '1') {
   const mkRaka = (tilt, fwd, sx) => { const c = student(100, { girl: false, noHat: true, hair: 'short', hc: '#1d1b20', bw: 0.84 }); paperHat(c, tilt, fwd, sx); return c; };
   const RA = mkRaka(0, 0, 0), RB = mkRaka(0.42, 0.12, -0.04);
   const ang = [['depan', 0], ['serong', 0.7], ['samping', 1.45], ['belakang', Math.PI]];
-  rows.push(ang.map(([n, a]) => ['Topi lurus - ' + n, mkRaka(0, 0, 0), '#2c5fa8', a]), ang.map(([n, a]) => ['Topi miring - ' + n, mkRaka(0.42, 0.12, -0.04), '#2c5fa8', a]));
+  rows.push(ang.map(([n, a]) => ['Topi lurus - ' + n, mkRaka(0, 0, 0), null, a]), ang.map(([n, a]) => ['Topi miring - ' + n, mkRaka(0.42, 0.12, -0.04), null, a]), ang.map(([n, a]) => ['Raka tas - ' + n, mkRaka(0.42, 0.12, -0.04), '#2c5fa8', a]));
   rows.forEach(r => r.forEach(([n, c, b]) => add(n, c, b)));
   window.frame = row => {
     scene.children.forEach(o => { if (!o.isLight && o !== window.__g && !L.some(([, c]) => c.root === o)) o.visible = false; });
     ALL.forEach(c => { c.root.visible = false; }); L.forEach(([, c]) => { c.root.visible = false; });
     for (const k in G) G[k].visible = false;
-    const r = rows[row]; const n = r.length, gap = row >= 3 ? 0.95 : 1.3;
+    const r = rows[row]; const n = r.length, gap = (row >= 3 && row < 5) ? 0.95 : 1.3;
     scene.background.set('#dfe7ef'); scene.fog = null;
     r.forEach(([, c], i) => { const x = (i - (n - 1) / 2) * gap; person(c, 0.3, x, 0, r[i][3] ?? 0.12 * ((i % 2) ? -1 : 1), 'stand', { mood: 'calm' }); });
     L.forEach(([, c]) => SR.updateLimbs(c));
     const ground = (window.__g ||= (() => { const m = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: '#cfd6de', roughness: 1 })); m.rotation.x = -Math.PI / 2; m.receiveShadow = true; scene.add(m); return m; })());
-    if (row >= 3) look(V(0, 1.3, 15), V(0, 1.22, 0), 20); else look(V(0, 0.95, 9.4), V(0, 0.92, 0), 20); focus = V(0, 1, 0);
+    if (row >= 3 && row < 5) look(V(0, 1.3, 15), V(0, 1.22, 0), 20); else look(V(0, 0.95, row === 5 ? 22 : 9.4), V(0, 0.92, 0), 20); focus = V(0, 1, 0);
     hemi.intensity = 1.1; sun.intensity = 2.4; U.uSat.value = 1.12; U.uCon.value = 1.05; U.uVig.value = 0.15; renderer.toneMappingExposure = 0.85; dof(0); post.bokeh.enabled = false;
     sun.target.position.set(0, 1, 0); sun.position.set(-3, 8, 6); const sc = sun.shadow.camera; sc.left = sc.bottom = -6; sc.right = sc.top = 6; sc.near = 1; sc.far = 40; sc.updateProjectionMatrix();
     U.uTime.value = 0.3; post.render(); og.clearRect(0, 0, WW, HH); og.drawImage(canvas, 0, 0); camera.updateMatrixWorld(); og.font = '700 24px PopB, sans-serif'; og.textAlign = 'center'; og.fillStyle = '#1b2430'; r.forEach(([nm], i) => { const [sx] = toScreen(V((i - (n - 1) / 2) * gap, 0, 0)); og.fillText(nm, sx, HH - 30); }); return out2.toDataURL('image/jpeg', 0.95);
