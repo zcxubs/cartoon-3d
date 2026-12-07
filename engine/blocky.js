@@ -80,7 +80,12 @@ function raka(opt = {}) {
   const nose = new THREE.Mesh(new RoundedBoxGeometry(0.15, 0.115, 0.12, 4, 0.045), M(opt.nose || '#c38455', 0.55)); nose.position.set(0, 0.33, 0.495); nose.castShadow = true; head.add(nose);
   const hairM = M(HC, 0.5);
   const capBase = () => { const cap = rb(1.04, 0.22, 0.98, 0.1, HC, 0.5); cap.position.set(0, 0.9, -0.02); head.add(cap); const back = rb(1.02, 0.5, 0.26, 0.1, HC, 0.5); back.position.set(0, 0.68, -0.36); head.add(back); for (const sx of [-1, 1]) { const f = rb(0.07, 0.34, 0.62, 0.03, opt.fade || '#2f241d', 0.6); f.position.set(sx * 0.505, 0.72, -0.06); head.add(f); } };
-  if (opt.hair === 'spiky') {
+  if (opt.hair === 'std') {
+    const top = rb(1.04, 0.3, 0.98, 0.13, HC, 0.5); top.position.set(0, 1.0, -0.02); head.add(top);
+    const back = rb(1.04, 0.62, 0.28, 0.12, HC, 0.5); back.position.set(0, 0.68, -0.38); head.add(back);
+    for (const sx of [-1, 1]) { const sd = rb(0.1, 0.4, 0.74, 0.05, HC, 0.5); sd.position.set(sx * 0.5, 0.76, -0.06); head.add(sd); }
+    const fr = rb(0.98, 0.13, 0.17, 0.06, HC, 0.5); fr.position.set(0, 0.95, 0.46); head.add(fr);
+  } else if (opt.hair === 'spiky') {
     capBase();
     const sp = (x, z, h, w, rx, rz) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.12, w, h, 4, 1), hairM); m.position.set(x + rz * -0.12, 0.98 + h / 2, z + rx * 0.12); m.rotation.set(rx, Math.PI / 4, rz); m.castShadow = true; head.add(m); };
     [[-0.34, 0.3, 0.42, 0.26, -0.3, 0.3], [0.0, 0.32, 0.56, 0.28, -0.35, 0], [0.34, 0.3, 0.42, 0.26, -0.3, -0.3],
@@ -125,7 +130,7 @@ window.frame = t => {
   if (t === 1) return setup(moods.slice(0, 3).map((m, i) => [raka({ mood: m, hat: false, pack: false }), -2.5 + i * 2.5, 0]), [0, 2.35, 9.5], { at: [0, 1.9, 0], fov: 30 });
   if (t === 2) return setup(moods.slice(3).map((m, i) => [raka({ mood: m, hat: false, pack: false }), -2.5 + i * 2.5, 0]), [0, 2.35, 9.5], { at: [0, 1.9, 0], fov: 30 });
 };
-const BUDI = { name: 'BUDI', skin: '#f3d3bb', skinD: '#e0b698', nose: '#f0c3a4', hair: 'quiff', hc: '#1c1511', hat: false, bag: '#c0392b', bag2: '#8f2a20', sx: 1.08 };
+const BUDI = { name: 'BUDI', skin: '#f3d3bb', skinD: '#e0b698', nose: '#f0c3a4', hair: 'std', hc: '#1c1511', hat: false, bag: '#c0392b', bag2: '#8f2a20', sx: 1.08 };
 const prevF = window.frame;
 window.frame = t => {
   if (t === 10) return setup([[raka(BUDI), -3.9, 0], [raka(BUDI), -1.3, 0.75], [raka(BUDI), 1.3, 1.5], [raka(BUDI), 3.9, Math.PI]], [0, 1.9, 13.5], { at: [0, 1.7, 0], fov: 28 });
