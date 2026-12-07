@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { buildSchool } from './schoolset.js';
 const Q = new URLSearchParams(location.search), W = +Q.get('w') || 1800, H = +Q.get('h') || 1000;
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setSize(W, H); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.outputColorSpace = THREE.SRGBColorSpace; document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene(); scene.background = new THREE.Color('#d9e3ea');
@@ -230,5 +231,26 @@ window.frame = t => {
   if (t >= 30 && t <= 34) { const sl = CASTSPEC.slice((t - 30) * 4, (t - 30) * 4 + 4); return setup(sl.map(([, o], i) => [char(o), -3.9 + i * 2.6, 0.12 * (i % 2 ? -1 : 1)]), [0, 2.0, 15.5], { at: [0, 1.85, 0], fov: 28 }); }
   return prevF3(t);
 };
+
+// ===================== school preview =====================
+let SCH = null;
+function schoolShot(cam, at, fov, people = [], sunPos = [-30, 50, 40]) {
+  if (!SCH) { SCH = buildSchool(scene); scene.remove(ground); scene.background = null; sun.shadow.camera.left = -70; sun.shadow.camera.right = 70; sun.shadow.camera.top = 55; sun.shadow.camera.bottom = -45; sun.shadow.camera.near = 1; sun.shadow.camera.far = 200; sun.shadow.mapSize.set(4096, 4096); sun.shadow.camera.updateProjectionMatrix(); hemiSet(); }
+  SCH.group.visible = true; SCH.tick(1.3);
+  cur.forEach(o => scene.remove(o)); cur = []; people.forEach(([p, x, z, ry]) => { p.position.set(x, 0, z); p.rotation.y = ry; scene.add(p); cur.push(p); });
+  sun.position.set(...sunPos); sun.target.position.set(0, 0, 0); scene.add(sun.target); sun.intensity = 3.0;
+  const c = new THREE.PerspectiveCamera(fov, W / H, 0.5, 900); c.position.set(...cam); c.lookAt(...at); renderer.render(scene, c); return renderer.domElement.toDataURL('image/jpeg', 0.95);
+}
+function hemiSet() { scene.children.forEach(o => { if (o.isHemisphereLight) o.intensity = 1.25; }); }
+const prevF4 = window.frame;
+window.frame = t => {
+  const crowd = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 8; c++) { const sp = CASTSPEC[(r * 3 + c * 5) % 9][1]; crowd.push([char({ ...sp, bag: undefined, name: undefined, hat: sp.hat === 'paper' ? 'topi' : sp.hat }), -9 + c * 2.5, -3 + r * 3, Math.PI]); }
+  if (t === 40) return schoolShot([0, 9, 44], [0, 8, -14], 42, crowd);
+  if (t === 41) return schoolShot([-30, 24, 46], [6, 4, -6], 46, crowd);
+  if (t === 42) return schoolShot([-3, 3.4, 46], [0, 6, 0], 44, [[char(CASTSPEC[1][1]), 1, 33, 0.2], [char(CASTSPEC[0][1]), -1.4, 31, 0.1]]);
+  if (t === 43) return schoolShot([-24, 3.4, -3.6], [14, 4.5, -12], 52, crowd.slice(0, 10), [-20, 40, 30]);
+  return prevF4(t);
+};
 window.DUR = 3;
+
  window.ready = true;
