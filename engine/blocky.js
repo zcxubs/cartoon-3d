@@ -84,7 +84,8 @@ function raka(opt = {}) {
     const top = rb(1.04, 0.3, 0.98, 0.13, HC, 0.5); top.position.set(0, 1.0, -0.02); head.add(top);
     const back = rb(1.04, 0.62, 0.28, 0.12, HC, 0.5); back.position.set(0, 0.68, -0.38); head.add(back);
     for (const sx of [-1, 1]) { const sd = rb(0.1, 0.4, 0.74, 0.05, HC, 0.5); sd.position.set(sx * 0.5, 0.76, -0.06); head.add(sd); }
-    const fr = rb(0.98, 0.13, 0.17, 0.06, HC, 0.5); fr.position.set(0, 0.95, 0.46); head.add(fr);
+    const bang = rb(1.0, 0.16, 0.18, 0.07, HC, 0.5); bang.position.set(0, 0.93, 0.455); head.add(bang);
+    [[-0.4, 0.3, 0.1], [-0.2, 0.36, -0.04], [0.0, 0.31, 0.06], [0.2, 0.37, -0.06], [0.4, 0.29, 0.12]].forEach(([x, h, r]) => { const b = rb(0.2, h, 0.15, 0.06, HC, 0.5); b.position.set(x, 0.96 - h / 2, 0.47); b.rotation.z = r; head.add(b); });   // bangs touching the forehead
   } else if (opt.hair === 'spiky') {
     capBase();
     const sp = (x, z, h, w, rx, rz) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.12, w, h, 4, 1), hairM); m.position.set(x + rz * -0.12, 0.98 + h / 2, z + rx * 0.12); m.rotation.set(rx, Math.PI / 4, rz); m.castShadow = true; head.add(m); };
