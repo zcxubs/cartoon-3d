@@ -143,6 +143,23 @@ const GIRLHAIR = {
   bun: (c, col) => { part(c, new THREE.SphereGeometry(0.13, 16, 12), col, [0, 0.36, -0.1], [0, 0, 0], [1, 1, 1], 0.06); for (const sx of [-1, 1]) part(c, new THREE.CapsuleGeometry(0.06, 0.12, 6, 10), col, [sx * 0.265, -0.02, -0.05], [0, 0, 0], [1, 1, 1], 0.06); },
   long: (c, col) => { for (const sx of [-1, 1]) part(c, new THREE.CapsuleGeometry(0.1, 0.4, 6, 12), col, [sx * 0.24, -0.2, -0.06], [0, 0, sx * 0.06], [0.9, 1, 1.1], 0.05); bow(c, '#4a8fd8', 0.0, 0.33, 0.1); },
 };
+// folded newspaper boat hat, attached to the head so it can never drift off or clip: tilt = roll (rad), fwd = pitch
+const NEWS = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#f4f1e4'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#4a4a4a'; g.fillRect(14, 16, 228, 26); g.fillStyle = '#f4f1e4'; g.font = '800 22px PopB, sans-serif'; g.textAlign = 'center'; g.fillText('KORAN PAGI', 128, 36);
+  for (let y = 56; y < 248; y += 9) for (const [x0, x1] of [[14, 118], [138, 242]]) { g.fillStyle = (y % 27 === 2) ? '#8a8a84' : '#b9b7ab'; g.fillRect(x0, y, (x1 - x0) * (0.7 + 0.3 * rnd(y * 3 + x0)), 3); }
+  g.fillStyle = '#9a9a92'; g.fillRect(14, 120, 104, 60); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+function paperHat(c, tilt = 0, fwd = 0, sx = 0) {
+  const Y0 = 0.1, Y1 = 0.46, HL = 0.36, BW = 0.3, BL = 0.24, v = [[-HL, Y1, 0], [HL, Y1, 0], [BL, Y0, BW], [-BL, Y0, BW], [BL, Y0, -BW], [-BL, Y0, -BW]];
+  const tri = (a, b, d, ua, ub, ud) => [a, b, d, ua, ub, ud];
+  const quads = [[v[3], v[2], v[1], v[0], [0, 0], [1, 0], [0.92, 1], [0.08, 1]], [v[4], v[5], v[0], v[1], [0, 0], [1, 0], [0.92, 1], [0.08, 1]]];
+  const pos = [], uv = [];
+  for (const q of quads) { const [a, b, cc, d, ua, ub, uc, ud] = q; for (const i of [[a, b, cc, ua, ub, uc], [a, cc, d, ua, uc, ud]]) { pos.push(...i[0], ...i[1], ...i[2]); uv.push(...i[3], ...i[4], ...i[5]); } }
+  for (const t of [[v[0], v[3], v[5], [0.5, 1], [0, 0], [1, 0]], [v[1], v[4], v[2], [0.5, 1], [0, 0], [1, 0]]]) { pos.push(...t[0], ...t[1], ...t[2]); uv.push(...t[3], ...t[4], ...t[5]); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.computeVertexNormals(); g.translate(0, -0.2, 0);
+  const grp = new THREE.Group(); const mat = flat('#f4f1e4'); mat.map = NEWS; mat.side = THREE.DoubleSide; mat.needsUpdate = true;
+  const m = new THREE.Mesh(g, mat); m.castShadow = true; const ed = new THREE.LineSegments(new THREE.EdgesGeometry(g, 20), new THREE.LineBasicMaterial({ color: SR.INK })); m.add(ed); grp.add(m);
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(0.325, 0.335, 0.07, 28, 1, true), (() => { const mm = flat('#e2dfd0'); mm.side = THREE.DoubleSide; return mm; })()); band.position.set(0, Y0 - 0.2 + 0.0, 0); grp.add(band);
+  grp.position.set(sx, 0.2 + 0.1, 0); grp.rotation.set(fwd, 0, tilt); c.head.add(grp); c.paperHat = grp; return grp;
+}
 const UNI = { boy: '#6f7584', girl: '#8a8f9c', shirt: '#f3f3f0' };
 function student(i, o = {}) {
   const girl = o.girl ?? (i % 3 === 1), hijab = o.hijab ?? (girl && i % 2 === 0), bw = o.bw ?? (0.74 + 0.16 * rnd(i + 3)), bot = girl ? UNI.girl : UNI.boy;
@@ -856,17 +873,21 @@ if (Q.get('runlab') === '1') {
     [['Cewek kuncir', student(141, { girl: true, hijab: false, gh: 'pony' }), '#e07aa0'], ['Cewek cepol', student(142, { girl: true, hijab: false, gh: 'bun', hc: '#3a2416' }), '#4aa3b8'], ['Cewek panjang', student(143, { girl: true, hijab: false, gh: 'long' }), '#8a63c8'], ['Hijab + topi', student(144, { girl: true, hijab: true, hc: '#f4f4f4' }), '#e0607a'], ['Hijab polos', CAST.murid3, '#3f8f6a']],
     [['Bu Sri', CAST.busri, null], ['Guru piket', CAST.guru, null], ['Satpam', CAST.satpam, null], ['Pembina', CAST.pembina, null], ['Pemimpin upacara', CAST.pemimpin, null], ['PMR', CAST.pmr, null]],
   ];
+  const mkRaka = (tilt, fwd, sx) => { const c = student(100, { girl: false, noHat: true, hair: 'short', hc: '#1d1b20', bw: 0.84 }); paperHat(c, tilt, fwd, sx); return c; };
+  const RA = mkRaka(0, 0, 0), RB = mkRaka(0.42, 0.12, -0.04);
+  const ang = [['depan', 0], ['serong', 0.7], ['samping', 1.45], ['belakang', Math.PI]];
+  rows.push(ang.map(([n, a]) => ['Topi lurus - ' + n, mkRaka(0, 0, 0), '#2c5fa8', a]), ang.map(([n, a]) => ['Topi miring - ' + n, mkRaka(0.42, 0.12, -0.04), '#2c5fa8', a]));
   rows.forEach(r => r.forEach(([n, c, b]) => add(n, c, b)));
   window.frame = row => {
     scene.children.forEach(o => { if (!o.isLight && o !== window.__g && !L.some(([, c]) => c.root === o)) o.visible = false; });
     ALL.forEach(c => { c.root.visible = false; }); L.forEach(([, c]) => { c.root.visible = false; });
     for (const k in G) G[k].visible = false;
-    const r = rows[row]; const n = r.length, gap = 1.3;
+    const r = rows[row]; const n = r.length, gap = row >= 3 ? 0.95 : 1.3;
     scene.background.set('#dfe7ef'); scene.fog = null;
-    r.forEach(([, c], i) => { const x = (i - (n - 1) / 2) * gap; person(c, 0.3, x, 0, 0.12 * ((i % 2) ? -1 : 1), 'stand', { mood: 'calm' }); });
+    r.forEach(([, c], i) => { const x = (i - (n - 1) / 2) * gap; person(c, 0.3, x, 0, r[i][3] ?? 0.12 * ((i % 2) ? -1 : 1), 'stand', { mood: 'calm' }); });
     L.forEach(([, c]) => SR.updateLimbs(c));
     const ground = (window.__g ||= (() => { const m = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: '#cfd6de', roughness: 1 })); m.rotation.x = -Math.PI / 2; m.receiveShadow = true; scene.add(m); return m; })());
-    look(V(0, 0.95, 9.4), V(0, 0.92, 0), 20); focus = V(0, 1, 0);
+    if (row >= 3) look(V(0, 1.3, 15), V(0, 1.22, 0), 20); else look(V(0, 0.95, 9.4), V(0, 0.92, 0), 20); focus = V(0, 1, 0);
     hemi.intensity = 1.1; sun.intensity = 2.4; U.uSat.value = 1.12; U.uCon.value = 1.05; U.uVig.value = 0.15; renderer.toneMappingExposure = 0.85; dof(0); post.bokeh.enabled = false;
     sun.target.position.set(0, 1, 0); sun.position.set(-3, 8, 6); const sc = sun.shadow.camera; sc.left = sc.bottom = -6; sc.right = sc.top = 6; sc.near = 1; sc.far = 40; sc.updateProjectionMatrix();
     U.uTime.value = 0.3; post.render(); og.clearRect(0, 0, WW, HH); og.drawImage(canvas, 0, 0); camera.updateMatrixWorld(); og.font = '700 24px PopB, sans-serif'; og.textAlign = 'center'; og.fillStyle = '#1b2430'; r.forEach(([nm], i) => { const [sx] = toScreen(V((i - (n - 1) / 2) * gap, 0, 0)); og.fillText(nm, sx, HH - 30); }); return out2.toDataURL('image/jpeg', 0.95);
