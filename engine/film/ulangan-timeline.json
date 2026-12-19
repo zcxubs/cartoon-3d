@@ -1,0 +1,30 @@
+{
+  "title": "Ulangan Mendadak",
+  "duration": 15,
+  "cues": {
+    "alert": 2.9,
+    "door_open": 3.0,
+    "step_start": 2.6,
+    "step_end": 5.5,
+    "step_period": 0.296,
+    "chalk_start": 5.8,
+    "chalk_end": 7.55,
+    "turn": 7.6,
+    "shock": 8.3,
+    "drip": 9.5,
+    "whoosh": 10.6,
+    "gulp": 12.3,
+    "slump": 13.1,
+    "slump_step": 0.1,
+    "smirk": 14.3,
+    "end": 15.0
+  },
+  "subs": [
+    { "t0": 0.2, "t1": 2.95, "lines": [[["pagi", 0.3, 0], ["itu", 0.65, 0], ["kelas", 0.9, 1]], [["tenang", 1.4, 1], ["sekali", 1.85, 0]]] },
+    { "t0": 3.05, "t1": 5.45, "lines": [[["sampai", 3.1, 0], ["Bu", 3.5, 0], ["Ratna", 3.75, 1]], [["masuk", 4.2, 0], ["bawa", 4.6, 0], ["kertas", 4.9, 1]]] },
+    { "t0": 5.55, "t1": 8.0, "lines": [[["lalu", 5.6, 0], ["menulis", 5.95, 0]], [["satu", 6.6, 0], ["kata", 6.95, 1]]] },
+    { "t0": 8.1, "t1": 10.55, "lines": [[["Raka", 8.15, 0], ["lupa", 8.5, 1]], [["belajar", 9.05, 0], ["semalam", 9.55, 0]]] },
+    { "t0": 10.7, "t1": 13.05, "lines": [[["tapi", 10.8, 0], ["si", 11.1, 0], ["kutu", 11.3, 0]], [["buku", 11.75, 0], ["juga", 12.25, 1]]] },
+    { "t0": 13.1, "t1": 15.0, "lines": [[["ternyata", 13.15, 0], ["satu", 13.55, 0], ["kelas", 13.85, 0]], [["tidak", 14.1, 0], ["ada", 14.35, 0], ["yang", 14.5, 0], ["siap", 14.65, 1]]] }
+  ]
+}
