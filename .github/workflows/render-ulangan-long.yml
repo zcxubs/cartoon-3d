@@ -1,0 +1,126 @@
+name: Render Ulangan Mendadak Panjang
+
+# Video ~31 dtk "Ulangan Mendadak" dengan suara ElevenLabs (karakter 2D di dunia 3D, model & animasi baru dari nol).
+#  - otomatis jalan (mode video, 720x1280, 30 fps) setiap ada push ke branch ulangan-mendadak
+#  - manual: Actions -> "Render Ulangan Mendadak" -> Run workflow
+#      preview = contact sheet beberapa still (~1 menit), video = render penuh -> MP4
+on:
+  push:
+    branches: [ulangan-mendadak]
+    paths:
+      - engine/ulangan-long*
+      - engine/film/ulangan-long-*
+      - engine/film/ulangan-audio/**
+      - tools/make_audio_ulangan_long.py
+      - scripts/assemble-ulangan-long.sh
+      - .github/workflows/render-ulangan-long.yml
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "preview = beberapa still saja, video = render penuh"
+        type: choice
+        options: [preview, video]
+        default: video
+      width:
+        description: Lebar (px)
+        default: "720"
+      height:
+        description: Tinggi (px)
+        default: "1280"
+      fps:
+        description: FPS
+        default: "30"
+
+env:
+  CHROME: /usr/bin/google-chrome
+  PAGE: ulangan-long.html
+  SHARDS: 4
+  MODE: ${{ inputs.mode || 'video' }}
+  W: ${{ inputs.width || '720' }}
+  H: ${{ inputs.height || '1280' }}
+  FPS: ${{ inputs.fps || '30' }}
+
+jobs:
+  preview:
+    if: (inputs.mode || 'video') == 'preview'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+      - run: npm ci
+        working-directory: engine
+      - name: Render stills
+        working-directory: engine
+        run: node render-page.cjs out/still.mp4 540 960 30 1.5 3.4 5.0 7.4 8.6 10.5 12.0 13.4 15.2 15.9 17.0 20.6 22.0 23.5 25.2 26.2 28.2 30.5
+      - name: Contact sheet
+        working-directory: engine/out
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+          montage $(ls still-*.jpg | sort -t- -k2 -n) -tile 9x2 -geometry 270x480+4+4 -background '#161616' sheet.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview
+          path: |
+            engine/out/sheet.jpg
+            engine/out/still-*.jpg
+          retention-days: 7
+
+  render:
+    if: (inputs.mode || 'video') == 'video'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+      - run: npm ci
+        working-directory: engine
+      - name: Render frames (shard ${{ matrix.shard }} dari ${{ env.SHARDS }})
+        working-directory: engine
+        env:
+          SHARD_INDEX: ${{ matrix.shard }}
+          SHARD_COUNT: ${{ env.SHARDS }}
+          FRAMES_DIR: out/frames
+        run: node render-page.cjs out/x.mp4 ${{ env.W }} ${{ env.H }} ${{ env.FPS }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.shard }}
+          path: engine/out/frames
+          retention-days: 1
+
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: frames
+      - name: Install ffmpeg + python deps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install --quiet numpy scipy
+      - name: Assemble video (frames + SFX)
+        run: bash scripts/assemble-ulangan-long.sh frames ${{ env.FPS }} out/ulangan-mendadak-panjang.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ulangan-mendadak-panjang
+          path: |
+            out/ulangan-mendadak-panjang.mp4
+            out/audio-long.wav
+          retention-days: 14
