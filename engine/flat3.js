@@ -47,7 +47,7 @@ export function headTex(o) {
     else if (m === 'o') { g.fillStyle = '#6e1f2a'; g.beginPath(); g.ellipse(0, my, 0.026, 0.036, 0, 0, 7); g.fill(); ink(g, 0.02); }
     else if (m === 'grin') { g.fillStyle = '#6e1f2a'; g.beginPath(); g.moveTo(-0.1, my + 0.05); g.quadraticCurveTo(0, my - 0.15, 0.1, my + 0.05); g.closePath(); g.fill(); ink(g, 0.022); }
     else if (m === 'flat') { g.strokeStyle = INK; g.lineWidth = 0.034; g.beginPath(); g.moveTo(-0.05, my); g.lineTo(0.05, my); g.stroke(); }
-  }, [0.02, o.seed || 1]);
+  }, [0.007, o.seed || 1]);
 }
 // ---------- BADAN (rig coords) ----------
 function teePath(g, bw) { g.beginPath(); g.moveTo(-0.15 * bw, 1.46); g.bezierCurveTo(-0.3 * bw, 1.43, -0.34 * bw, 1.22, -0.335 * bw, 1.05); g.bezierCurveTo(-0.335 * bw, 0.9, -0.33 * bw, 0.8, -0.31 * bw, 0.72); g.lineTo(0.31 * bw, 0.72); g.bezierCurveTo(0.33 * bw, 0.8, 0.335 * bw, 0.9, 0.335 * bw, 1.05); g.bezierCurveTo(0.34 * bw, 1.22, 0.3 * bw, 1.43, 0.15 * bw, 1.46); g.closePath(); }
@@ -71,7 +71,7 @@ function bodyTex(o) {
       g.fillStyle = '#fbf6e4'; for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(0.015, 1.28 - i * 0.158, 0.019, 0, 7); g.fill(); ink(g, 0.007); } }
     if (B.kind === 'long') { const top = 0.8, hem = 0.1; const sp = () => { g.beginPath(); g.moveTo(-0.3, top); g.quadraticCurveTo(0, top - 0.025, 0.3, top); g.lineTo(0.345, hem + 0.03); g.quadraticCurveTo(0, hem - 0.03, -0.345, hem + 0.03); g.closePath(); };
       sp(); g.fillStyle = B.color; g.fill(); g.save(); sp(); g.clip(); { const sg = g.createLinearGradient(0, 0.8, 0, 0.1); sg.addColorStop(0, 'rgba(255,255,255,0.1)'); sg.addColorStop(1, 'rgba(0,0,20,0.3)'); g.fillStyle = sg; g.fillRect(-0.5, 0, 1, 1); } g.strokeStyle = B.line || 'rgba(200,205,255,0.7)'; g.lineWidth = 0.011; for (const [x0, x1] of [[-0.17, -0.2], [-0.02, -0.03], [0.1, 0.13], [0.22, 0.26]]) { g.beginPath(); g.moveTo(x0, top - 0.02); g.lineTo(x1, hem); g.stroke(); } g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0.14, 0, 0.3, 1); g.restore(); sp(); ink(g, 0.03); }
-  }, [0.015, (o.seed || 1) + 7]);
+  }, [0.006, (o.seed || 1) + 7]);
 }
 function limbTex(len, w, col, bow, sleeve) {
   return part(0.5, len + 0.3, 0, g => { const top = len / 2, bot = -len / 2; const p = () => { g.beginPath(); g.moveTo(0, top); g.quadraticCurveTo(bow, 0, 0, bot); };
