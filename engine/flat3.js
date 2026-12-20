@@ -22,7 +22,7 @@ const rp = (g, p, r) => { const n = p.length, m = (a, b) => [(a[0] + b[0]) / 2, 
 const fringeY = x => 0.16 - 0.1 * (x / 0.33) ** 2;
 
 // ---------- KEPALA (origin = tengah kepala) ----------
-function hairSil(g) { g.beginPath(); g.moveTo(-0.43, -0.1); g.lineTo(-0.43, 0.03); g.ellipse(0, 0.03, 0.43, 0.42, 0, Math.PI, 0, true); g.lineTo(0.43, -0.1); g.quadraticCurveTo(0.43, -0.15, 0.37, -0.15); g.lineTo(-0.37, -0.15); g.quadraticCurveTo(-0.43, -0.15, -0.43, -0.1); g.closePath(); }
+function hairSil(g) { g.beginPath(); g.moveTo(-0.41, -0.1); g.lineTo(-0.42, 0.03); g.ellipse(0, 0.03, 0.42, 0.43, 0, Math.PI, 0, true); g.lineTo(0.41, -0.1); g.quadraticCurveTo(0.41, -0.15, 0.35, -0.15); g.lineTo(-0.35, -0.15); g.quadraticCurveTo(-0.41, -0.15, -0.41, -0.1); g.closePath(); }
 export function headTex(o) {
   const h = o.hair || { color: '#0d0b14' };
   return part(1.3, 1.3, 0, g => {
@@ -30,8 +30,8 @@ export function headTex(o) {
     // wajah (dipotong di bawah poni)
     g.save(); g.beginPath(); g.moveTo(-0.6, fringeY(-0.6)); for (let x = -0.6; x <= 0.6; x += 0.04) g.lineTo(x, fringeY(x)); g.lineTo(0.6, -0.7); g.lineTo(-0.6, -0.7); g.closePath(); g.clip();
     const gr = g.createLinearGradient(-0.2, 0.2, 0.25, -0.45); gr.addColorStop(0, shade(o.skin, 1.08)); gr.addColorStop(1, shade(o.skin, 0.86)); g.fillStyle = gr;
-    g.beginPath(); g.ellipse(0, -0.13, 0.315, 0.345, 0, 0, 7); g.fill(); g.fillStyle = 'rgba(10,12,50,0.12)'; g.beginPath(); g.ellipse(0, -0.13, 0.315, 0.345, 0, 0, 7); g.ellipse(-0.04, -0.07, 0.3, 0.345, 0, 0, 7, true); g.fill('evenodd');
-    g.beginPath(); g.ellipse(0, -0.13, 0.315, 0.345, 0, 0, 7); ink(g, 0.034); g.restore();
+    g.beginPath(); g.ellipse(0, -0.13, 0.33, 0.345, 0, 0, 7); g.fill(); g.fillStyle = 'rgba(10,12,50,0.12)'; g.beginPath(); g.ellipse(0, -0.13, 0.33, 0.345, 0, 0, 7); g.ellipse(-0.04, -0.07, 0.3, 0.345, 0, 0, 7, true); g.fill('evenodd');
+    g.beginPath(); g.ellipse(0, -0.13, 0.33, 0.345, 0, 0, 7); ink(g, 0.034); g.restore();
     // garis helai
     g.strokeStyle = 'rgba(235,235,245,0.38)'; g.lineWidth = 0.011; for (let i = 0; i < 6; i++) { const x0 = -0.2 + i * 0.075; g.beginPath(); g.moveTo(x0, 0.42 - Math.abs(x0) * 0.2); g.quadraticCurveTo(x0 + 0.01, 0.3, x0 + 0.075, fringeY(x0 + 0.075) + 0.012); g.stroke(); }
     // alis bar tebal
@@ -105,7 +105,7 @@ export function makeChar3(o) {
   c.torso = new THREE.Group(); c.torso.position.set(0, 0.72, 0.02); rig.add(c.torso); c.torso.add(plane(bodyTex(o), 1.6, 1.6, 0, 0, 0.9 - 0.72));
   c.armA = arm(-1); c.armB = arm(1);
   c.head = new THREE.Group(); c.torso.add(c.head); c.head.position.set(0, 1.42 - 0.72, 0.05);
-  c.headMesh = plane(headTex(o), 1.3, 1.3, 0, 0, 0.455); c.head.add(c.headMesh); c.o = o; c.exprCache = {};
+  c.headMesh = plane(headTex(o), 1.3, 1.3, 0, 0, 0.54); c.headMesh.scale.set(1, 1.18, 1); c.head.add(c.headMesh); c.o = o; c.exprCache = {};
   c.setExpr = (eyes, mouth) => { const k = eyes + mouth; if (!c.exprCache[k]) c.exprCache[k] = headTex({ ...o, eyes, mouth }); c.headMesh.material.map = c.exprCache[k]; c.headMesh.material.needsUpdate = true; };
   c.pose = p => { rig.position.y = p.hipY || 0; c.torso.rotation.z = p.lean || 0; c.head.rotation.z = p.tilt || 0;
     for (const k of ['armA', 'armB']) if (p[k]) c[k].set(p[k][0], p[k][1]);
