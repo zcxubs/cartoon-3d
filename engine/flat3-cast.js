@@ -4,7 +4,7 @@ const Q = new URLSearchParams(location.search), WW = +(Q.get('w') || 1080), HH =
 const canvas = document.createElement('canvas'); canvas.width = WW; canvas.height = HH; document.body.appendChild(canvas);
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true }); renderer.setSize(WW, HH, false); renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene(); const HALF_H = 1.45, HALF_W = HALF_H * WW / HH; const cam = new THREE.OrthographicCamera(-HALF_W, HALF_W, HALF_H, -HALF_H, 0.1, 50); cam.position.set(0, 0, 10);
-const A = makeChar3({ seed: 3, skin: '#d08a4e', stache: true, eyes: 'happy', mouth: 'o', top: { kind: 'tee', color: '#f4f4f6', sleeve: true }, bottom: { kind: 'long', color: '#2f2a86' }, shoe: '#f6f4ee', shoeTop: '#2a63c8' });
+const A = makeChar3({ traceHead: true, seed: 3, skin: '#d08a4e', stache: true, eyes: 'happy', mouth: 'o', top: { kind: 'tee', color: '#f4f4f6', sleeve: true }, bottom: { kind: 'long', color: '#2f2a86' }, shoe: '#f6f4ee', shoeTop: '#2a63c8' });
 const B = makeChar3({ seed: 8, skin: '#d9976a', eyes: 'dot', mouth: 'smile', top: { kind: 'vest', color: '#8a6420' }, bottom: { kind: 'pants', color: '#232a4e' }, shoe: '#f6f4ee', shoeTop: '#222' });
 A.pose({ armA: [-0.3, 0.7], armB: [0.7, 0.9] }); B.pose({ armA: [-0.28, 0.6], armB: [0.28, -0.6] });
 A.root.position.set(-0.55, -1.38, 0); B.root.position.set(0.58, -1.38, 0); scene.add(A.root); scene.add(B.root);

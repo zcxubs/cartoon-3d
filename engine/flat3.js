@@ -19,6 +19,12 @@ const plane = (tex, w, h, z, ox = 0, oy = 0) => { const m = new THREE.Mesh(new T
 const ink = (g, w = 0.03) => { g.lineWidth = w; g.strokeStyle = INK; g.stroke(); };
 const shade = (c, k = 0.8) => { const q = new THREE.Color(c); q.multiplyScalar(k); return '#' + q.getHexString(); };
 const rp = (g, p, r) => { const n = p.length, m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; g.beginPath(); const s = m(p[n - 1], p[0]); g.moveTo(s[0], s[1]); for (let i = 0; i < n; i++) { const q = m(p[i], p[(i + 1) % n]); g.arcTo(p[i][0], p[i][1], q[0], q[1], r); } g.closePath(); };
+
+// --- kepala hasil trace titik dari referensi (tokoh kiri), koordinat lokal kepala ---
+const px2 = (x, y) => [(x - 245) / 500, (243 - y) / 500];
+const TR_HAIR = [[250,22],[330,35],[400,75],[445,135],[462,200],[458,260],[445,298],[428,306],[425,360],[400,420],[355,455],[300,470],[250,472],[195,465],[145,440],[105,395],[80,340],[74,306],[45,303],[30,285],[28,240],[36,185],[58,130],[95,85],[150,45],[200,27]].map(p => px2(...p));
+const TR_SKIN = [[78,270],[90,225],[115,195],[160,175],[250,165],[335,170],[395,195],[428,235],[432,290],[425,360],[400,420],[355,455],[300,470],[250,472],[195,465],[145,440],[105,395],[80,340],[74,306]].map(p => px2(...p));
+function spline(g, P, closed = true) { const n = P.length; g.beginPath(); g.moveTo(P[0][0], P[0][1]); for (let i = 0; i < (closed ? n : n - 1); i++) { const p0 = P[(i - 1 + n) % n], p1 = P[i], p2 = P[(i + 1) % n], p3 = P[(i + 2) % n]; g.bezierCurveTo(p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]); } if (closed) g.closePath(); }
 const fringeY = x => 0.16 - 0.1 * (x / 0.33) ** 2;
 
 // ---------- KEPALA (origin = tengah kepala) ----------
@@ -26,29 +32,33 @@ function hairSil(g) { g.beginPath(); g.moveTo(-0.43, -0.1); g.lineTo(-0.43, 0.03
 export function headTex(o) {
   const h = o.hair || { color: '#0d0b14' };
   return part(1.3, 1.3, 0, g => {
-    g.fillStyle = h.color; hairSil(g); g.fill();
-    // wajah (dipotong di bawah poni)
-    g.save(); g.beginPath(); g.moveTo(-0.6, fringeY(-0.6)); for (let x = -0.6; x <= 0.6; x += 0.04) g.lineTo(x, fringeY(x)); g.lineTo(0.6, -0.7); g.lineTo(-0.6, -0.7); g.closePath(); g.clip();
-    const gr = g.createLinearGradient(-0.2, 0.2, 0.25, -0.45); gr.addColorStop(0, shade(o.skin, 1.08)); gr.addColorStop(1, shade(o.skin, 0.86)); g.fillStyle = gr;
-    g.beginPath(); g.ellipse(0, -0.12, 0.37, 0.355, 0, 0, 7); g.fill(); g.fillStyle = 'rgba(10,12,50,0.12)'; g.beginPath(); g.ellipse(0, -0.12, 0.37, 0.355, 0, 0, 7); g.ellipse(-0.04, -0.07, 0.34, 0.355, 0, 0, 7, true); g.fill('evenodd');
-    g.beginPath(); g.ellipse(0, -0.12, 0.37, 0.355, 0, 0, 7); ink(g, 0.034); g.restore();
+    g.fillStyle = h.color; if (o.traceHead) spline(g, TR_HAIR); else hairSil(g); g.fill();
+    // wajah
+    const facePath = () => { if (o.traceHead) spline(g, TR_SKIN); else { g.beginPath(); g.ellipse(0, -0.12, 0.37, 0.355, 0, 0, 7); } };
+    g.save(); if (!o.traceHead) { g.beginPath(); g.moveTo(-0.6, fringeY(-0.6)); for (let x = -0.6; x <= 0.6; x += 0.04) g.lineTo(x, fringeY(x)); g.lineTo(0.6, -0.7); g.lineTo(-0.6, -0.7); g.closePath(); g.clip(); }
+    const gr = g.createLinearGradient(-0.2, 0.2, 0.25, -0.45); gr.addColorStop(0, shade(o.skin, 1.08)); gr.addColorStop(1, shade(o.skin, 0.86)); g.fillStyle = gr; facePath(); g.fill();
+    g.save(); facePath(); g.clip(); { const rg = g.createRadialGradient(0.3, -0.35, 0.05, 0.3, -0.35, 0.5); rg.addColorStop(0, 'rgba(10,12,50,0.2)'); rg.addColorStop(1, 'rgba(10,12,50,0)'); g.fillStyle = rg; g.fillRect(-0.5, -0.6, 1, 1); } g.restore();
+    facePath(); ink(g, 0.034); g.restore();
     // garis helai
     g.strokeStyle = 'rgba(235,235,245,0.38)'; g.lineWidth = 0.011; for (let i = 0; i < 6; i++) { const x0 = -0.2 + i * 0.075; g.beginPath(); g.moveTo(x0, 0.42 - Math.abs(x0) * 0.2); g.quadraticCurveTo(x0 + 0.01, 0.3, x0 + 0.075, fringeY(x0 + 0.075) + 0.012); g.stroke(); }
+    // fitur wajah sedikit bergeser ke kanan (pandangan 3/4)
+    g.save(); g.translate(o.traceHead ? 0.035 : 0, 0);
     // alis bar tebal
-    g.strokeStyle = INK; g.lineWidth = 0.055; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 0.035, 0.118 + (o.browTilt || 0) * s * 0.0); g.lineTo(s * 0.19, 0.108 - (o.browTilt || 0) * 0.03); g.stroke(); }
+    g.strokeStyle = INK; g.lineWidth = 0.056; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 0.035, 0.086 + (o.browTilt || 0) * s * 0.0); g.lineTo(s * (o.traceHead ? 0.16 : 0.19), 0.076 - (o.browTilt || 0) * 0.03); g.stroke(); }
     // mata
     const e = o.eyes || 'dot'; for (const s of [-1, 1]) { const x = s * 0.105;
       if (e === 'dot') { g.fillStyle = INK; g.beginPath(); g.ellipse(x, -0.085, 0.029, 0.047, 0, 0, 7); g.fill(); }
-      else if (e === 'happy') { g.lineWidth = 0.028; g.beginPath(); g.arc(x, -0.085, 0.048, Math.PI * 0.08, Math.PI * 0.92, false); g.stroke(); }
+      else if (e === 'happy') { g.lineWidth = o.traceHead ? 0.04 : 0.028; g.beginPath(); g.arc(x, -0.09, o.traceHead ? 0.062 : 0.048, Math.PI * 0.08, Math.PI * 0.92, false); g.stroke(); }
       else if (e === 'wide') { g.fillStyle = '#fff'; g.beginPath(); g.ellipse(x, -0.08, 0.05, 0.062, 0, 0, 7); g.fill(); ink(g, 0.016); g.fillStyle = INK; g.beginPath(); g.arc(x, -0.08, 0.02, 0, 7); g.fill(); } }
     // kumis (pita hitam dengan garis putih)
-    if (o.stache) { g.fillStyle = INK; g.beginPath(); g.roundRect(-0.105, -0.2, 0.21, 0.062, 0.03); g.fill(); g.strokeStyle = 'rgba(255,255,255,0.7)'; g.lineWidth = 0.009; for (let i = -3; i <= 3; i++) { g.beginPath(); g.moveTo(i * 0.028 - 0.005, -0.153); g.lineTo(i * 0.028 + 0.007, -0.188); g.stroke(); } }
+    if (o.stache) { g.fillStyle = INK; g.beginPath(); g.roundRect(-0.125, -0.205, 0.25, 0.07, 0.034); g.fill(); g.strokeStyle = 'rgba(255,255,255,0.7)'; g.lineWidth = 0.009; for (let i = -3; i <= 3; i++) { g.beginPath(); g.moveTo(i * 0.028 - 0.005, -0.153); g.lineTo(i * 0.028 + 0.007, -0.188); g.stroke(); } }
     const m = o.mouth || 'smile', my = o.stache ? -0.25 : -0.235;
     if (m === 'smile') { g.strokeStyle = INK; g.lineWidth = 0.036; g.beginPath(); g.arc(0, my + 0.07, 0.075, Math.PI * 1.2, Math.PI * 1.8, false); g.stroke(); }
     else if (m === 'o') { g.fillStyle = '#6e1f2a'; g.beginPath(); g.ellipse(0, my, 0.026, 0.036, 0, 0, 7); g.fill(); ink(g, 0.02); }
     else if (m === 'grin') { g.fillStyle = '#6e1f2a'; g.beginPath(); g.moveTo(-0.1, my + 0.05); g.quadraticCurveTo(0, my - 0.15, 0.1, my + 0.05); g.closePath(); g.fill(); ink(g, 0.022); }
     else if (m === 'flat') { g.strokeStyle = INK; g.lineWidth = 0.034; g.beginPath(); g.moveTo(-0.05, my); g.lineTo(0.05, my); g.stroke(); }
-  }, [0.007, o.seed || 1]);
+    g.restore();
+  }, [o.traceHead ? 0 : 0.007, o.seed || 1]);
 }
 // ---------- BADAN (rig coords) ----------
 function teePath(g, bw) { g.beginPath(); g.moveTo(-0.11 * bw, 1.47); g.bezierCurveTo(-0.27 * bw, 1.45, -0.345 * bw, 1.3, -0.335 * bw, 1.05); g.bezierCurveTo(-0.335 * bw, 0.92, -0.33 * bw, 0.84, -0.31 * bw, 0.78); g.arcTo(-0.3 * bw, 0.7, -0.15 * bw, 0.7, 0.16); g.lineTo(0.15 * bw, 0.7); g.arcTo(0.3 * bw, 0.7, 0.31 * bw, 0.78, 0.16); g.bezierCurveTo(0.33 * bw, 0.84, 0.335 * bw, 0.92, 0.335 * bw, 1.05); g.bezierCurveTo(0.345 * bw, 1.3, 0.27 * bw, 1.45, 0.11 * bw, 1.47); g.closePath(); }
