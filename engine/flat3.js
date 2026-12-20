@@ -18,7 +18,8 @@ export function headTex(o) {
     // wajah (dipotong di bawah poni)
     g.save(); g.beginPath(); g.moveTo(-0.6, fringeY(-0.6)); for (let x = -0.6; x <= 0.6; x += 0.04) g.lineTo(x, fringeY(x)); g.lineTo(0.6, -0.7); g.lineTo(-0.6, -0.7); g.closePath(); g.clip();
     const gr = g.createLinearGradient(-0.2, 0.2, 0.25, -0.45); gr.addColorStop(0, shade(o.skin, 1.08)); gr.addColorStop(1, shade(o.skin, 0.86)); g.fillStyle = gr;
-    g.beginPath(); g.ellipse(0, -0.115, 0.36, 0.33, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(0, -0.115, 0.36, 0.33, 0, 0, 7); ink(g, 0.034); g.restore();
+    g.beginPath(); g.ellipse(0, -0.115, 0.36, 0.33, 0, 0, 7); g.fill(); g.fillStyle = 'rgba(10,12,50,0.12)'; g.beginPath(); g.ellipse(0, -0.115, 0.36, 0.33, 0, 0, 7); g.ellipse(-0.04, -0.06, 0.34, 0.33, 0, 0, 7, true); g.fill('evenodd');
+    g.beginPath(); g.ellipse(0, -0.115, 0.36, 0.33, 0, 0, 7); ink(g, 0.034); g.restore();
     // garis helai
     g.strokeStyle = 'rgba(235,235,245,0.38)'; g.lineWidth = 0.011; for (let i = 0; i < 6; i++) { const x0 = -0.2 + i * 0.075; g.beginPath(); g.moveTo(x0, 0.42 - Math.abs(x0) * 0.2); g.quadraticCurveTo(x0 + 0.01, 0.3, x0 + 0.075, fringeY(x0 + 0.075) + 0.012); g.stroke(); }
     // alis bar tebal
@@ -50,14 +51,15 @@ function bodyTex(o) {
     const P = T.kind === 'vest' ? vestPath : teePath;
     P(g, 1); g.fillStyle = T.color; g.fill(); g.save(); P(g, 1); g.clip();
     g.fillStyle = shade(T.color, T.kind === 'vest' ? 0.72 : 0.9); g.beginPath(); g.ellipse(0.35, 1.05, 0.22, 0.6, 0, 0, 7); g.fill(); g.restore();
-    P(g, 1); ink(g, 0.034);
+    g.save(); P(g, 1); g.clip(); const lg = g.createLinearGradient(-0.3, 1.4, 0.3, 0.7); lg.addColorStop(0, 'rgba(255,255,255,0.14)'); lg.addColorStop(0.5, 'rgba(0,0,0,0)'); lg.addColorStop(1, 'rgba(8,10,40,0.34)'); g.fillStyle = lg; g.fillRect(-0.5, 0.6, 1, 1); g.restore();
+    P(g, 1); g.lineWidth = 0.058; g.strokeStyle = '#1d1c40'; g.stroke(); ink(g, 0.032);
     if (T.kind === 'tee') { g.strokeStyle = '#b4b8c6'; g.lineWidth = 0.02; g.beginPath(); g.arc(0, 1.44, 0.1, Math.PI * 1.08, Math.PI * 1.92, false); g.stroke(); }
     if (T.kind === 'vest') { g.fillStyle = '#c9a56e'; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 0.015, 1.41); g.lineTo(s * 0.14, 1.43); g.lineTo(s * 0.115, 1.32); g.lineTo(s * 0.02, 1.36); g.closePath(); g.fill(); ink(g, 0.016); }
       g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 0.012; g.beginPath(); g.moveTo(0, 1.38); g.lineTo(0, 0.7); g.stroke();
       g.strokeStyle = shade(T.color, 0.55); g.lineWidth = 0.014; g.beginPath(); g.moveTo(-0.19, 1.2); g.lineTo(-0.19, 1.08); g.lineTo(-0.07, 1.08); g.lineTo(-0.07, 1.2); g.stroke(); g.beginPath(); g.moveTo(-0.19, 1.2); g.lineTo(-0.07, 1.2); g.stroke();
       g.fillStyle = '#fbf6e4'; for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(0.015, 1.28 - i * 0.158, 0.019, 0, 7); g.fill(); ink(g, 0.007); } }
     if (B.kind === 'long') { const top = 0.8, hem = 0.1; const sp = () => { g.beginPath(); g.moveTo(-0.3, top); g.quadraticCurveTo(0, top - 0.025, 0.3, top); g.lineTo(0.345, hem + 0.03); g.quadraticCurveTo(0, hem - 0.03, -0.345, hem + 0.03); g.closePath(); };
-      sp(); g.fillStyle = B.color; g.fill(); g.save(); sp(); g.clip(); g.strokeStyle = B.line || 'rgba(200,205,255,0.7)'; g.lineWidth = 0.011; for (const [x0, x1] of [[-0.17, -0.2], [-0.02, -0.03], [0.1, 0.13], [0.22, 0.26]]) { g.beginPath(); g.moveTo(x0, top - 0.02); g.lineTo(x1, hem); g.stroke(); } g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0.14, 0, 0.3, 1); g.restore(); sp(); ink(g, 0.03); }
+      sp(); g.fillStyle = B.color; g.fill(); g.save(); sp(); g.clip(); { const sg = g.createLinearGradient(0, 0.8, 0, 0.1); sg.addColorStop(0, 'rgba(255,255,255,0.1)'); sg.addColorStop(1, 'rgba(0,0,20,0.3)'); g.fillStyle = sg; g.fillRect(-0.5, 0, 1, 1); } g.strokeStyle = B.line || 'rgba(200,205,255,0.7)'; g.lineWidth = 0.011; for (const [x0, x1] of [[-0.17, -0.2], [-0.02, -0.03], [0.1, 0.13], [0.22, 0.26]]) { g.beginPath(); g.moveTo(x0, top - 0.02); g.lineTo(x1, hem); g.stroke(); } g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0.14, 0, 0.3, 1); g.restore(); sp(); ink(g, 0.03); }
   });
 }
 function limbTex(len, w, col, bow, sleeve) {
