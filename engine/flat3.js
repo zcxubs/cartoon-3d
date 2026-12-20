@@ -18,6 +18,7 @@ function part(w, h, cy, draw, warp) { const c = document.createElement('canvas')
 const plane = (tex, w, h, z, ox = 0, oy = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false })); m.position.set(ox, oy, z); m.renderOrder = Math.round(z * 1000); return m; };
 const ink = (g, w = 0.03) => { g.lineWidth = w; g.strokeStyle = INK; g.stroke(); };
 const shade = (c, k = 0.8) => { const q = new THREE.Color(c); q.multiplyScalar(k); return '#' + q.getHexString(); };
+const rp = (g, p, r) => { const n = p.length, m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; g.beginPath(); const s = m(p[n - 1], p[0]); g.moveTo(s[0], s[1]); for (let i = 0; i < n; i++) { const q = m(p[i], p[(i + 1) % n]); g.arcTo(p[i][0], p[i][1], q[0], q[1], r); } g.closePath(); };
 const fringeY = x => 0.16 - 0.1 * (x / 0.33) ** 2;
 
 // ---------- KEPALA (origin = tengah kepala) ----------
@@ -50,14 +51,14 @@ export function headTex(o) {
   }, [0.007, o.seed || 1]);
 }
 // ---------- BADAN (rig coords) ----------
-function teePath(g, bw) { g.beginPath(); g.moveTo(-0.15 * bw, 1.46); g.bezierCurveTo(-0.3 * bw, 1.43, -0.34 * bw, 1.22, -0.335 * bw, 1.05); g.bezierCurveTo(-0.335 * bw, 0.9, -0.33 * bw, 0.8, -0.31 * bw, 0.72); g.lineTo(0.31 * bw, 0.72); g.bezierCurveTo(0.33 * bw, 0.8, 0.335 * bw, 0.9, 0.335 * bw, 1.05); g.bezierCurveTo(0.34 * bw, 1.22, 0.3 * bw, 1.43, 0.15 * bw, 1.46); g.closePath(); }
-function vestPath(g, bw) { g.beginPath(); g.moveTo(-0.16 * bw, 1.46); g.bezierCurveTo(-0.3 * bw, 1.43, -0.32 * bw, 1.2, -0.3 * bw, 1.0); g.bezierCurveTo(-0.29 * bw, 0.88, -0.26 * bw, 0.78, -0.25 * bw, 0.74); g.lineTo(0, 0.67); g.lineTo(0.25 * bw, 0.74); g.bezierCurveTo(0.26 * bw, 0.78, 0.29 * bw, 0.88, 0.3 * bw, 1.0); g.bezierCurveTo(0.32 * bw, 1.2, 0.3 * bw, 1.43, 0.16 * bw, 1.46); g.closePath(); }
+function teePath(g, bw) { g.beginPath(); g.moveTo(-0.15 * bw, 1.46); g.bezierCurveTo(-0.3 * bw, 1.43, -0.34 * bw, 1.22, -0.335 * bw, 1.05); g.bezierCurveTo(-0.335 * bw, 0.92, -0.33 * bw, 0.84, -0.31 * bw, 0.78); g.arcTo(-0.3 * bw, 0.72, -0.2 * bw, 0.72, 0.07); g.lineTo(0.2 * bw, 0.72); g.arcTo(0.3 * bw, 0.72, 0.31 * bw, 0.78, 0.07); g.bezierCurveTo(0.33 * bw, 0.84, 0.335 * bw, 0.92, 0.335 * bw, 1.05); g.bezierCurveTo(0.34 * bw, 1.22, 0.3 * bw, 1.43, 0.15 * bw, 1.46); g.closePath(); }
+function vestPath(g, bw) { g.beginPath(); g.moveTo(-0.16 * bw, 1.46); g.bezierCurveTo(-0.3 * bw, 1.43, -0.32 * bw, 1.2, -0.3 * bw, 1.0); g.bezierCurveTo(-0.29 * bw, 0.88, -0.26 * bw, 0.78, -0.25 * bw, 0.74); g.arcTo(-0.2 * bw, 0.68, 0, 0.67, 0.07); g.arcTo(0, 0.665, 0.2 * bw, 0.7, 0.14); g.lineTo(0.22 * bw, 0.72); g.lineTo(0.25 * bw, 0.74); g.bezierCurveTo(0.26 * bw, 0.78, 0.29 * bw, 0.88, 0.3 * bw, 1.0); g.bezierCurveTo(0.32 * bw, 1.2, 0.3 * bw, 1.43, 0.16 * bw, 1.46); g.closePath(); }
 function bodyTex(o) {
   const bw = o.bw || 1, T = o.top, B = o.bottom;
   return part(1.6, 1.6, 0.9, g => {
     g.scale(bw, 1);
     if (B.kind === 'pants') { // celana: dua kaki lebar sampai sepatu (digambar di tekstur badan agar menyatu)
-      for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 0.02, 0.74); g.lineTo(s * 0.29, 0.74); g.lineTo(s * 0.285, 0.06); g.lineTo(s * 0.04, 0.06); g.lineTo(s * 0.02, 0.5); g.closePath(); g.fillStyle = B.color; g.fill(); ink(g, 0.026); g.fillStyle = 'rgba(0,0,0,0.18)'; if (s > 0) { g.beginPath(); g.rect(0.16, 0.07, 0.12, 0.66); g.fill(); } }
+      for (const s of [-1, 1]) { rp(g, [[s * 0.02, 0.76], [s * 0.3, 0.76], [s * 0.285, 0.06], [s * 0.04, 0.06]], 0.07); g.fillStyle = B.color; g.fill(); ink(g, 0.026); g.fillStyle = 'rgba(0,0,0,0.18)'; if (s > 0) { g.beginPath(); g.rect(0.16, 0.07, 0.12, 0.66); g.fill(); } }
       g.strokeStyle = 'rgba(255,255,255,0.1)'; g.lineWidth = 0.012; g.beginPath(); g.moveTo(-0.15, 0.6); g.lineTo(-0.15, 0.1); g.stroke(); }
     const P = T.kind === 'vest' ? vestPath : teePath;
     P(g, 1); g.fillStyle = T.color; g.fill(); g.save(); P(g, 1); g.clip();
@@ -69,7 +70,7 @@ function bodyTex(o) {
       g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 0.012; g.beginPath(); g.moveTo(0, 1.38); g.lineTo(0, 0.7); g.stroke();
       g.strokeStyle = shade(T.color, 0.55); g.lineWidth = 0.014; g.beginPath(); g.moveTo(-0.19, 1.2); g.lineTo(-0.19, 1.08); g.lineTo(-0.07, 1.08); g.lineTo(-0.07, 1.2); g.stroke(); g.beginPath(); g.moveTo(-0.19, 1.2); g.lineTo(-0.07, 1.2); g.stroke();
       g.fillStyle = '#fbf6e4'; for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(0.015, 1.28 - i * 0.158, 0.019, 0, 7); g.fill(); ink(g, 0.007); } }
-    if (B.kind === 'long') { const top = 0.8, hem = 0.1; const sp = () => { g.beginPath(); g.moveTo(-0.3, top); g.quadraticCurveTo(0, top - 0.025, 0.3, top); g.lineTo(0.345, hem + 0.03); g.quadraticCurveTo(0, hem - 0.03, -0.345, hem + 0.03); g.closePath(); };
+    if (B.kind === 'long') { const top = 0.8, hem = 0.1; const sp = () => rp(g, [[-0.3, top], [0.3, top], [0.345, hem], [0, hem - 0.025], [-0.345, hem]], 0.075);
       sp(); g.fillStyle = B.color; g.fill(); g.save(); sp(); g.clip(); { const sg = g.createLinearGradient(0, 0.8, 0, 0.1); sg.addColorStop(0, 'rgba(255,255,255,0.1)'); sg.addColorStop(1, 'rgba(0,0,20,0.3)'); g.fillStyle = sg; g.fillRect(-0.5, 0, 1, 1); } g.strokeStyle = B.line || 'rgba(200,205,255,0.7)'; g.lineWidth = 0.011; for (const [x0, x1] of [[-0.17, -0.2], [-0.02, -0.03], [0.1, 0.13], [0.22, 0.26]]) { g.beginPath(); g.moveTo(x0, top - 0.02); g.lineTo(x1, hem); g.stroke(); } g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0.14, 0, 0.3, 1); g.restore(); sp(); ink(g, 0.03); }
   }, [0.006, (o.seed || 1) + 7]);
 }
