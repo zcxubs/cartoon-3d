@@ -1,6 +1,7 @@
 // Karakter 2D gaya referensi "ngobrol" (diukur dari screenshot): kepala besar berhelm rambut, alis bar tebal,
 // badan telur, tangan mie melengkung ke luar. Satuan: 1 = ~500px screenshot, kaki di y=0, kepala atas ~2.32.
 import * as THREE from 'three';
+import { TRACE } from './flat3-trace.js';
 export const INK = '#0d0b14';
 const PPM = 640;
 function warpCanvas(c, A, seed) { const g = c.getContext('2d'), W = c.width, H = c.height, src = g.getImageData(0, 0, W, H), d = src.data, out = g.createImageData(W, H), o = out.data;
@@ -46,7 +47,7 @@ export function headTex(o) {
   return part(1.3, 1.3, 0, g => {
     g.fillStyle = h.color; if (o.traceHead) spline(g, TR_HAIR); else hairSil(g); g.fill();
     // wajah
-    const facePath = () => { if (o.traceHead) spline(g, TR_SKIN); else { g.beginPath(); g.ellipse(0, -0.12, 0.37, 0.355, 0, 0, 7); } };
+    const facePath = () => { if (o.traceHead) spline(g, TRACE.skin); else { g.beginPath(); g.ellipse(0, -0.12, 0.37, 0.355, 0, 0, 7); } };
     g.save(); if (!o.traceHead) { g.beginPath(); g.moveTo(-0.6, fringeY(-0.6)); for (let x = -0.6; x <= 0.6; x += 0.04) g.lineTo(x, fringeY(x)); g.lineTo(0.6, -0.7); g.lineTo(-0.6, -0.7); g.closePath(); g.clip(); }
     facePath(); ink(g, 0.125);
     const gr = g.createLinearGradient(-0.2, 0.2, 0.25, -0.45); gr.addColorStop(0, shade(o.skin, 1.08)); gr.addColorStop(1, shade(o.skin, 0.86)); g.fillStyle = gr; facePath(); g.fill();
@@ -56,9 +57,11 @@ export function headTex(o) {
     if (o.traceHead) { g.strokeStyle = 'rgba(170,168,185,0.6)'; g.lineWidth = 0.013; for (const P of TR_STRANDS) { spline(g, P, false); g.stroke(); } } else { g.strokeStyle = 'rgba(235,235,245,0.38)'; g.lineWidth = 0.011; for (let i = 0; i < 6; i++) { const x0 = -0.2 + i * 0.075; g.beginPath(); g.moveTo(x0, 0.42 - Math.abs(x0) * 0.2); g.quadraticCurveTo(x0 + 0.01, 0.3, x0 + 0.075, fringeY(x0 + 0.075) + 0.012); g.stroke(); } }
     // fitur wajah sedikit bergeser ke kanan (pandangan 3/4)
     g.save();
-    if (o.traceHead) { g.fillStyle = INK; for (const P of [TR_BROW_L, TR_BROW_R]) { spline(g, P); g.fill(); } g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = 0.04; if (o.eyes === 'happy') for (const P of [TR_EYE_L, TR_EYE_R]) { spline(g, P, false); g.stroke(); }
-      if (o.stache) { spline(g, TR_STACHE); g.fillStyle = INK; g.fill(); g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = 0.011; for (const l of TR_HATCH) { g.beginPath(); g.moveTo(l[0][0], l[0][1]); g.lineTo(l[1][0], l[1][1]); g.stroke(); } }
-      if (o.mouth === 'o') { spline(g, TR_MOUTH); g.fillStyle = '#5a0f22'; g.fill(); ink(g, 0.026); } }
+    if (o.traceHead) { const Hs = TRACE.holes.slice().sort((p, q) => p.bbox[1] - q.bbox[1]); // mata kiri/kanan, kumis, mulut (urut dari atas)
+      const eyes = Hs.slice(0, 2).sort((p, q) => p.bbox[0] - q.bbox[0]), stache = Hs[2], mouth = Hs[3];
+      g.fillStyle = INK; if (o.eyes === 'happy') for (const E of eyes) { spline(g, E.pts); g.fill(); }
+      if (o.stache) { spline(g, stache.pts); g.fillStyle = INK; g.fill(); g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = 0.011; for (const l of TR_HATCH) { g.beginPath(); g.moveTo(l[0][0], l[0][1]); g.lineTo(l[1][0], l[1][1]); g.stroke(); } }
+      if (o.mouth === 'o') { spline(g, mouth.pts); g.fillStyle = INK; g.fill(); const cx = mouth.pts.reduce((a, p) => a + p[0], 0) / mouth.pts.length, cy = mouth.pts.reduce((a, p) => a + p[1], 0) / mouth.pts.length; g.fillStyle = '#5a0f22'; g.beginPath(); g.ellipse(cx, cy, 0.03, 0.04, 0, 0, 7); g.fill(); } }
     if (!o.traceHead) for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 0.035, 0.086 + (o.browTilt || 0) * s * 0.0); g.lineTo(s * (o.traceHead ? 0.16 : 0.19), 0.076 - (o.browTilt || 0) * 0.03); g.stroke(); }
     // mata
     const e = o.eyes || 'dot'; for (const s of [-1, 1]) { const x = s * 0.105;
