@@ -30,8 +30,8 @@ export function headTex(o) {
     // wajah (dipotong di bawah poni)
     g.save(); g.beginPath(); g.moveTo(-0.6, fringeY(-0.6)); for (let x = -0.6; x <= 0.6; x += 0.04) g.lineTo(x, fringeY(x)); g.lineTo(0.6, -0.7); g.lineTo(-0.6, -0.7); g.closePath(); g.clip();
     const gr = g.createLinearGradient(-0.2, 0.2, 0.25, -0.45); gr.addColorStop(0, shade(o.skin, 1.08)); gr.addColorStop(1, shade(o.skin, 0.86)); g.fillStyle = gr;
-    g.beginPath(); g.ellipse(0, -0.115, 0.36, 0.33, 0, 0, 7); g.fill(); g.fillStyle = 'rgba(10,12,50,0.12)'; g.beginPath(); g.ellipse(0, -0.115, 0.36, 0.33, 0, 0, 7); g.ellipse(-0.04, -0.06, 0.34, 0.33, 0, 0, 7, true); g.fill('evenodd');
-    g.beginPath(); g.ellipse(0, -0.115, 0.36, 0.33, 0, 0, 7); ink(g, 0.034); g.restore();
+    g.beginPath(); g.ellipse(0, -0.13, 0.315, 0.345, 0, 0, 7); g.fill(); g.fillStyle = 'rgba(10,12,50,0.12)'; g.beginPath(); g.ellipse(0, -0.13, 0.315, 0.345, 0, 0, 7); g.ellipse(-0.04, -0.07, 0.3, 0.345, 0, 0, 7, true); g.fill('evenodd');
+    g.beginPath(); g.ellipse(0, -0.13, 0.315, 0.345, 0, 0, 7); ink(g, 0.034); g.restore();
     // garis helai
     g.strokeStyle = 'rgba(235,235,245,0.38)'; g.lineWidth = 0.011; for (let i = 0; i < 6; i++) { const x0 = -0.2 + i * 0.075; g.beginPath(); g.moveTo(x0, 0.42 - Math.abs(x0) * 0.2); g.quadraticCurveTo(x0 + 0.01, 0.3, x0 + 0.075, fringeY(x0 + 0.075) + 0.012); g.stroke(); }
     // alis bar tebal
@@ -39,10 +39,10 @@ export function headTex(o) {
     // mata
     const e = o.eyes || 'dot'; for (const s of [-1, 1]) { const x = s * 0.105;
       if (e === 'dot') { g.fillStyle = INK; g.beginPath(); g.ellipse(x, -0.085, 0.029, 0.047, 0, 0, 7); g.fill(); }
-      else if (e === 'happy') { g.lineWidth = 0.034; g.beginPath(); g.arc(x, -0.075, 0.05, Math.PI * 0.08, Math.PI * 0.92, false); g.stroke(); }
+      else if (e === 'happy') { g.lineWidth = 0.028; g.beginPath(); g.arc(x, -0.085, 0.048, Math.PI * 0.08, Math.PI * 0.92, false); g.stroke(); }
       else if (e === 'wide') { g.fillStyle = '#fff'; g.beginPath(); g.ellipse(x, -0.08, 0.05, 0.062, 0, 0, 7); g.fill(); ink(g, 0.016); g.fillStyle = INK; g.beginPath(); g.arc(x, -0.08, 0.02, 0, 7); g.fill(); } }
     // kumis (pita hitam dengan garis putih)
-    if (o.stache) { g.fillStyle = INK; g.beginPath(); g.roundRect(-0.13, -0.205, 0.26, 0.075, 0.035); g.fill(); g.strokeStyle = 'rgba(255,255,255,0.8)'; g.lineWidth = 0.011; for (let i = -3; i <= 3; i++) { g.beginPath(); g.moveTo(i * 0.034 - 0.006, -0.145); g.lineTo(i * 0.034 + 0.008, -0.192); g.stroke(); } }
+    if (o.stache) { g.fillStyle = INK; g.beginPath(); g.roundRect(-0.105, -0.2, 0.21, 0.062, 0.03); g.fill(); g.strokeStyle = 'rgba(255,255,255,0.7)'; g.lineWidth = 0.009; for (let i = -3; i <= 3; i++) { g.beginPath(); g.moveTo(i * 0.028 - 0.005, -0.153); g.lineTo(i * 0.028 + 0.007, -0.188); g.stroke(); } }
     const m = o.mouth || 'smile', my = o.stache ? -0.25 : -0.235;
     if (m === 'smile') { g.strokeStyle = INK; g.lineWidth = 0.036; g.beginPath(); g.arc(0, my + 0.07, 0.075, Math.PI * 1.2, Math.PI * 1.8, false); g.stroke(); }
     else if (m === 'o') { g.fillStyle = '#6e1f2a'; g.beginPath(); g.ellipse(0, my, 0.026, 0.036, 0, 0, 7); g.fill(); ink(g, 0.02); }
@@ -51,7 +51,7 @@ export function headTex(o) {
   }, [0.007, o.seed || 1]);
 }
 // ---------- BADAN (rig coords) ----------
-function teePath(g, bw) { g.beginPath(); g.moveTo(-0.15 * bw, 1.46); g.bezierCurveTo(-0.3 * bw, 1.43, -0.34 * bw, 1.22, -0.335 * bw, 1.05); g.bezierCurveTo(-0.335 * bw, 0.92, -0.33 * bw, 0.84, -0.31 * bw, 0.78); g.arcTo(-0.3 * bw, 0.72, -0.2 * bw, 0.72, 0.07); g.lineTo(0.2 * bw, 0.72); g.arcTo(0.3 * bw, 0.72, 0.31 * bw, 0.78, 0.07); g.bezierCurveTo(0.33 * bw, 0.84, 0.335 * bw, 0.92, 0.335 * bw, 1.05); g.bezierCurveTo(0.34 * bw, 1.22, 0.3 * bw, 1.43, 0.15 * bw, 1.46); g.closePath(); }
+function teePath(g, bw) { g.beginPath(); g.moveTo(-0.11 * bw, 1.47); g.bezierCurveTo(-0.27 * bw, 1.45, -0.345 * bw, 1.3, -0.335 * bw, 1.05); g.bezierCurveTo(-0.335 * bw, 0.92, -0.33 * bw, 0.84, -0.31 * bw, 0.78); g.arcTo(-0.3 * bw, 0.7, -0.15 * bw, 0.7, 0.16); g.lineTo(0.15 * bw, 0.7); g.arcTo(0.3 * bw, 0.7, 0.31 * bw, 0.78, 0.16); g.bezierCurveTo(0.33 * bw, 0.84, 0.335 * bw, 0.92, 0.335 * bw, 1.05); g.bezierCurveTo(0.345 * bw, 1.3, 0.27 * bw, 1.45, 0.11 * bw, 1.47); g.closePath(); }
 function vestPath(g, bw) { g.beginPath(); g.moveTo(-0.16 * bw, 1.46); g.bezierCurveTo(-0.3 * bw, 1.43, -0.32 * bw, 1.2, -0.3 * bw, 1.0); g.bezierCurveTo(-0.29 * bw, 0.88, -0.26 * bw, 0.78, -0.25 * bw, 0.74); g.arcTo(-0.2 * bw, 0.68, 0, 0.67, 0.07); g.arcTo(0, 0.665, 0.2 * bw, 0.7, 0.14); g.lineTo(0.22 * bw, 0.72); g.lineTo(0.25 * bw, 0.74); g.bezierCurveTo(0.26 * bw, 0.78, 0.29 * bw, 0.88, 0.3 * bw, 1.0); g.bezierCurveTo(0.32 * bw, 1.2, 0.3 * bw, 1.43, 0.16 * bw, 1.46); g.closePath(); }
 function bodyTex(o) {
   const bw = o.bw || 1, T = o.top, B = o.bottom;
@@ -60,6 +60,8 @@ function bodyTex(o) {
     if (B.kind === 'pants') { // celana: dua kaki lebar sampai sepatu (digambar di tekstur badan agar menyatu)
       for (const s of [-1, 1]) { rp(g, [[s * 0.02, 0.76], [s * 0.3, 0.76], [s * 0.285, 0.06], [s * 0.04, 0.06]], 0.07); g.fillStyle = B.color; g.fill(); ink(g, 0.026); g.fillStyle = 'rgba(0,0,0,0.18)'; if (s > 0) { g.beginPath(); g.rect(0.16, 0.07, 0.12, 0.66); g.fill(); } }
       g.strokeStyle = 'rgba(255,255,255,0.1)'; g.lineWidth = 0.012; g.beginPath(); g.moveTo(-0.15, 0.6); g.lineTo(-0.15, 0.1); g.stroke(); }
+    if (B.kind === 'long') { const top = 0.8, hem = 0.1; const sp = () => rp(g, [[-0.3, top], [0.3, top], [0.345, hem], [0, hem - 0.025], [-0.345, hem]], 0.075);
+      sp(); g.fillStyle = B.color; g.fill(); g.save(); sp(); g.clip(); { const sg = g.createLinearGradient(0, 0.8, 0, 0.1); sg.addColorStop(0, 'rgba(255,255,255,0.1)'); sg.addColorStop(1, 'rgba(0,0,20,0.3)'); g.fillStyle = sg; g.fillRect(-0.5, 0, 1, 1); } g.strokeStyle = B.line || 'rgba(200,205,255,0.7)'; g.lineWidth = 0.011; for (const [x0, x1] of [[-0.17, -0.2], [-0.02, -0.03], [0.1, 0.13], [0.22, 0.26]]) { g.beginPath(); g.moveTo(x0, top - 0.02); g.lineTo(x1, hem); g.stroke(); } g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0.14, 0, 0.3, 1); g.restore(); sp(); ink(g, 0.03); }
     const P = T.kind === 'vest' ? vestPath : teePath;
     P(g, 1); g.fillStyle = T.color; g.fill(); g.save(); P(g, 1); g.clip();
     g.fillStyle = shade(T.color, T.kind === 'vest' ? 0.72 : 0.9); g.beginPath(); g.ellipse(0.35, 1.05, 0.22, 0.6, 0, 0, 7); g.fill(); g.restore();
@@ -70,8 +72,6 @@ function bodyTex(o) {
       g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 0.012; g.beginPath(); g.moveTo(0, 1.38); g.lineTo(0, 0.7); g.stroke();
       g.strokeStyle = shade(T.color, 0.55); g.lineWidth = 0.014; g.beginPath(); g.moveTo(-0.19, 1.2); g.lineTo(-0.19, 1.08); g.lineTo(-0.07, 1.08); g.lineTo(-0.07, 1.2); g.stroke(); g.beginPath(); g.moveTo(-0.19, 1.2); g.lineTo(-0.07, 1.2); g.stroke();
       g.fillStyle = '#fbf6e4'; for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(0.015, 1.28 - i * 0.158, 0.019, 0, 7); g.fill(); ink(g, 0.007); } }
-    if (B.kind === 'long') { const top = 0.8, hem = 0.1; const sp = () => rp(g, [[-0.3, top], [0.3, top], [0.345, hem], [0, hem - 0.025], [-0.345, hem]], 0.075);
-      sp(); g.fillStyle = B.color; g.fill(); g.save(); sp(); g.clip(); { const sg = g.createLinearGradient(0, 0.8, 0, 0.1); sg.addColorStop(0, 'rgba(255,255,255,0.1)'); sg.addColorStop(1, 'rgba(0,0,20,0.3)'); g.fillStyle = sg; g.fillRect(-0.5, 0, 1, 1); } g.strokeStyle = B.line || 'rgba(200,205,255,0.7)'; g.lineWidth = 0.011; for (const [x0, x1] of [[-0.17, -0.2], [-0.02, -0.03], [0.1, 0.13], [0.22, 0.26]]) { g.beginPath(); g.moveTo(x0, top - 0.02); g.lineTo(x1, hem); g.stroke(); } g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0.14, 0, 0.3, 1); g.restore(); sp(); ink(g, 0.03); }
   }, [0.006, (o.seed || 1) + 7]);
 }
 function limbTex(len, w, col, bow, sleeve) {
@@ -93,7 +93,7 @@ export function makeChar3(o) {
       const pt = t => [(1 - t) * (1 - t) * 0 + 2 * (1 - t) * t * cx + t * t * dx, 2 * (1 - t) * t * cy + t * t * dy + 0];
       const path = (t0, t1) => { g.beginPath(); for (let i = 0; i <= 24; i++) { const [x, y] = pt(t0 + (t1 - t0) * i / 24); i ? g.lineTo(x, y) : g.moveTo(x, y); } };
       path(0, 1); g.strokeStyle = shade(o.skin, 0.45); g.lineWidth = 0.066; g.stroke(); path(0, 1); g.strokeStyle = o.skin; g.lineWidth = 0.05; g.stroke();
-      if (T.sleeve) { path(-0.02, 0.3); g.strokeStyle = INK; g.lineWidth = 0.115; g.stroke(); path(-0.02, 0.3); g.strokeStyle = T.color; g.lineWidth = 0.085; g.stroke(); }
+      if (T.sleeve) { path(-0.02, 0.26); g.strokeStyle = INK; g.lineWidth = 0.088; g.stroke(); path(-0.02, 0.26); g.strokeStyle = shade(T.color, 0.86); g.lineWidth = 0.062; g.stroke(); }
       g.fillStyle = shade(o.skin, 0.82); g.beginPath(); g.arc(dx, dy, 0.052, 0, 7); g.fill(); ink(g, 0.02); tex.needsUpdate = true; },
       set(a1, a2) { A.ang = [a1, a2]; const e = [AL * Math.sin(a1), -AL * Math.cos(a1)], h = [e[0] + AL * Math.sin(a1 + a2), e[1] - AL * Math.cos(a1 + a2)]; A.draw(h[0], h[1], 0.17); } };
     return A; };
