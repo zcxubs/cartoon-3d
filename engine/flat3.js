@@ -24,7 +24,19 @@ const rp = (g, p, r) => { const n = p.length, m = (a, b) => [(a[0] + b[0]) / 2, 
 const px2 = (x, y) => [(x - 245) / 500, (243 - y) / 500];
 const TR_HAIR = [[250,22],[330,35],[400,75],[445,135],[462,200],[458,260],[445,298],[428,306],[425,360],[400,420],[355,455],[300,470],[250,472],[195,465],[145,440],[105,395],[80,340],[74,306],[45,303],[30,285],[28,240],[36,185],[58,130],[95,85],[150,45],[200,27]].map(p => px2(...p));
 const TR_SKIN = [[78,270],[90,225],[115,195],[160,175],[250,165],[335,170],[395,195],[428,235],[432,290],[425,360],[400,420],[355,455],[300,470],[250,472],[195,465],[145,440],[105,395],[80,340],[74,306]].map(p => px2(...p));
-function spline(g, P, closed = true) { const n = P.length; g.beginPath(); g.moveTo(P[0][0], P[0][1]); for (let i = 0; i < (closed ? n : n - 1); i++) { const p0 = P[(i - 1 + n) % n], p1 = P[i], p2 = P[(i + 1) % n], p3 = P[(i + 2) % n]; g.bezierCurveTo(p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]); } if (closed) g.closePath(); }
+function spline(g, P, closed = true) { const n = P.length; g.beginPath(); g.moveTo(P[0][0], P[0][1]); for (let i = 0; i < (closed ? n : n - 1); i++) { const p0 = closed ? P[(i - 1 + n) % n] : P[Math.max(0, i - 1)], p1 = P[i], p2 = closed ? P[(i + 1) % n] : P[i + 1], p3 = closed ? P[(i + 2) % n] : P[Math.min(n - 1, i + 2)]; g.bezierCurveTo(p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]); } if (closed) g.closePath(); }
+
+// --- fitur wajah hasil trace titik dari zoom referensi (koordinat zoom -> lokal kepala) ---
+const zp = (x, y) => [(26 + (x - 572) / 2.5) / 500, (-83 - (y - 1347) / 2.5) / 500];
+const ZP = a => a.map(p => zp(...p));
+const TR_BROW_L = ZP([[338,990],[420,975],[520,980],[552,992],[545,1020],[480,1030],[400,1033],[345,1015]]);
+const TR_BROW_R = ZP([[570,985],[640,975],[740,978],[775,990],[765,1010],[700,1027],[620,1032],[580,1030]]);
+const TR_EYE_L = ZP([[360,1232],[400,1195],[445,1182],[490,1195],[518,1232]]);
+const TR_EYE_R = ZP([[605,1235],[650,1195],[695,1182],[740,1195],[765,1232]]);
+const TR_STACHE = ZP([[425,1348],[445,1322],[490,1305],[545,1298],[575,1312],[605,1302],[660,1305],[705,1320],[722,1345],[700,1370],[655,1378],[605,1360],[572,1352],[540,1365],[490,1375],[445,1372]]);
+const TR_HATCH = [[[467,1322],[452,1368]],[[505,1318],[495,1366]],[[541,1320],[538,1362]],[[605,1320],[612,1365]],[[645,1320],[653,1366]],[[680,1325],[692,1368]]].map(l => ZP(l));
+const TR_MOUTH = ZP([[617,1390],[650,1405],[668,1440],[655,1478],[620,1492],[585,1478],[568,1440],[582,1405]]);
+const TR_STRANDS = [[[285,683],[283,760],[280,845]],[[312,690],[430,712],[455,790],[452,905]],[[440,695],[545,722],[590,800],[596,930]],[[580,695],[665,738],[712,815],[732,932]],[[780,722],[840,790],[878,932]]].map(l => ZP(l));
 const fringeY = x => 0.16 - 0.1 * (x / 0.33) ** 2;
 
 // ---------- KEPALA (origin = tengah kepala) ----------
@@ -36,25 +48,28 @@ export function headTex(o) {
     // wajah
     const facePath = () => { if (o.traceHead) spline(g, TR_SKIN); else { g.beginPath(); g.ellipse(0, -0.12, 0.37, 0.355, 0, 0, 7); } };
     g.save(); if (!o.traceHead) { g.beginPath(); g.moveTo(-0.6, fringeY(-0.6)); for (let x = -0.6; x <= 0.6; x += 0.04) g.lineTo(x, fringeY(x)); g.lineTo(0.6, -0.7); g.lineTo(-0.6, -0.7); g.closePath(); g.clip(); }
+    facePath(); ink(g, 0.125);
     const gr = g.createLinearGradient(-0.2, 0.2, 0.25, -0.45); gr.addColorStop(0, shade(o.skin, 1.08)); gr.addColorStop(1, shade(o.skin, 0.86)); g.fillStyle = gr; facePath(); g.fill();
     g.save(); facePath(); g.clip(); { const rg = g.createRadialGradient(0.3, -0.35, 0.05, 0.3, -0.35, 0.5); rg.addColorStop(0, 'rgba(10,12,50,0.2)'); rg.addColorStop(1, 'rgba(10,12,50,0)'); g.fillStyle = rg; g.fillRect(-0.5, -0.6, 1, 1); } g.restore();
-    facePath(); ink(g, 0.034); g.restore();
+    g.restore();
     // garis helai
-    g.strokeStyle = 'rgba(235,235,245,0.38)'; g.lineWidth = 0.011; for (let i = 0; i < 6; i++) { const x0 = -0.2 + i * 0.075; g.beginPath(); g.moveTo(x0, 0.42 - Math.abs(x0) * 0.2); g.quadraticCurveTo(x0 + 0.01, 0.3, x0 + 0.075, fringeY(x0 + 0.075) + 0.012); g.stroke(); }
+    if (o.traceHead) { g.strokeStyle = 'rgba(170,168,185,0.6)'; g.lineWidth = 0.013; for (const P of TR_STRANDS) { spline(g, P, false); g.stroke(); } } else { g.strokeStyle = 'rgba(235,235,245,0.38)'; g.lineWidth = 0.011; for (let i = 0; i < 6; i++) { const x0 = -0.2 + i * 0.075; g.beginPath(); g.moveTo(x0, 0.42 - Math.abs(x0) * 0.2); g.quadraticCurveTo(x0 + 0.01, 0.3, x0 + 0.075, fringeY(x0 + 0.075) + 0.012); g.stroke(); } }
     // fitur wajah sedikit bergeser ke kanan (pandangan 3/4)
-    g.save(); g.translate(o.traceHead ? 0.035 : 0, 0);
-    // alis bar tebal
-    g.strokeStyle = INK; g.lineWidth = 0.056; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 0.035, 0.086 + (o.browTilt || 0) * s * 0.0); g.lineTo(s * (o.traceHead ? 0.16 : 0.19), 0.076 - (o.browTilt || 0) * 0.03); g.stroke(); }
+    g.save();
+    if (o.traceHead) { g.fillStyle = INK; for (const P of [TR_BROW_L, TR_BROW_R]) { spline(g, P); g.fill(); } g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = 0.04; if (o.eyes === 'happy') for (const P of [TR_EYE_L, TR_EYE_R]) { spline(g, P, false); g.stroke(); }
+      if (o.stache) { spline(g, TR_STACHE); g.fillStyle = INK; g.fill(); g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = 0.011; for (const l of TR_HATCH) { g.beginPath(); g.moveTo(l[0][0], l[0][1]); g.lineTo(l[1][0], l[1][1]); g.stroke(); } }
+      if (o.mouth === 'o') { spline(g, TR_MOUTH); g.fillStyle = '#5a0f22'; g.fill(); ink(g, 0.026); } }
+    if (!o.traceHead) for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 0.035, 0.086 + (o.browTilt || 0) * s * 0.0); g.lineTo(s * (o.traceHead ? 0.16 : 0.19), 0.076 - (o.browTilt || 0) * 0.03); g.stroke(); }
     // mata
     const e = o.eyes || 'dot'; for (const s of [-1, 1]) { const x = s * 0.105;
       if (e === 'dot') { g.fillStyle = INK; g.beginPath(); g.ellipse(x, -0.085, 0.029, 0.047, 0, 0, 7); g.fill(); }
-      else if (e === 'happy') { g.lineWidth = o.traceHead ? 0.04 : 0.028; g.beginPath(); g.arc(x, -0.09, o.traceHead ? 0.062 : 0.048, Math.PI * 0.08, Math.PI * 0.92, false); g.stroke(); }
+      else if (e === 'happy' && !o.traceHead) { g.lineWidth = 0.028; g.beginPath(); g.arc(x, -0.09, o.traceHead ? 0.062 : 0.048, Math.PI * 0.08, Math.PI * 0.92, false); g.stroke(); }
       else if (e === 'wide') { g.fillStyle = '#fff'; g.beginPath(); g.ellipse(x, -0.08, 0.05, 0.062, 0, 0, 7); g.fill(); ink(g, 0.016); g.fillStyle = INK; g.beginPath(); g.arc(x, -0.08, 0.02, 0, 7); g.fill(); } }
     // kumis (pita hitam dengan garis putih)
-    if (o.stache) { g.fillStyle = INK; g.beginPath(); g.roundRect(-0.125, -0.205, 0.25, 0.07, 0.034); g.fill(); g.strokeStyle = 'rgba(255,255,255,0.7)'; g.lineWidth = 0.009; for (let i = -3; i <= 3; i++) { g.beginPath(); g.moveTo(i * 0.028 - 0.005, -0.153); g.lineTo(i * 0.028 + 0.007, -0.188); g.stroke(); } }
+    if (o.stache && !o.traceHead) { g.fillStyle = INK; g.beginPath(); g.roundRect(-0.125, -0.205, 0.25, 0.07, 0.034); g.fill(); g.strokeStyle = 'rgba(255,255,255,0.7)'; g.lineWidth = 0.009; for (let i = -3; i <= 3; i++) { g.beginPath(); g.moveTo(i * 0.028 - 0.005, -0.153); g.lineTo(i * 0.028 + 0.007, -0.188); g.stroke(); } }
     const m = o.mouth || 'smile', my = o.stache ? -0.25 : -0.235;
     if (m === 'smile') { g.strokeStyle = INK; g.lineWidth = 0.036; g.beginPath(); g.arc(0, my + 0.07, 0.075, Math.PI * 1.2, Math.PI * 1.8, false); g.stroke(); }
-    else if (m === 'o') { g.fillStyle = '#6e1f2a'; g.beginPath(); g.ellipse(0, my, 0.026, 0.036, 0, 0, 7); g.fill(); ink(g, 0.02); }
+    else if (m === 'o' && !o.traceHead) { g.fillStyle = '#6e1f2a'; g.beginPath(); g.ellipse(0, my, 0.026, 0.036, 0, 0, 7); g.fill(); ink(g, 0.02); }
     else if (m === 'grin') { g.fillStyle = '#6e1f2a'; g.beginPath(); g.moveTo(-0.1, my + 0.05); g.quadraticCurveTo(0, my - 0.15, 0.1, my + 0.05); g.closePath(); g.fill(); ink(g, 0.022); }
     else if (m === 'flat') { g.strokeStyle = INK; g.lineWidth = 0.034; g.beginPath(); g.moveTo(-0.05, my); g.lineTo(0.05, my); g.stroke(); }
     g.restore();
@@ -68,15 +83,15 @@ function bodyTex(o) {
   return part(1.6, 1.6, 0.9, g => {
     g.scale(bw, 1);
     if (B.kind === 'pants') { // celana: dua kaki lebar sampai sepatu (digambar di tekstur badan agar menyatu)
-      for (const s of [-1, 1]) { rp(g, [[s * 0.02, 0.76], [s * 0.3, 0.76], [s * 0.285, 0.06], [s * 0.04, 0.06]], 0.07); g.fillStyle = B.color; g.fill(); ink(g, 0.026); g.fillStyle = 'rgba(0,0,0,0.18)'; if (s > 0) { g.beginPath(); g.rect(0.16, 0.07, 0.12, 0.66); g.fill(); } }
+      for (const s of [-1, 1]) { rp(g, [[s * 0.02, 0.76], [s * 0.3, 0.76], [s * 0.285, 0.06], [s * 0.04, 0.06]], 0.07); g.fillStyle = B.color; g.fill(); ink(g, 0.045); g.fillStyle = 'rgba(0,0,0,0.18)'; if (s > 0) { g.beginPath(); g.rect(0.16, 0.07, 0.12, 0.66); g.fill(); } }
       g.strokeStyle = 'rgba(255,255,255,0.1)'; g.lineWidth = 0.012; g.beginPath(); g.moveTo(-0.15, 0.6); g.lineTo(-0.15, 0.1); g.stroke(); }
     if (B.kind === 'long') { const top = 0.8, hem = 0.1; const sp = () => rp(g, [[-0.3, top], [0.3, top], [0.345, hem], [0, hem - 0.025], [-0.345, hem]], 0.075);
-      sp(); g.fillStyle = B.color; g.fill(); g.save(); sp(); g.clip(); { const sg = g.createLinearGradient(0, 0.8, 0, 0.1); sg.addColorStop(0, 'rgba(255,255,255,0.1)'); sg.addColorStop(1, 'rgba(0,0,20,0.3)'); g.fillStyle = sg; g.fillRect(-0.5, 0, 1, 1); } g.strokeStyle = B.line || 'rgba(200,205,255,0.7)'; g.lineWidth = 0.011; for (const [x0, x1] of [[-0.17, -0.2], [-0.02, -0.03], [0.1, 0.13], [0.22, 0.26]]) { g.beginPath(); g.moveTo(x0, top - 0.02); g.lineTo(x1, hem); g.stroke(); } g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0.14, 0, 0.3, 1); g.restore(); sp(); ink(g, 0.03); }
+      sp(); g.fillStyle = B.color; g.fill(); g.save(); sp(); g.clip(); { const sg = g.createLinearGradient(0, 0.8, 0, 0.1); sg.addColorStop(0, 'rgba(255,255,255,0.1)'); sg.addColorStop(1, 'rgba(0,0,20,0.3)'); g.fillStyle = sg; g.fillRect(-0.5, 0, 1, 1); } g.strokeStyle = B.line || 'rgba(200,205,255,0.7)'; g.lineWidth = 0.011; for (const [x0, x1] of [[-0.17, -0.2], [-0.02, -0.03], [0.1, 0.13], [0.22, 0.26]]) { g.beginPath(); g.moveTo(x0, top - 0.02); g.lineTo(x1, hem); g.stroke(); } g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0.14, 0, 0.3, 1); g.restore(); sp(); ink(g, 0.05); }
     const P = T.kind === 'vest' ? vestPath : teePath;
     P(g, 1); g.fillStyle = T.color; g.fill(); g.save(); P(g, 1); g.clip();
     g.fillStyle = shade(T.color, T.kind === 'vest' ? 0.72 : 0.9); g.beginPath(); g.ellipse(0.35, 1.05, 0.22, 0.6, 0, 0, 7); g.fill(); g.restore();
     g.save(); P(g, 1); g.clip(); const lg = g.createLinearGradient(-0.3, 1.4, 0.3, 0.7); lg.addColorStop(0, 'rgba(255,255,255,0.14)'); lg.addColorStop(0.5, 'rgba(0,0,0,0)'); lg.addColorStop(1, 'rgba(8,10,40,0.34)'); g.fillStyle = lg; g.fillRect(-0.5, 0.6, 1, 1); g.restore();
-    P(g, 1); g.lineWidth = 0.058; g.strokeStyle = '#1d1c40'; g.stroke(); ink(g, 0.032);
+    P(g, 1); g.lineWidth = 0.085; g.strokeStyle = '#1d1c40'; g.stroke(); ink(g, 0.05);
     if (T.kind === 'tee') { g.strokeStyle = '#b4b8c6'; g.lineWidth = 0.02; g.beginPath(); g.arc(0, 1.44, 0.1, Math.PI * 1.08, Math.PI * 1.92, false); g.stroke(); }
     if (T.kind === 'vest') { g.fillStyle = '#c9a56e'; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 0.015, 1.41); g.lineTo(s * 0.14, 1.43); g.lineTo(s * 0.115, 1.32); g.lineTo(s * 0.02, 1.36); g.closePath(); g.fill(); ink(g, 0.016); }
       g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 0.012; g.beginPath(); g.moveTo(0, 1.38); g.lineTo(0, 0.7); g.stroke();
@@ -89,8 +104,8 @@ function limbTex(len, w, col, bow, sleeve) {
     p(); g.strokeStyle = shade(col, 0.45); g.lineWidth = w + 0.016; g.stroke(); p(); g.strokeStyle = col; g.lineWidth = w; g.stroke();
     if (sleeve) { const e = top - len * sleeve.frac, q = () => { g.beginPath(); g.moveTo(0, top + 0.02); g.lineTo(bow * 0.2, e); }; q(); g.strokeStyle = INK; g.lineWidth = 0.11; g.stroke(); q(); g.strokeStyle = sleeve.color; g.lineWidth = 0.082; g.stroke(); } });
 }
-const handTex = skin => part(0.25, 0.25, 0, g => { g.fillStyle = shade(skin, 0.8); g.beginPath(); g.arc(0, 0, 0.05, 0, 7); g.fill(); ink(g, 0.018); });
-const shoeTex = (c, top) => part(0.5, 0.25, 0, g => { g.fillStyle = c; g.beginPath(); g.ellipse(0.02, 0, 0.14, 0.045, 0, 0, 7); g.fill(); ink(g, 0.022); g.strokeStyle = top; g.lineWidth = 0.02; g.beginPath(); g.moveTo(-0.08, 0.035); g.quadraticCurveTo(0.04, 0.05, 0.12, 0.02); g.stroke(); });
+const handTex = skin => part(0.25, 0.25, 0, g => { g.fillStyle = shade(skin, 0.8); g.beginPath(); g.arc(0, 0, 0.05, 0, 7); g.fill(); ink(g, 0.03); });
+const shoeTex = (c, top) => part(0.5, 0.25, 0, g => { g.fillStyle = c; g.beginPath(); g.ellipse(0.02, 0, 0.14, 0.045, 0, 0, 7); g.fill(); ink(g, 0.036); g.strokeStyle = top; g.lineWidth = 0.02; g.beginPath(); g.moveTo(-0.08, 0.035); g.quadraticCurveTo(0.04, 0.05, 0.12, 0.02); g.stroke(); });
 
 export function makeChar3(o) {
   const S = o.scale || 1, bw = o.bw || 1, root = new THREE.Group(), rig = new THREE.Group(); root.add(rig); rig.scale.setScalar(S);
