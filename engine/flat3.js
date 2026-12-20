@@ -105,7 +105,7 @@ export function makeChar3(o) {
   c.torso = new THREE.Group(); c.torso.position.set(0, 0.72, 0.02); rig.add(c.torso); c.torso.add(plane(bodyTex(o), 1.6, 1.6, 0, 0, 0.9 - 0.72));
   c.armA = arm(-1); c.armB = arm(1);
   c.head = new THREE.Group(); c.torso.add(c.head); c.head.position.set(0, 1.42 - 0.72, 0.05);
-  c.headMesh = plane(headTex(o), 1.3, 1.3, 0, 0, 0.455); c.head.add(c.headMesh); c.o = o; c.exprCache = {};
+  c.headMesh = plane(headTex(o), 1.3, 1.3, 0, 0, 0.4); c.headMesh.scale.setScalar(0.88); c.head.add(c.headMesh); c.o = o; c.exprCache = {};
   c.setExpr = (eyes, mouth) => { const k = eyes + mouth; if (!c.exprCache[k]) c.exprCache[k] = headTex({ ...o, eyes, mouth }); c.headMesh.material.map = c.exprCache[k]; c.headMesh.material.needsUpdate = true; };
   c.pose = p => { rig.position.y = p.hipY || 0; c.torso.rotation.z = p.lean || 0; c.head.rotation.z = p.tilt || 0;
     for (const k of ['armA', 'armB']) if (p[k]) c[k].set(p[k][0], p[k][1]);
