@@ -70,8 +70,9 @@ export function headTex(o) {
 // ---------- BADAN ----------
 function eggPath(g, bw) { g.beginPath(); g.moveTo(-0.14, 0.9); g.bezierCurveTo(-0.3 * bw, 0.84, -0.36 * bw, 0.5, -0.22 * bw, 0.27); g.lineTo(0.22 * bw, 0.27); g.bezierCurveTo(0.36 * bw, 0.5, 0.3 * bw, 0.84, 0.14, 0.9); g.closePath(); }
 function bodyTex(o) {
-  const bw = (o.bw || 1) * 1.2, T = o.top, B = o.bottom || { kind: 'pants', color: '#1f2a44' };
-  return part(1.3, 1.1, 0.55, g => {
+  const bw = (o.bw || 1) * 1.02, T = o.top, B = o.bottom || { kind: 'pants', color: '#1f2a44' };
+  return part(1.3, 1.3, 0.65, g => {
+    g.translate(0, 0.27); g.scale(1, 1.3); g.translate(0, -0.27);
     eggPath(g, bw); g.fillStyle = T.color; g.fill(); g.save(); eggPath(g, bw); g.clip();
     g.fillStyle = shade(T.color, 0.82); g.beginPath(); g.ellipse(0.32 * bw, 0.55, 0.2 * bw, 0.4, 0, 0, 7); g.fill();
     if (T.pat) pattern(g, T.pat, T.pat2, -0.4, 0.4, 0.3, 0.9);
@@ -102,19 +103,19 @@ const handTex = skin => part(0.2, 0.2, 0, g => { g.fillStyle = skin; g.beginPath
 const shoeTex = (c, sole) => part(0.4, 0.2, 0, g => { g.fillStyle = c; g.beginPath(); g.ellipse(0.05, 0, 0.115, 0.05, 0, 0, 7); g.fill(); ink(g, 0.018); g.strokeStyle = sole; g.lineWidth = 0.018; g.beginPath(); g.moveTo(-0.04, -0.035); g.lineTo(0.15, -0.025); g.stroke(); });
 
 export function makeChar3(o) {
-  const S = o.scale || 1, bw = (o.bw || 1) * 1.2, root = new THREE.Group(), rig = new THREE.Group(); root.add(rig); rig.scale.setScalar(S);
-  const AL = 0.27, LL = 0.17, c = { root, rig }; const T = o.top, B = o.bottom || { kind: 'pants', color: '#1f2a44' };
+  const S = o.scale || 1, bw = (o.bw || 1) * 1.02, root = new THREE.Group(), rig = new THREE.Group(); root.add(rig); rig.scale.setScalar(S);
+  const AL = 0.36, LL = 0.17, c = { root, rig }; const T = o.top, B = o.bottom || { kind: 'pants', color: '#1f2a44' };
   const mk = (len, x, y, z, arm, bow) => { const up = new THREE.Group(); up.position.set(x, y, z); rig.add(up);
-    const col = arm ? o.skin : (B.kind === 'pants' ? B.color : o.skin), w = arm ? 0.034 : (B.kind === 'pants' ? 0.1 : 0.04);
+    const col = arm ? o.skin : (B.kind === 'pants' ? B.color : o.skin), w = arm ? 0.042 : (B.kind === 'pants' ? 0.1 : 0.04);
     const sl = arm ? (T.sleeve || 0) : 0, sc = T.color;
     up.add(plane(limbTex(len, w, col, sc, sl, bow), 0.4, len + 0.2, 0, 0, -len / 2));
     const low = new THREE.Group(); low.position.set(0, -len, 0); up.add(low); low.add(plane(limbTex(len, w, col, sc, Math.max(0, sl - 1), bow), 0.4, len + 0.2, 0.001, 0, -len / 2));
     if (arm) low.add(plane(handTex(o.skin), 0.2, 0.2, 0.003, 0, -len)); else low.add(plane(shoeTex(o.shoe || '#f2f0e6', o.sole || '#2a63c8'), 0.4, 0.2, 0.003, 0, -len + 0.005)); return { up, low }; };
   const zl = B.kind === 'long' ? 0.005 : 0.03;
   c.legA = mk(LL, -0.1 * bw, 0.36, zl, 0, 0.012); c.legB = mk(LL, 0.1 * bw, 0.36, zl + 0.001, 0, 0.012);
-  c.torso = new THREE.Group(); c.torso.position.set(0, 0.36, 0.02); rig.add(c.torso); c.torso.add(plane(bodyTex(o), 1.3, 1.1, 0, 0, 0.55 - 0.36));
-  c.armA = mk(AL, -0.2 * bw, 0.8, 0.04, 1, -0.045); c.armB = mk(AL, 0.2 * bw, 0.8, 0.04, 1, 0.045);
-  c.head = new THREE.Group(); c.head.position.set(0, 0.84, 0.06); c.torso.add(c.head); c.head.position.set(0, 0.84 - 0.36, 0.04);
+  c.torso = new THREE.Group(); c.torso.position.set(0, 0.36, 0.02); rig.add(c.torso); c.torso.add(plane(bodyTex(o), 1.3, 1.3, 0, 0, 0.65 - 0.36));
+  c.armA = mk(AL, -0.2 * bw, 0.95, 0.04, 1, -0.08); c.armB = mk(AL, 0.2 * bw, 0.95, 0.04, 1, 0.08);
+  c.head = new THREE.Group(); c.head.position.set(0, 0.84, 0.06); c.torso.add(c.head); c.head.position.set(0, 1.05 - 0.36, 0.04);
   c.headMesh = plane(headTex(o), 1.3, 1.3, 0, 0, 0.4); c.headMesh.scale.setScalar(1.3); c.head.add(c.headMesh); c.o = o; c.exprCache = { [o.eyes + o.mouth]: c.headMesh.material.map };
   c.setExpr = (eyes, mouth) => { const k = eyes + mouth; if (!c.exprCache[k]) c.exprCache[k] = headTex({ ...o, eyes, mouth }); c.headMesh.material.map = c.exprCache[k]; c.headMesh.material.needsUpdate = true; };
   c.pose = p => { rig.position.y = p.hipY || 0; c.torso.rotation.z = p.lean || 0; c.head.rotation.z = p.tilt || 0;

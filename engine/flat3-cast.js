@@ -16,7 +16,7 @@ const LIST = [
   ['Abang Ojol', { skin: '#b9784a', bw: 1.05, hair: { style: 'helm', color: HAIR, hat: '#2f9e44' }, eyes: 'dot', mouth: 'flat', browTilt: 1, top: { kind: 'jacket', color: '#2f9e44', collar: '#1f7a32', sleeve: 1 }, bottom: { kind: 'pants', color: '#2d2f3a' }, shoe: '#222', sole: '#f2f0e6' }, { armA: [-0.8, 1.9], armB: [0.2, 0.2], legA: [-0.06, 0], legB: [0.1, 0] }],
   ['Nenek', { skin: '#dba97c', bw: 1.1, hair: { style: 'bun', color: '#d8d8de', lines: 'rgba(0,0,0,0.12)' }, blush: true, eyes: 'happy', mouth: 'smile', top: { kind: 'kebaya', color: '#3f8f86', sleeve: 1 }, bottom: { kind: 'long', color: '#6b3d2a', pat: 'batik', pat2: '#e0b66a', hem: 0.1 }, shoe: '#8a5a3a', sole: '#f2f0e6' }, { armA: [0.45, 1.2], armB: [-0.3, -0.5], tilt: -0.05 }],
 ];
-const SC = 1.15, XS = [-4.35, -1.45, 1.45, 4.35];
+const SC = 1.02, XS = [-4.35, -1.45, 1.45, 4.35];
 const chars = LIST.map(([n, o, pose], i) => { const c = makeChar3(o); c.pose(pose); const col = i % 4, row = Math.floor(i / 4); c.root.scale.setScalar(SC); c.root.position.set(XS[col], row ? -2.75 : 0.05, 0); c.n = n; scene.add(c.root); return c; });
 const bg = document.createElement('canvas'); bg.width = WW; bg.height = HH; const g = bg.getContext('2d'); const px = HH / (2 * HALF_H);
 { const gr = g.createLinearGradient(0, 0, 0, HH); gr.addColorStop(0, '#f0c27a'); gr.addColorStop(1, '#b8743a'); g.fillStyle = gr; g.fillRect(0, 0, WW, HH);
