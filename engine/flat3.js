@@ -3,7 +3,18 @@
 import * as THREE from 'three';
 export const INK = '#0d0b14';
 const PPM = 640;
-function part(w, h, cy, draw) { const c = document.createElement('canvas'); c.width = Math.ceil(w * PPM); c.height = Math.ceil(h * PPM); const g = c.getContext('2d'); g.translate(c.width / 2, c.height / 2); g.scale(PPM, -PPM); g.translate(0, -cy); g.lineCap = g.lineJoin = 'round'; draw(g); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+function warpCanvas(c, A, seed) { const g = c.getContext('2d'), W = c.width, H = c.height, src = g.getImageData(0, 0, W, H), d = src.data, out = g.createImageData(W, H), o = out.data;
+  const r = i => { const x = Math.sin(seed * 127.1 + i * 311.7) * 43758.5453; return x - Math.floor(x); }; const P = [r(1) * 6.28, r(2) * 6.28, r(3) * 6.28, r(4) * 6.28, r(5) * 6.28, r(6) * 6.28];
+  const a = A * PPM, L1 = 1.1 * PPM, L2 = 0.55 * PPM;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const sx = x + a * (Math.sin(y / L1 * 6.283 + P[0]) + 0.55 * Math.sin(y / L2 * 6.283 + P[1]) + 0.5 * Math.sin(x / L1 * 6.283 + P[2]));
+    const sy = y + a * (Math.sin(x / L1 * 6.283 + P[3]) + 0.55 * Math.sin(x / L2 * 6.283 + P[4]) + 0.5 * Math.sin(y / L1 * 6.283 + P[5]));
+    const x0 = Math.floor(sx), y0 = Math.floor(sy), fx = sx - x0, fy = sy - y0; if (x0 < 0 || y0 < 0 || x0 >= W - 1 || y0 >= H - 1) continue;
+    let R = 0, G = 0, B = 0, Al = 0;
+    for (const [dx, dy, w] of [[0, 0, (1 - fx) * (1 - fy)], [1, 0, fx * (1 - fy)], [0, 1, (1 - fx) * fy], [1, 1, fx * fy]]) { const k = ((y0 + dy) * W + x0 + dx) * 4, al = d[k + 3] * w; R += d[k] * al; G += d[k + 1] * al; B += d[k + 2] * al; Al += al; }
+    const k = (y * W + x) * 4; if (Al > 0) { o[k] = R / Al; o[k + 1] = G / Al; o[k + 2] = B / Al; o[k + 3] = Al; } }
+  g.putImageData(out, 0, 0); }
+function part(w, h, cy, draw, warp) { const c = document.createElement('canvas'); c.width = Math.ceil(w * PPM); c.height = Math.ceil(h * PPM); const g = c.getContext('2d'); g.translate(c.width / 2, c.height / 2); g.scale(PPM, -PPM); g.translate(0, -cy); g.lineCap = g.lineJoin = 'round'; draw(g); if (warp) { g.setTransform(1, 0, 0, 1, 0, 0); warpCanvas(c, warp[0], warp[1]); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
 const plane = (tex, w, h, z, ox = 0, oy = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false })); m.position.set(ox, oy, z); m.renderOrder = Math.round(z * 1000); return m; };
 const ink = (g, w = 0.03) => { g.lineWidth = w; g.strokeStyle = INK; g.stroke(); };
 const shade = (c, k = 0.8) => { const q = new THREE.Color(c); q.multiplyScalar(k); return '#' + q.getHexString(); };
@@ -36,7 +47,7 @@ export function headTex(o) {
     else if (m === 'o') { g.fillStyle = '#6e1f2a'; g.beginPath(); g.ellipse(0, my, 0.026, 0.036, 0, 0, 7); g.fill(); ink(g, 0.02); }
     else if (m === 'grin') { g.fillStyle = '#6e1f2a'; g.beginPath(); g.moveTo(-0.1, my + 0.05); g.quadraticCurveTo(0, my - 0.15, 0.1, my + 0.05); g.closePath(); g.fill(); ink(g, 0.022); }
     else if (m === 'flat') { g.strokeStyle = INK; g.lineWidth = 0.034; g.beginPath(); g.moveTo(-0.05, my); g.lineTo(0.05, my); g.stroke(); }
-  });
+  }, [0.02, o.seed || 1]);
 }
 // ---------- BADAN (rig coords) ----------
 function teePath(g, bw) { g.beginPath(); g.moveTo(-0.15 * bw, 1.46); g.bezierCurveTo(-0.3 * bw, 1.43, -0.34 * bw, 1.22, -0.335 * bw, 1.05); g.bezierCurveTo(-0.335 * bw, 0.9, -0.33 * bw, 0.8, -0.31 * bw, 0.72); g.lineTo(0.31 * bw, 0.72); g.bezierCurveTo(0.33 * bw, 0.8, 0.335 * bw, 0.9, 0.335 * bw, 1.05); g.bezierCurveTo(0.34 * bw, 1.22, 0.3 * bw, 1.43, 0.15 * bw, 1.46); g.closePath(); }
@@ -60,7 +71,7 @@ function bodyTex(o) {
       g.fillStyle = '#fbf6e4'; for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(0.015, 1.28 - i * 0.158, 0.019, 0, 7); g.fill(); ink(g, 0.007); } }
     if (B.kind === 'long') { const top = 0.8, hem = 0.1; const sp = () => { g.beginPath(); g.moveTo(-0.3, top); g.quadraticCurveTo(0, top - 0.025, 0.3, top); g.lineTo(0.345, hem + 0.03); g.quadraticCurveTo(0, hem - 0.03, -0.345, hem + 0.03); g.closePath(); };
       sp(); g.fillStyle = B.color; g.fill(); g.save(); sp(); g.clip(); { const sg = g.createLinearGradient(0, 0.8, 0, 0.1); sg.addColorStop(0, 'rgba(255,255,255,0.1)'); sg.addColorStop(1, 'rgba(0,0,20,0.3)'); g.fillStyle = sg; g.fillRect(-0.5, 0, 1, 1); } g.strokeStyle = B.line || 'rgba(200,205,255,0.7)'; g.lineWidth = 0.011; for (const [x0, x1] of [[-0.17, -0.2], [-0.02, -0.03], [0.1, 0.13], [0.22, 0.26]]) { g.beginPath(); g.moveTo(x0, top - 0.02); g.lineTo(x1, hem); g.stroke(); } g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0.14, 0, 0.3, 1); g.restore(); sp(); ink(g, 0.03); }
-  });
+  }, [0.015, (o.seed || 1) + 7]);
 }
 function limbTex(len, w, col, bow, sleeve) {
   return part(0.5, len + 0.3, 0, g => { const top = len / 2, bot = -len / 2; const p = () => { g.beginPath(); g.moveTo(0, top); g.quadraticCurveTo(bow, 0, 0, bot); };
