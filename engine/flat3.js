@@ -90,10 +90,10 @@ function bodyTex(o) {
   const bw = o.bw || 1, T = o.top, B = o.bottom;
   return part(1.6, 1.6, 0.9, g => {
     g.scale(bw, 1);
-    if (B.kind === 'pants') { // celana: dua kaki lebar sampai sepatu (digambar di tekstur badan agar menyatu)
+    if (B.kind === 'pants' && !o.stick) { // celana: dua kaki lebar sampai sepatu (digambar di tekstur badan agar menyatu)
       for (const s of [-1, 1]) { rp(g, [[s * 0.02, 0.76], [s * 0.3, 0.76], [s * 0.285, 0.06], [s * 0.04, 0.06]], 0.07); g.fillStyle = B.color; g.fill(); ink(g, 0.045); g.fillStyle = 'rgba(0,0,0,0.18)'; if (s > 0) { g.beginPath(); g.rect(0.16, 0.07, 0.12, 0.66); g.fill(); } }
       g.strokeStyle = 'rgba(255,255,255,0.1)'; g.lineWidth = 0.012; g.beginPath(); g.moveTo(-0.15, 0.6); g.lineTo(-0.15, 0.1); g.stroke(); }
-    if (B.kind === 'long') { const top = 0.8, hem = 0.1; const sp = () => rp(g, [[-0.3, top], [0.3, top], [0.345, hem], [0, hem - 0.025], [-0.345, hem]], 0.075);
+    if (B.kind === 'long') { const top = 0.8, hem = o.stick ? 0.5 : 0.1; const sp = () => rp(g, [[-0.3, top], [0.3, top], [0.345, hem], [0, hem - 0.025], [-0.345, hem]], 0.075);
       sp(); g.fillStyle = B.color; g.fill(); g.save(); sp(); g.clip(); { const sg = g.createLinearGradient(0, 0.8, 0, 0.1); sg.addColorStop(0, 'rgba(255,255,255,0.1)'); sg.addColorStop(1, 'rgba(0,0,20,0.3)'); g.fillStyle = sg; g.fillRect(-0.5, 0, 1, 1); } g.strokeStyle = B.line || 'rgba(200,205,255,0.7)'; g.lineWidth = 0.011; for (const [x0, x1] of [[-0.17, -0.2], [-0.02, -0.03], [0.1, 0.13], [0.22, 0.26]]) { g.beginPath(); g.moveTo(x0, top - 0.02); g.lineTo(x1, hem); g.stroke(); } g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0.14, 0, 0.3, 1); g.restore(); sp(); ink(g, 0.05); }
     const P = T.kind === 'vest' ? vestPath : teePath;
     P(g, 1); g.fillStyle = T.color; g.fill(); g.save(); P(g, 1); g.clip();
@@ -133,7 +133,8 @@ export function makeChar3(o) {
   const leg = (s) => { const up = new THREE.Group(); up.position.set(s * 0.14 * bw, 0.72, 0.005 + (s > 0 ? 0.001 : 0)); rig.add(up);
     
     const low = new THREE.Group(); low.position.set(0, -LL, 0); up.add(low); 
-    low.add(plane(shoeTex(o.shoe || '#f6f4ee', o.shoeTop || '#2a63c8'), 0.5, 0.25, 0.03, s * 0.01, -LL + 0.03)); return { up, low }; };
+    if (o.stick) up.add(plane(part(0.3, 1.6, 0, g => { g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = 0.05; g.beginPath(); g.moveTo(0, 0.02); g.lineTo(0, -0.7); g.stroke(); }), 0.3, 1.6, 0.0, 0, 0));
+    else low.add(plane(shoeTex(o.shoe || '#f6f4ee', o.shoeTop || '#2a63c8'), 0.5, 0.25, 0.03, s * 0.01, -LL + 0.03)); return { up, low }; };
   c.legA = leg(-1); c.legB = leg(1);
   c.torso = new THREE.Group(); c.torso.position.set(0, 0.72, 0.02); rig.add(c.torso); c.torso.add(plane(bodyTex(o), 1.6, 1.6, 0, 0, 0.9 - 0.72));
   c.armA = arm(-1); c.armB = arm(1);
