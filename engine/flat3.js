@@ -2,6 +2,7 @@
 // badan telur, tangan mie melengkung ke luar. Satuan: 1 = ~500px screenshot, kaki di y=0, kepala atas ~2.32.
 import * as THREE from 'three';
 import { TRACE } from './flat3-trace.js';
+import { BODY } from './flat3-body.js';
 export const INK = '#0d0b14';
 const PPM = 640;
 function warpCanvas(c, A, seed) { const g = c.getContext('2d'), W = c.width, H = c.height, src = g.getImageData(0, 0, W, H), d = src.data, out = g.createImageData(W, H), o = out.data;
@@ -95,7 +96,7 @@ function bodyTex(o) {
       g.strokeStyle = 'rgba(255,255,255,0.1)'; g.lineWidth = 0.012; g.beginPath(); g.moveTo(-0.15, 0.6); g.lineTo(-0.15, 0.1); g.stroke(); }
     if (B.kind === 'long') { const top = 0.8, hem = o.stick ? 0.5 : 0.1; const sp = () => rp(g, [[-0.3, top], [0.3, top], [0.345, hem], [0, hem - 0.025], [-0.345, hem]], 0.075);
       sp(); g.fillStyle = B.color; g.fill(); g.save(); sp(); g.clip(); { const sg = g.createLinearGradient(0, 0.8, 0, 0.1); sg.addColorStop(0, 'rgba(255,255,255,0.1)'); sg.addColorStop(1, 'rgba(0,0,20,0.3)'); g.fillStyle = sg; g.fillRect(-0.5, 0, 1, 1); } g.strokeStyle = B.line || 'rgba(200,205,255,0.7)'; g.lineWidth = 0.011; for (const [x0, x1] of [[-0.17, -0.2], [-0.02, -0.03], [0.1, 0.13], [0.22, 0.26]]) { g.beginPath(); g.moveTo(x0, top - 0.02); g.lineTo(x1, hem); g.stroke(); } g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0.14, 0, 0.3, 1); g.restore(); sp(); ink(g, 0.05); }
-    const P = T.kind === 'vest' ? vestPath : teePath;
+    const P = o.traceBody ? ((gg, b) => spline(gg, BODY.pts.map(p => [p[0] * 0.62 * b, 0.6 + p[1] * 0.9]))) : T.kind === 'vest' ? vestPath : teePath;
     P(g, 1); g.fillStyle = T.color; g.fill(); g.save(); P(g, 1); g.clip();
     g.fillStyle = shade(T.color, T.kind === 'vest' ? 0.72 : 0.9); g.beginPath(); g.ellipse(0.35, 1.05, 0.22, 0.6, 0, 0, 7); g.fill(); g.restore();
     g.save(); P(g, 1); g.clip(); const lg = g.createLinearGradient(-0.3, 1.4, 0.3, 0.7); lg.addColorStop(0, 'rgba(255,255,255,0.14)'); lg.addColorStop(0.5, 'rgba(0,0,0,0)'); lg.addColorStop(1, 'rgba(8,10,40,0.34)'); g.fillStyle = lg; g.fillRect(-0.5, 0.6, 1, 1); g.restore();
@@ -141,7 +142,7 @@ export function makeChar3(o) {
   c.head = new THREE.Group(); c.torso.add(c.head); c.head.position.set(0, 1.42 - 0.72, 0.05);
   c.headMesh = plane(headTex(o), 1.3, 1.3, 0, 0, 0.4); c.headMesh.scale.setScalar(0.88); c.head.add(c.headMesh); c.o = o; c.exprCache = {};
   c.setExpr = (eyes, mouth) => { const k = eyes + mouth; if (!c.exprCache[k]) c.exprCache[k] = headTex({ ...o, eyes, mouth }); c.headMesh.material.map = c.exprCache[k]; c.headMesh.material.needsUpdate = true; };
-  if (o.stick) { const k = o.bodyK || 0.78, dy = 0; for (const l of [c.legA, c.legB]) l.up.position.y += dy; c.torso.position.y += dy; bodyPlane.scale.setScalar(k); bodyPlane.position.y = 0.18 * k; c.head.position.y = 0.70 * k;
+  if (o.stick) { const k = o.bodyK || (o.traceBody ? 0.92 : 0.78), dy = 0; for (const l of [c.legA, c.legB]) l.up.position.y += dy; c.torso.position.y += dy; bodyPlane.scale.setScalar(k); bodyPlane.position.y = 0.18 * k; c.head.position.y = 0.70 * k;
     for (const a of [c.armA, c.armB]) { a.up.position.y = 0.72 + dy + 0.66 * k; a.up.position.x *= k; a.up.scale.setScalar(k); } }
   c.pose = p => { rig.position.y = p.hipY || 0; c.torso.rotation.z = p.lean || 0; c.head.rotation.z = p.tilt || 0;
     for (const k of ['armA', 'armB']) if (p[k]) c[k].set(p[k][0], p[k][1]);
