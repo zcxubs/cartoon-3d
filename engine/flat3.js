@@ -2,7 +2,9 @@
 // badan telur, tangan mie melengkung ke luar. Satuan: 1 = ~500px screenshot, kaki di y=0, kepala atas ~2.32.
 import * as THREE from 'three';
 import { TRACE } from './flat3-trace.js';
-import { BODY } from './flat3-body.js';
+import { BODY } from './flat3-body.js'
+// telur mulus simetris (parametrik), bukan titik hasil trace yang bergelombang
+const EGG = (() => { const out = [], N = 20; const hw = u => 0.5 * Math.pow(Math.max(0, 1 - Math.pow(2 * u - 1, 2)), 0.5) * (1.06 - 0.12 * u); const us = []; for (let i = 0; i <= N; i++) us.push(0.5 - 0.5 * Math.cos(Math.PI * i / N)); const L = us.slice(1, -1).map(u => [-hw(u), u]).reverse(); const R = us.slice(1, -1).map(u => [hw(u), u]); return [[-0.2, 1], [0.2, 1], ...R.reverse(), [0.2, 0], [-0.2, 0], ...L.reverse()].length ? [[-0.22, 0.995], [0.22, 0.995], ...us.slice(1, -1).reverse().map(u => [hw(u), u]), [0.22, 0.005], [-0.22, 0.005], ...us.slice(1, -1).map(u => [-hw(u), u])] : out; })();;
 export const INK = '#0d0b14';
 const PPM = 640;
 function warpCanvas(c, A, seed) { const g = c.getContext('2d'), W = c.width, H = c.height, src = g.getImageData(0, 0, W, H), d = src.data, out = g.createImageData(W, H), o = out.data;
@@ -96,7 +98,7 @@ function bodyTex(o) {
       g.strokeStyle = 'rgba(255,255,255,0.1)'; g.lineWidth = 0.012; g.beginPath(); g.moveTo(-0.15, 0.6); g.lineTo(-0.15, 0.1); g.stroke(); }
     if (B.kind === 'long' && !o.traceBody) { const top = 0.8, hem = o.stick ? 0.5 : 0.1; const sp = () => rp(g, [[-0.3, top], [0.3, top], [0.345, hem], [0, hem - 0.025], [-0.345, hem]], 0.075);
       sp(); g.fillStyle = B.color; g.fill(); g.save(); sp(); g.clip(); { const sg = g.createLinearGradient(0, 0.8, 0, 0.1); sg.addColorStop(0, 'rgba(255,255,255,0.1)'); sg.addColorStop(1, 'rgba(0,0,20,0.3)'); g.fillStyle = sg; g.fillRect(-0.5, 0, 1, 1); } g.strokeStyle = B.line || 'rgba(200,205,255,0.7)'; g.lineWidth = 0.011; for (const [x0, x1] of [[-0.17, -0.2], [-0.02, -0.03], [0.1, 0.13], [0.22, 0.26]]) { g.beginPath(); g.moveTo(x0, top - 0.02); g.lineTo(x1, hem); g.stroke(); } g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0.14, 0, 0.3, 1); g.restore(); sp(); ink(g, 0.05); }
-    const P = o.traceBody ? ((gg, b) => spline(gg, BODY.pts.map(p => [p[0] * (o.bodyW || 0.62) * b, (o.stick ? 0.72 : 0.6) + p[1] * (o.bodyH || 0.9)]))) : T.kind === 'vest' ? vestPath : teePath;
+    const P = o.traceBody ? ((gg, b) => spline(gg, EGG.map(p => [p[0] * (o.bodyW || 0.62) * b, (o.stick ? 0.72 : 0.6) + p[1] * (o.bodyH || 0.9)]))) : T.kind === 'vest' ? vestPath : teePath;
     P(g, 1); g.fillStyle = T.color; g.fill(); g.save(); P(g, 1); g.clip();
     g.fillStyle = shade(T.color, T.kind === 'vest' ? 0.72 : 0.9); g.beginPath(); g.ellipse(0.35, 1.05, 0.22, 0.6, 0, 0, 7); g.fill(); g.restore();
     g.save(); P(g, 1); g.clip(); const lg = g.createLinearGradient(-0.3, 1.4, 0.3, 0.7); lg.addColorStop(0, 'rgba(255,255,255,0.14)'); lg.addColorStop(0.5, 'rgba(0,0,0,0)'); lg.addColorStop(1, 'rgba(8,10,40,0.34)'); g.fillStyle = lg; g.fillRect(-0.5, 0.6, 1, 1); g.restore();
@@ -105,7 +107,7 @@ function bodyTex(o) {
       if (B.kind === 'long') { g.strokeStyle = B.line || 'rgba(200,205,255,0.7)'; g.lineWidth = 0.011; for (const x of [-0.2, -0.07, 0.06, 0.19]) { g.beginPath(); g.moveTo(x, sy - 0.02); g.lineTo(x * 1.1, 0.58); g.stroke(); } }
       else { g.strokeStyle = 'rgba(255,255,255,0.12)'; g.lineWidth = 0.011; g.beginPath(); g.moveTo(-0.1, sy - 0.03); g.lineTo(-0.1, 0.6); g.stroke(); }
       g.strokeStyle = INK; g.lineWidth = 0.02; g.beginPath(); g.moveTo(-0.4, sy); g.lineTo(0.4, sy); g.stroke(); g.restore(); }
-    P(g, 1); g.lineWidth = 0.085; g.strokeStyle = '#1d1c40'; g.stroke(); ink(g, o.traceBody ? 0.07 : 0.05);
+    P(g, 1); g.lineWidth = o.traceBody ? 0.05 : 0.085; g.strokeStyle = '#1d1c40'; g.stroke(); ink(g, o.traceBody ? 0.04 : 0.05);
     g.save(); if (o.traceBody && o.stick) { const sx = (o.bodyW || 0.62) / 0.67, syy = (o.bodyH || 0.9) / 0.77; g.translate(0, 0.72 - 0.7 * syy); g.scale(sx, syy); }
     if (T.kind === 'tee') { g.strokeStyle = '#b4b8c6'; g.lineWidth = 0.02; g.beginPath(); g.arc(0, 1.44, 0.1, Math.PI * 1.08, Math.PI * 1.92, false); g.stroke(); }
     if (T.kind === 'vest') { g.fillStyle = '#c9a56e'; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 0.015, 1.41); g.lineTo(s * 0.14, 1.43); g.lineTo(s * 0.115, 1.32); g.lineTo(s * 0.02, 1.36); g.closePath(); g.fill(); ink(g, 0.016); }
