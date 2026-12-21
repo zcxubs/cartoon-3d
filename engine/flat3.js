@@ -46,6 +46,10 @@ export function headTex(o) {
   const h = o.hair || { color: '#0d0b14' };
   return part(1.3, 1.3, 0, g => {
     g.fillStyle = h.color; if (o.traceHead) spline(g, TR_HAIR); else hairSil(g); g.fill();
+    if (o.spiky) { g.save(); g.lineJoin = 'round'; g.fillStyle = h.color; const sp = [[166, 0.58], [146, 0.66], [124, 0.62], [102, 0.70], [80, 0.66], [58, 0.70], [36, 0.62], [16, 0.56]];
+      for (const [d, r1] of sp) { const a = d * Math.PI / 180, nx = Math.cos(a), ny = Math.sin(a), tx = -ny, ty = nx, w = 0.11, r0 = 0.33, cy = 0.0, k = 0.05;
+        g.beginPath(); g.moveTo(nx * r0 + tx * w, cy + ny * r0 + ty * w); g.quadraticCurveTo(nx * (r1 * 0.8) + tx * w * 0.45, cy + ny * (r1 * 0.8) + ty * w * 0.45, nx * r1 + tx * k, cy + ny * r1 + ty * k); g.quadraticCurveTo(nx * (r1 * 0.8) - tx * w * 0.55, cy + ny * (r1 * 0.8) - ty * w * 0.55, nx * r0 - tx * w, cy + ny * r0 - ty * w); g.closePath(); g.fill(); }
+      g.restore(); }
     // wajah
     const facePath = () => { if (o.traceHead) spline(g, TRACE.skin); else { g.beginPath(); g.ellipse(0, -0.12, 0.37, 0.355, 0, 0, 7); } };
     g.save(); if (!o.traceHead) { g.beginPath(); g.moveTo(-0.6, fringeY(-0.6)); for (let x = -0.6; x <= 0.6; x += 0.04) g.lineTo(x, fringeY(x)); g.lineTo(0.6, -0.7); g.lineTo(-0.6, -0.7); g.closePath(); g.clip(); }
