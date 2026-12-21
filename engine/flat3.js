@@ -112,7 +112,7 @@ function limbTex(len, w, col, bow, sleeve) {
     p(); g.strokeStyle = shade(col, 0.45); g.lineWidth = w + 0.016; g.stroke(); p(); g.strokeStyle = col; g.lineWidth = w; g.stroke();
     if (sleeve) { const e = top - len * sleeve.frac, q = () => { g.beginPath(); g.moveTo(0, top + 0.02); g.lineTo(bow * 0.2, e); }; q(); g.strokeStyle = INK; g.lineWidth = 0.11; g.stroke(); q(); g.strokeStyle = sleeve.color; g.lineWidth = 0.082; g.stroke(); } });
 }
-const handTex = skin => part(0.25, 0.25, 0, g => { g.fillStyle = shade(skin, 0.8); g.beginPath(); g.arc(0, 0, 0.05, 0, 7); g.fill(); ink(g, 0.03); });
+const handTex = skin => part(0.25, 0.25, 0, g => { g.fillStyle = shade(skin, 0.8); g.beginPath(); g.arc(0, 0, 0.05, 0, 7); g.fill(); });
 const shoeTex = (c, top) => part(0.5, 0.25, 0, g => { g.fillStyle = c; g.beginPath(); g.ellipse(0.02, 0, 0.14, 0.045, 0, 0, 7); g.fill(); ink(g, 0.036); g.strokeStyle = top; g.lineWidth = 0.02; g.beginPath(); g.moveTo(-0.08, 0.035); g.quadraticCurveTo(0.04, 0.05, 0.12, 0.02); g.stroke(); });
 
 export function makeChar3(o) {
