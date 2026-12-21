@@ -1,0 +1,150 @@
+{
+ "title": "Kucing di Bangku",
+ "duration": 15.0,
+ "cues": {
+  "rustle": 2.7,
+  "leap": 4.0,
+  "land": 4.55,
+  "scare_end": 5.4,
+  "relief": 5.6,
+  "leap2": 8.0,
+  "land2": 8.5,
+  "laugh": 8.7,
+  "whip": 11.5,
+  "accept": 13.3,
+  "end": 15.0
+ },
+ "subs": [
+  {
+   "t0": 0.3,
+   "t1": 2.4,
+   "text": "Malam di kampung.",
+   "hl": "kampung",
+   "words": [
+    [
+     "Malam",
+     0.3,
+     0
+    ],
+    [
+     "di",
+     0.9,
+     0
+    ],
+    [
+     "kampung.",
+     1.5,
+     0
+    ]
+   ]
+  },
+  {
+   "t0": 2.8,
+   "t1": 3.9,
+   "text": "Eh... ada suara.",
+   "hl": "suara",
+   "words": [
+    [
+     "Eh...",
+     2.8,
+     0
+    ],
+    [
+     "ada",
+     3.067,
+     0
+    ],
+    [
+     "suara.",
+     3.333,
+     0
+    ]
+   ]
+  },
+  {
+   "t0": 4.05,
+   "t1": 5.3,
+   "text": "AAAAH!",
+   "hl": "AAAAH!",
+   "words": [
+    [
+     "AAAAH!",
+     4.05,
+     1
+    ]
+   ]
+  },
+  {
+   "t0": 5.7,
+   "t1": 7.6,
+   "text": "Cuma kucing.",
+   "hl": "kucing",
+   "words": [
+    [
+     "Cuma",
+     5.7,
+     0
+    ],
+    [
+     "kucing.",
+     6.5,
+     0
+    ]
+   ]
+  },
+  {
+   "t0": 8.3,
+   "t1": 9.6,
+   "text": "Lho?!",
+   "hl": "Lho?!",
+   "words": [
+    [
+     "Lho?!",
+     8.3,
+     1
+    ]
+   ]
+  },
+  {
+   "t0": 11.0,
+   "t1": 13.0,
+   "text": "Jangan gerak, Pak!",
+   "hl": "gerak,",
+   "words": [
+    [
+     "Jangan",
+     11.0,
+     0
+    ],
+    [
+     "gerak,",
+     11.567,
+     1
+    ],
+    [
+     "Pak!",
+     12.133,
+     0
+    ]
+   ]
+  },
+  {
+   "t0": 13.4,
+   "t1": 15.0,
+   "text": "Kucingnya betah.",
+   "hl": "betah.",
+   "words": [
+    [
+     "Kucingnya",
+     13.4,
+     0
+    ],
+    [
+     "betah.",
+     14.05,
+     1
+    ]
+   ]
+  }
+ ]
+}

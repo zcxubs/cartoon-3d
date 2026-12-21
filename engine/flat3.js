@@ -114,9 +114,9 @@ export function makeChar3(o) {
   const S = o.scale || 1, bw = o.bw || 1, root = new THREE.Group(), rig = new THREE.Group(); root.add(rig); rig.scale.setScalar(S);
   const T = o.top, B = o.bottom, c = { root, rig }, AL = 0.4, LL = 0.34;
   const arm = (s) => { const up = new THREE.Group(); up.position.set(s * 0.255 * bw, 1.38, 0.04); rig.add(up);
-    const cv = document.createElement('canvas'); cv.width = cv.height = Math.ceil(2.2 * PPM); const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+    const cv = document.createElement('canvas'); const AP = 300; cv.width = cv.height = Math.ceil(2.2 * AP); const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
     up.add(plane(tex, 2.2, 2.2, 0, 0, 0));
-    const A = { up, low: { rotation: { z: 0 } }, s, ang: [0, 0], draw(hx, hy, bow) { const g = cv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.translate(cv.width / 2, cv.height / 2); g.scale(PPM, -PPM); g.lineCap = g.lineJoin = 'round';
+    const A = { up, low: { rotation: { z: 0 } }, s, ang: [0, 0], draw(hx, hy, bow) { const g = cv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.translate(cv.width / 2, cv.height / 2); g.scale(AP, -AP); g.lineCap = g.lineJoin = 'round';
       const dx = hx, dy = hy, len = Math.hypot(dx, dy) || 1; let nx = -dy / len, ny = dx / len; if (nx * s < 0) { nx = -nx; ny = -ny; } const cx = dx / 2 + nx * bow, cy = dy / 2 + ny * bow;
       const pt = t => [(1 - t) * (1 - t) * 0 + 2 * (1 - t) * t * cx + t * t * dx, 2 * (1 - t) * t * cy + t * t * dy + 0];
       const path = (t0, t1) => { g.beginPath(); for (let i = 0; i <= 24; i++) { const [x, y] = pt(t0 + (t1 - t0) * i / 24); i ? g.lineTo(x, y) : g.moveTo(x, y); } };
