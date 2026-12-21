@@ -133,14 +133,16 @@ export function makeChar3(o) {
   const leg = (s) => { const up = new THREE.Group(); up.position.set(s * 0.14 * bw, 0.72, 0.005 + (s > 0 ? 0.001 : 0)); rig.add(up);
     
     const low = new THREE.Group(); low.position.set(0, -LL, 0); up.add(low); 
-    if (o.stick) up.add(plane(part(0.3, 1.6, 0, g => { g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = 0.05; g.beginPath(); g.moveTo(0, 0.02); g.lineTo(0, -0.7); g.stroke(); }), 0.3, 1.6, 0.0, 0, 0));
+    if (o.stick) up.add(plane(part(0.3, 1.6, 0, g => { g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = 0.05; g.beginPath(); g.moveTo(0, 0.02); g.lineTo(0, -0.34); g.stroke(); g.fillStyle = INK; g.beginPath(); g.arc(0, -0.345, 0.062, 0, 7); g.fill(); }), 0.3, 1.6, 0.0, 0, 0));
     else low.add(plane(shoeTex(o.shoe || '#f6f4ee', o.shoeTop || '#2a63c8'), 0.5, 0.25, 0.03, s * 0.01, -LL + 0.03)); return { up, low }; };
   c.legA = leg(-1); c.legB = leg(1);
-  c.torso = new THREE.Group(); c.torso.position.set(0, 0.72, 0.02); rig.add(c.torso); c.torso.add(plane(bodyTex(o), 1.6, 1.6, 0, 0, 0.9 - 0.72));
+  c.torso = new THREE.Group(); c.torso.position.set(0, 0.72, 0.02); rig.add(c.torso); const bodyPlane = plane(bodyTex(o), 1.6, 1.6, 0, 0, 0.9 - 0.72); c.torso.add(bodyPlane);
   c.armA = arm(-1); c.armB = arm(1);
   c.head = new THREE.Group(); c.torso.add(c.head); c.head.position.set(0, 1.42 - 0.72, 0.05);
   c.headMesh = plane(headTex(o), 1.3, 1.3, 0, 0, 0.4); c.headMesh.scale.setScalar(0.88); c.head.add(c.headMesh); c.o = o; c.exprCache = {};
   c.setExpr = (eyes, mouth) => { const k = eyes + mouth; if (!c.exprCache[k]) c.exprCache[k] = headTex({ ...o, eyes, mouth }); c.headMesh.material.map = c.exprCache[k]; c.headMesh.material.needsUpdate = true; };
+  if (o.stick) { const k = o.bodyK || 0.78, dy = -0.32; for (const l of [c.legA, c.legB]) l.up.position.y += dy; c.torso.position.y += dy; bodyPlane.scale.setScalar(k); bodyPlane.position.y = 0.18 * k; c.head.position.y = 0.70 * k;
+    for (const a of [c.armA, c.armB]) { a.up.position.y = 0.72 + dy + 0.66 * k; a.up.position.x *= k; a.up.scale.setScalar(k); } }
   c.pose = p => { rig.position.y = p.hipY || 0; c.torso.rotation.z = p.lean || 0; c.head.rotation.z = p.tilt || 0;
     for (const k of ['armA', 'armB']) if (p[k]) c[k].set(p[k][0], p[k][1]);
     for (const k of ['legA', 'legB']) if (p[k]) { c[k].up.rotation.z = p[k][0]; c[k].low.rotation.z = p[k][1]; } return c; };
