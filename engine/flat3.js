@@ -127,7 +127,7 @@ export function makeChar3(o) {
       const path = (t0, t1) => { g.beginPath(); for (let i = 0; i <= 24; i++) { const [x, y] = pt(t0 + (t1 - t0) * i / 24); i ? g.lineTo(x, y) : g.moveTo(x, y); } };
       path(0, 1); g.strokeStyle = shade(o.skin, 0.45); g.lineWidth = 0.066; g.stroke(); path(0, 1); g.strokeStyle = o.skin; g.lineWidth = 0.05; g.stroke();
       if (T.sleeve) { path(-0.02, 0.26); g.strokeStyle = INK; g.lineWidth = 0.088; g.stroke(); path(-0.02, 0.26); g.strokeStyle = shade(T.color, 0.86); g.lineWidth = 0.062; g.stroke(); }
-      g.fillStyle = shade(o.skin, 0.82); g.beginPath(); g.arc(dx, dy, 0.052, 0, 7); g.fill(); ink(g, 0.02); tex.needsUpdate = true; },
+      g.fillStyle = shade(o.skin, 0.45); g.beginPath(); g.arc(dx, dy, 0.058, 0, 7); g.fill(); g.fillStyle = o.skin; g.beginPath(); g.arc(dx, dy, 0.048, 0, 7); g.fill(); tex.needsUpdate = true; },
       set(a1, a2) { A.ang = [a1, a2]; const e = [AL * Math.sin(a1), -AL * Math.cos(a1)], h = [e[0] + AL * Math.sin(a1 + a2), e[1] - AL * Math.cos(a1 + a2)]; A.draw(h[0], h[1], 0.17); } };
     return A; };
   const leg = (s) => { const up = new THREE.Group(); up.position.set(s * 0.14 * bw, 0.72, 0.005 + (s > 0 ? 0.001 : 0)); rig.add(up);
