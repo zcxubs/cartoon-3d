@@ -1,0 +1,117 @@
+name: Render Gas Bocor di Warung
+
+# Video ~92 dtk "Gas Bocor di Warung" dengan suara ElevenLabs (engine/audio/gas.mp3).
+# Karakter 2D di dunia 3D. Otomatis jalan tiap push ke branch ulangan-mendadak (file gas) atau manual:
+# Actions -> "Render Gas Bocor di Warung" -> Run workflow (preview = beberapa still, video = render penuh MP4)
+on:
+  push:
+    branches: [ulangan-mendadak]
+    paths:
+      - engine/gas.js
+      - engine/gas.html
+      - engine/flat3.js
+      - engine/film/gas-lines.json
+      - engine/audio/gas.mp3
+      - .github/workflows/render-gas.yml
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "preview = beberapa still saja, video = render penuh"
+        type: choice
+        options: [preview, video]
+        default: video
+      width:
+        description: Lebar (px)
+        default: "720"
+      height:
+        description: Tinggi (px)
+        default: "1280"
+      fps:
+        description: FPS
+        default: "30"
+
+env:
+  CHROME: /usr/bin/google-chrome
+  PAGE: gas.html
+  SHARDS: 10
+  W: ${{ inputs.width || '720' }}
+  H: ${{ inputs.height || '1280' }}
+  FPS: ${{ inputs.fps || '30' }}
+
+jobs:
+  preview:
+    if: (inputs.mode || 'video') == 'preview'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+      - run: npm ci
+        working-directory: engine
+      - name: Render stills
+        working-directory: engine
+        run: node render-page.cjs out/still.mp4 540 960 30 1 8 20 36 46 53 62 72 80 88
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview
+          path: engine/out/still-*.jpg
+          retention-days: 7
+
+  render:
+    if: (inputs.mode || 'video') == 'video'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+      - run: npm ci
+        working-directory: engine
+      - name: Render frames (shard ${{ matrix.shard }} dari ${{ env.SHARDS }})
+        working-directory: engine
+        env:
+          SHARD_INDEX: ${{ matrix.shard }}
+          SHARD_COUNT: ${{ env.SHARDS }}
+          FRAMES_DIR: out/frames
+        run: node render-page.cjs out/x.mp4 ${{ env.W }} ${{ env.H }} ${{ env.FPS }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.shard }}
+          path: engine/out/frames
+          retention-days: 1
+
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: frames
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Assemble video (frames + audio ElevenLabs)
+        run: |
+          mkdir -p out
+          ffmpeg -y -v error -framerate ${{ env.FPS }} -i frames/f%05d.jpg -i engine/audio/gas.mp3 \
+            -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k \
+            -af loudnorm=I=-16:TP=-1.5 -shortest out/gas-bocor-di-warung.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gas-bocor-di-warung
+          path: out/gas-bocor-di-warung.mp4
+          retention-days: 14
