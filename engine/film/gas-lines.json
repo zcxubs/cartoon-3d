@@ -1,0 +1,1157 @@
+{
+"duration": 92.108,
+"lines": [
+{
+"who": "R",
+"text": "Pak, kok di warung ini bau gas ya?",
+"t0": 0.629,
+"t1": 2.357,
+"words": [
+[
+"Pak,",
+0.609
+],
+[
+"kok",
+0.965
+],
+[
+"di",
+1.118
+],
+[
+"warung",
+1.219
+],
+[
+"ini",
+1.524
+],
+[
+"bau",
+1.677
+],
+[
+"gas",
+1.83
+],
+[
+"ya?",
+1.982
+]
+]
+},
+{
+"who": "S",
+"text": "Ah, perasaan kamu aja, Raka. Bapak mau nyalain rokok dulu.",
+"t0": 2.427,
+"t1": 6.208,
+"words": [
+[
+"Ah,",
+2.407
+],
+[
+"perasaan",
+2.774
+],
+[
+"kamu",
+3.264
+],
+[
+"aja,",
+3.508
+],
+[
+"Raka.",
+3.936
+],
+[
+"Bapak",
+4.426
+],
+[
+"mau",
+4.732
+],
+[
+"nyalain",
+4.915
+],
+[
+"rokok",
+5.343
+],
+[
+"dulu.",
+5.649
+]
+]
+},
+{
+"who": "B",
+"text": "Eh jangan, Pak! Tunggu dulu!",
+"t0": 6.278,
+"t1": 8.741,
+"words": [
+[
+"Eh",
+6.258
+],
+[
+"jangan,",
+6.405
+],
+[
+"Pak!",
+7.136
+],
+[
+"Tunggu",
+7.648
+],
+[
+"dulu!",
+8.086
+]
+]
+},
+{
+"who": "S",
+"text": "Kenapa sih? Cuma korek kecil kok.",
+"t0": 8.811,
+"t1": 10.058,
+"words": [
+[
+"Kenapa",
+8.791
+],
+[
+"sih?",
+9.002
+],
+[
+"Cuma",
+9.249
+],
+[
+"korek",
+9.39
+],
+[
+"kecil",
+9.566
+],
+[
+"kok.",
+9.742
+]
+]
+},
+{
+"who": "B",
+"text": "Gas elpiji itu lebih berat dari udara, Pak. Dia ngendap di lantai, bukan terbang ke atas.",
+"t0": 10.128,
+"t1": 15.799,
+"words": [
+[
+"Gas",
+10.108
+],
+[
+"elpiji",
+10.304
+],
+[
+"itu",
+10.697
+],
+[
+"lebih",
+10.893
+],
+[
+"berat",
+11.219
+],
+[
+"dari",
+11.546
+],
+[
+"udara,",
+11.808
+],
+[
+"Pak.",
+12.396
+],
+[
+"Dia",
+12.853
+],
+[
+"ngendap",
+13.05
+],
+[
+"di",
+13.507
+],
+[
+"lantai,",
+13.638
+],
+[
+"bukan",
+14.291
+],
+[
+"terbang",
+14.618
+],
+[
+"ke",
+15.076
+],
+[
+"atas.",
+15.206
+]
+]
+},
+{
+"who": "R",
+"text": "Jadi bau gasnya numpuk di bawah kaki kita?",
+"t0": 15.869,
+"t1": 19.073,
+"words": [
+[
+"Jadi",
+15.849
+],
+[
+"bau",
+16.181
+],
+[
+"gasnya",
+16.43
+],
+[
+"numpuk",
+16.928
+],
+[
+"di",
+17.426
+],
+[
+"bawah",
+17.592
+],
+[
+"kaki",
+18.007
+],
+[
+"kita?",
+18.339
+]
+]
+},
+{
+"who": "B",
+"text": "Betul. Sekali kena percikan api, bisa meledak.",
+"t0": 19.143,
+"t1": 22.34,
+"words": [
+[
+"Betul.",
+19.123
+],
+[
+"Sekali",
+19.701
+],
+[
+"kena",
+20.087
+],
+[
+"percikan",
+20.344
+],
+[
+"api,",
+20.857
+],
+[
+"bisa",
+21.307
+],
+[
+"meledak.",
+21.564
+]
+]
+},
+{
+"who": "R",
+"text": "Tapi Pak, gas itu kan aslinya nggak ada baunya?",
+"t0": 22.41,
+"t1": 24.378,
+"words": [
+[
+"Tapi",
+22.39
+],
+[
+"Pak,",
+22.561
+],
+[
+"gas",
+22.859
+],
+[
+"itu",
+22.987
+],
+[
+"kan",
+23.115
+],
+[
+"aslinya",
+23.243
+],
+[
+"nggak",
+23.541
+],
+[
+"ada",
+23.754
+],
+[
+"baunya?",
+23.882
+]
+]
+},
+{
+"who": "B",
+"text": "Iya, baunya sengaja ditambahkan supaya kalau bocor kita langsung tahu. Jadi kalau tercium, jangan disepelekan.",
+"t0": 24.448,
+"t1": 31.621,
+"words": [
+[
+"Iya,",
+24.428
+],
+[
+"baunya",
+24.89
+],
+[
+"sengaja",
+25.286
+],
+[
+"ditambahkan",
+25.748
+],
+[
+"supaya",
+26.473
+],
+[
+"kalau",
+26.869
+],
+[
+"bocor",
+27.198
+],
+[
+"kita",
+27.528
+],
+[
+"langsung",
+27.792
+],
+[
+"tahu.",
+28.32
+],
+[
+"Jadi",
+28.847
+],
+[
+"kalau",
+29.111
+],
+[
+"tercium,",
+29.441
+],
+[
+"jangan",
+30.166
+],
+[
+"disepelekan.",
+30.562
+]
+]
+},
+{
+"who": "S",
+"text": "Kalau gitu Bapak nyalain kipas aja biar gasnya pergi.",
+"t0": 31.691,
+"t1": 34.568,
+"words": [
+[
+"Kalau",
+31.671
+],
+[
+"gitu",
+31.966
+],
+[
+"Bapak",
+32.201
+],
+[
+"nyalain",
+32.496
+],
+[
+"kipas",
+32.908
+],
+[
+"aja",
+33.202
+],
+[
+"biar",
+33.379
+],
+[
+"gasnya",
+33.614
+],
+[
+"pergi.",
+33.968
+]
+]
+},
+{
+"who": "B",
+"text": "Jangan! Kipas sama saklar lampu juga bisa mengeluarkan percikan listrik!",
+"t0": 34.638,
+"t1": 39.098,
+"words": [
+[
+"Jangan!",
+34.618
+],
+[
+"Kipas",
+35.257
+],
+[
+"sama",
+35.576
+],
+[
+"saklar",
+35.832
+],
+[
+"lampu",
+36.216
+],
+[
+"juga",
+36.535
+],
+[
+"bisa",
+36.791
+],
+[
+"mengeluarkan",
+37.047
+],
+[
+"percikan",
+37.814
+],
+[
+"listrik!",
+38.325
+]
+]
+},
+{
+"who": "S",
+"text": "Waduh, terus Bapak harus ngapain?",
+"t0": 39.168,
+"t1": 41.529,
+"words": [
+[
+"Waduh,",
+39.148
+],
+[
+"terus",
+39.743
+],
+[
+"Bapak",
+40.073
+],
+[
+"harus",
+40.403
+],
+[
+"ngapain?",
+40.733
+]
+]
+},
+{
+"who": "B",
+"text": "Pertama buka pintu dan jendela lebar-lebar.",
+"t0": 41.599,
+"t1": 44.456,
+"words": [
+[
+"Pertama",
+41.579
+],
+[
+"buka",
+42.059
+],
+[
+"pintu",
+42.332
+],
+[
+"dan",
+42.675
+],
+[
+"jendela",
+42.88
+],
+[
+"lebar-lebar.",
+43.359
+]
+]
+},
+{
+"who": "R",
+"text": "Aku buka, Pak!",
+"t0": 44.526,
+"t1": 45.349,
+"words": [
+[
+"Aku",
+44.506
+],
+[
+"buka,",
+44.635
+],
+[
+"Pak!",
+44.979
+]
+]
+},
+{
+"who": "B",
+"text": "Lalu lepas regulator, tutup katup tabung pakai kain basah, dan bawa tabungnya keluar ke tempat terbuka.",
+"t0": 45.419,
+"t1": 51.544,
+"words": [
+[
+"Lalu",
+45.399
+],
+[
+"lepas",
+45.65
+],
+[
+"regulator,",
+45.963
+],
+[
+"tutup",
+46.777
+],
+[
+"katup",
+47.09
+],
+[
+"tabung",
+47.403
+],
+[
+"pakai",
+47.779
+],
+[
+"kain",
+48.092
+],
+[
+"basah,",
+48.343
+],
+[
+"dan",
+48.906
+],
+[
+"bawa",
+49.094
+],
+[
+"tabungnya",
+49.345
+],
+[
+"keluar",
+49.908
+],
+[
+"ke",
+50.284
+],
+[
+"tempat",
+50.409
+],
+[
+"terbuka.",
+50.785
+]
+]
+},
+{
+"who": "S",
+"text": "Biar Bapak yang bawa. Berat juga ya.",
+"t0": 51.614,
+"t1": 53.936,
+"words": [
+[
+"Biar",
+51.594
+],
+[
+"Bapak",
+51.846
+],
+[
+"yang",
+52.162
+],
+[
+"bawa.",
+52.414
+],
+[
+"Berat",
+52.919
+],
+[
+"juga",
+53.235
+],
+[
+"ya.",
+53.487
+]
+]
+},
+{
+"who": "R",
+"text": "Terus gimana tahu bocornya dari mana, Pak?",
+"t0": 54.006,
+"t1": 56.253,
+"words": [
+[
+"Terus",
+53.986
+],
+[
+"gimana",
+54.247
+],
+[
+"tahu",
+54.561
+],
+[
+"bocornya",
+54.771
+],
+[
+"dari",
+55.189
+],
+[
+"mana,",
+55.398
+],
+[
+"Pak?",
+55.817
+]
+]
+},
+{
+"who": "B",
+"text": "Olesi sambungan selang dan regulator pakai air sabun. Kalau ada gelembung, di situ bocornya.",
+"t0": 56.323,
+"t1": 61.761,
+"words": [
+[
+"Olesi",
+56.303
+],
+[
+"sambungan",
+56.609
+],
+[
+"selang",
+57.16
+],
+[
+"dan",
+57.528
+],
+[
+"regulator",
+57.712
+],
+[
+"pakai",
+58.263
+],
+[
+"air",
+58.569
+],
+[
+"sabun.",
+58.752
+],
+[
+"Kalau",
+59.303
+],
+[
+"ada",
+59.61
+],
+[
+"gelembung,",
+59.793
+],
+[
+"di",
+60.589
+],
+[
+"situ",
+60.712
+],
+[
+"bocornya.",
+60.957
+]
+]
+},
+{
+"who": "R",
+"text": "Wah, ada gelembung di sambungan selang!",
+"t0": 61.831,
+"t1": 64.044,
+"words": [
+[
+"Wah,",
+61.811
+],
+[
+"ada",
+62.19
+],
+[
+"gelembung",
+62.352
+],
+[
+"di",
+62.839
+],
+[
+"sambungan",
+62.947
+],
+[
+"selang!",
+63.434
+]
+]
+},
+{
+"who": "S",
+"text": "Berarti selangnya yang rusak. Besok Bapak ganti, janji!",
+"t0": 64.114,
+"t1": 67.38,
+"words": [
+[
+"Berarti",
+64.094
+],
+[
+"selangnya",
+64.489
+],
+[
+"yang",
+64.997
+],
+[
+"rusak.",
+65.223
+],
+[
+"Besok",
+65.731
+],
+[
+"Bapak",
+66.013
+],
+[
+"ganti,",
+66.295
+],
+[
+"janji!",
+66.803
+]
+]
+},
+{
+"who": "B",
+"text": "Selang juga jangan sampai tertekuk atau tertindih ya, Pak.",
+"t0": 67.45,
+"t1": 70.514,
+"words": [
+[
+"Selang",
+67.43
+],
+[
+"juga",
+67.753
+],
+[
+"jangan",
+67.969
+],
+[
+"sampai",
+68.291
+],
+[
+"tertekuk",
+68.614
+],
+[
+"atau",
+69.045
+],
+[
+"tertindih",
+69.26
+],
+[
+"ya,",
+69.745
+],
+[
+"Pak.",
+70.067
+]
+]
+},
+{
+"who": "B",
+"text": "Dan jangan colok-colok katup tabungnya. Kalau gasnya nggak keluar, tukar saja ke agen terdekat.",
+"t0": 70.584,
+"t1": 76.777,
+"words": [
+[
+"Dan",
+70.564
+],
+[
+"jangan",
+70.767
+],
+[
+"colok-colok",
+71.172
+],
+[
+"katup",
+71.914
+],
+[
+"tabungnya.",
+72.252
+],
+[
+"Kalau",
+73.129
+],
+[
+"gasnya",
+73.467
+],
+[
+"nggak",
+73.872
+],
+[
+"keluar,",
+74.209
+],
+[
+"tukar",
+74.884
+],
+[
+"saja",
+75.222
+],
+[
+"ke",
+75.492
+],
+[
+"agen",
+75.627
+],
+[
+"terdekat.",
+75.897
+]
+]
+},
+{
+"who": "R",
+"text": "Satu lagi, jangan taruh stop kontak dekat kompor.",
+"t0": 76.847,
+"t1": 79.911,
+"words": [
+[
+"Satu",
+76.827
+],
+[
+"lagi,",
+77.078
+],
+[
+"jangan",
+77.58
+],
+[
+"taruh",
+77.957
+],
+[
+"stop",
+78.271
+],
+[
+"kontak",
+78.522
+],
+[
+"dekat",
+78.899
+],
+[
+"kompor.",
+79.213
+]
+]
+},
+{
+"who": "S",
+"text": "Siap, Bapak catat semuanya. Lain kali Bapak nggak sepelekan lagi.",
+"t0": 79.981,
+"t1": 83.705,
+"words": [
+[
+"Siap,",
+79.961
+],
+[
+"Bapak",
+80.413
+],
+[
+"catat",
+80.696
+],
+[
+"semuanya.",
+80.979
+],
+[
+"Lain",
+81.657
+],
+[
+"kali",
+81.883
+],
+[
+"Bapak",
+82.109
+],
+[
+"nggak",
+82.392
+],
+[
+"sepelekan",
+82.674
+],
+[
+"lagi.",
+83.183
+]
+]
+},
+{
+"who": "B",
+"text": "Ingat ya, kalau bau gas jangan nyalain api atau listrik, buka jendela, bawa tabung keluar.",
+"t0": 83.775,
+"t1": 89.704,
+"words": [
+[
+"Ingat",
+83.755
+],
+[
+"ya,",
+84.089
+],
+[
+"kalau",
+84.49
+],
+[
+"bau",
+84.824
+],
+[
+"gas",
+85.025
+],
+[
+"jangan",
+85.225
+],
+[
+"nyalain",
+85.626
+],
+[
+"api",
+86.094
+],
+[
+"atau",
+86.294
+],
+[
+"listrik,",
+86.561
+],
+[
+"buka",
+87.296
+],
+[
+"jendela,",
+87.563
+],
+[
+"bawa",
+88.298
+],
+[
+"tabung",
+88.565
+],
+[
+"keluar.",
+88.966
+]
+]
+},
+{
+"who": "R",
+"text": "Aman dulu, baru nyalain kompor!",
+"t0": 89.774,
+"t1": 91.808,
+"words": [
+[
+"Aman",
+89.754
+],
+[
+"dulu,",
+89.994
+],
+[
+"baru",
+90.475
+],
+[
+"nyalain",
+90.716
+],
+[
+"kompor!",
+91.137
+]
+]
+}
+]
+}

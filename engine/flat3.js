@@ -45,6 +45,7 @@ function hairSil(g) { g.beginPath(); g.moveTo(-0.43, -0.1); g.lineTo(-0.43, 0.03
 export function headTex(o) {
   const h = o.hair || { color: '#0d0b14' };
   return part(1.3, 1.3, 0, g => {
+    if (o.bun) { g.fillStyle = h.color; g.beginPath(); g.ellipse(0.0, 0.5, 0.17, 0.15, 0, 0, 7); g.fill(); ink(g, 0.03); }
     g.fillStyle = h.color; if (o.traceHead) spline(g, TR_HAIR); else hairSil(g); g.fill();
     if (o.spiky) { g.save(); g.lineJoin = 'round'; g.fillStyle = h.color; const sp = [[166, 0.58], [146, 0.66], [124, 0.62], [102, 0.70], [80, 0.66], [58, 0.70], [36, 0.62], [16, 0.56]];
       for (const [d, r1] of sp) { const a = d * Math.PI / 180, nx = Math.cos(a), ny = Math.sin(a), tx = -ny, ty = nx, w = 0.11, r0 = 0.33, cy = 0.0, k = 0.05;
