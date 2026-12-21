@@ -96,21 +96,23 @@ function bodyTex(o) {
       g.strokeStyle = 'rgba(255,255,255,0.1)'; g.lineWidth = 0.012; g.beginPath(); g.moveTo(-0.15, 0.6); g.lineTo(-0.15, 0.1); g.stroke(); }
     if (B.kind === 'long' && !o.traceBody) { const top = 0.8, hem = o.stick ? 0.5 : 0.1; const sp = () => rp(g, [[-0.3, top], [0.3, top], [0.345, hem], [0, hem - 0.025], [-0.345, hem]], 0.075);
       sp(); g.fillStyle = B.color; g.fill(); g.save(); sp(); g.clip(); { const sg = g.createLinearGradient(0, 0.8, 0, 0.1); sg.addColorStop(0, 'rgba(255,255,255,0.1)'); sg.addColorStop(1, 'rgba(0,0,20,0.3)'); g.fillStyle = sg; g.fillRect(-0.5, 0, 1, 1); } g.strokeStyle = B.line || 'rgba(200,205,255,0.7)'; g.lineWidth = 0.011; for (const [x0, x1] of [[-0.17, -0.2], [-0.02, -0.03], [0.1, 0.13], [0.22, 0.26]]) { g.beginPath(); g.moveTo(x0, top - 0.02); g.lineTo(x1, hem); g.stroke(); } g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0.14, 0, 0.3, 1); g.restore(); sp(); ink(g, 0.05); }
-    const P = o.traceBody ? ((gg, b) => spline(gg, BODY.pts.map(p => [p[0] * 0.62 * b, 0.6 + p[1] * 0.9]))) : T.kind === 'vest' ? vestPath : teePath;
+    const P = o.traceBody ? ((gg, b) => spline(gg, BODY.pts.map(p => [p[0] * (o.bodyW || 0.62) * b, (o.stick ? 0.72 : 0.6) + p[1] * (o.bodyH || 0.9)]))) : T.kind === 'vest' ? vestPath : teePath;
     P(g, 1); g.fillStyle = T.color; g.fill(); g.save(); P(g, 1); g.clip();
     g.fillStyle = shade(T.color, T.kind === 'vest' ? 0.72 : 0.9); g.beginPath(); g.ellipse(0.35, 1.05, 0.22, 0.6, 0, 0, 7); g.fill(); g.restore();
     g.save(); P(g, 1); g.clip(); const lg = g.createLinearGradient(-0.3, 1.4, 0.3, 0.7); lg.addColorStop(0, 'rgba(255,255,255,0.14)'); lg.addColorStop(0.5, 'rgba(0,0,0,0)'); lg.addColorStop(1, 'rgba(8,10,40,0.34)'); g.fillStyle = lg; g.fillRect(-0.5, 0.6, 1, 1); g.restore();
-    if (o.traceBody) { const sy = 0.6 + 0.9 * 0.30; g.save(); P(g, 1); g.clip(); g.fillStyle = B.color; g.fillRect(-0.5, 0.5, 1, sy - 0.5); const sg = g.createLinearGradient(0, sy, 0, 0.6); sg.addColorStop(0, 'rgba(0,0,0,0.0)'); sg.addColorStop(1, 'rgba(0,0,30,0.28)'); g.fillStyle = sg; g.fillRect(-0.5, 0.5, 1, sy - 0.5);
+    if (o.traceBody) { const bb = o.stick ? 0.72 : 0.6, sy = bb + (o.bodyH || 0.9) * 0.30; g.save(); P(g, 1); g.clip(); g.fillStyle = B.color; g.fillRect(-0.5, 0.5, 1, sy - 0.5); const sg = g.createLinearGradient(0, sy, 0, bb); sg.addColorStop(0, 'rgba(0,0,0,0.0)'); sg.addColorStop(1, 'rgba(0,0,30,0.28)'); g.fillStyle = sg; g.fillRect(-0.5, 0.5, 1, sy - 0.5);
       g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0.14, 0.5, 0.3, sy - 0.5);
       if (B.kind === 'long') { g.strokeStyle = B.line || 'rgba(200,205,255,0.7)'; g.lineWidth = 0.011; for (const x of [-0.2, -0.07, 0.06, 0.19]) { g.beginPath(); g.moveTo(x, sy - 0.02); g.lineTo(x * 1.1, 0.58); g.stroke(); } }
       else { g.strokeStyle = 'rgba(255,255,255,0.12)'; g.lineWidth = 0.011; g.beginPath(); g.moveTo(-0.1, sy - 0.03); g.lineTo(-0.1, 0.6); g.stroke(); }
       g.strokeStyle = INK; g.lineWidth = 0.02; g.beginPath(); g.moveTo(-0.4, sy); g.lineTo(0.4, sy); g.stroke(); g.restore(); }
     P(g, 1); g.lineWidth = 0.085; g.strokeStyle = '#1d1c40'; g.stroke(); ink(g, o.traceBody ? 0.07 : 0.05);
+    g.save(); if (o.traceBody && o.stick) { const sx = (o.bodyW || 0.62) / 0.67, syy = (o.bodyH || 0.9) / 0.77; g.translate(0, 0.72 - 0.7 * syy); g.scale(sx, syy); }
     if (T.kind === 'tee') { g.strokeStyle = '#b4b8c6'; g.lineWidth = 0.02; g.beginPath(); g.arc(0, 1.44, 0.1, Math.PI * 1.08, Math.PI * 1.92, false); g.stroke(); }
     if (T.kind === 'vest') { g.fillStyle = '#c9a56e'; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 0.015, 1.41); g.lineTo(s * 0.14, 1.43); g.lineTo(s * 0.115, 1.32); g.lineTo(s * 0.02, 1.36); g.closePath(); g.fill(); ink(g, 0.016); }
       g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 0.012; g.beginPath(); g.moveTo(0, 1.38); g.lineTo(0, 0.7); g.stroke();
       g.strokeStyle = shade(T.color, 0.55); g.lineWidth = 0.014; g.beginPath(); g.moveTo(-0.19, 1.2); g.lineTo(-0.19, 1.08); g.lineTo(-0.07, 1.08); g.lineTo(-0.07, 1.2); g.stroke(); g.beginPath(); g.moveTo(-0.19, 1.2); g.lineTo(-0.07, 1.2); g.stroke();
       g.fillStyle = '#fbf6e4'; for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(0.015, 1.28 - i * 0.158, 0.019, 0, 7); g.fill(); ink(g, 0.007); } }
+    g.restore();
   }, [0.006, (o.seed || 1) + 7]);
 }
 function limbTex(len, w, col, bow, sleeve) {
@@ -131,6 +133,7 @@ export function makeChar3(o) {
       const dx = hx, dy = hy, len = Math.hypot(dx, dy) || 1; let nx = -dy / len, ny = dx / len; if (nx * s < 0) { nx = -nx; ny = -ny; } const cx = dx / 2 + nx * bow, cy = dy / 2 + ny * bow;
       const pt = t => [(1 - t) * (1 - t) * 0 + 2 * (1 - t) * t * cx + t * t * dx, 2 * (1 - t) * t * cy + t * t * dy + 0];
       const path = (t0, t1) => { g.beginPath(); for (let i = 0; i <= 24; i++) { const [x, y] = pt(t0 + (t1 - t0) * i / 24); i ? g.lineTo(x, y) : g.moveTo(x, y); } };
+      if (o.stick) { path(0, 1); g.strokeStyle = INK; g.lineWidth = 0.06; g.stroke(); g.fillStyle = INK; g.beginPath(); g.arc(dx, dy, 0.075, 0, 7); g.fill(); tex.needsUpdate = true; return; }
       path(0, 1); g.strokeStyle = shade(o.skin, 0.45); g.lineWidth = 0.066; g.stroke(); path(0, 1); g.strokeStyle = o.skin; g.lineWidth = 0.05; g.stroke();
       if (T.sleeve) { path(-0.02, 0.26); g.strokeStyle = INK; g.lineWidth = 0.088; g.stroke(); path(-0.02, 0.26); g.strokeStyle = shade(T.color, 0.86); g.lineWidth = 0.062; g.stroke(); }
       g.fillStyle = shade(o.skin, 0.45); g.beginPath(); g.arc(dx, dy, 0.058, 0, 7); g.fill(); g.fillStyle = o.skin; g.beginPath(); g.arc(dx, dy, 0.048, 0, 7); g.fill(); tex.needsUpdate = true; },
@@ -139,7 +142,7 @@ export function makeChar3(o) {
   const leg = (s) => { const up = new THREE.Group(); up.position.set(s * 0.14 * bw, 0.72, 0.005 + (s > 0 ? 0.001 : 0)); rig.add(up);
     
     const low = new THREE.Group(); low.position.set(0, -LL, 0); up.add(low); 
-    if (o.stick) up.add(plane(part(0.3, 1.6, 0, g => { g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = 0.05; g.beginPath(); g.moveTo(0, 0.02); g.lineTo(0, -0.66); g.stroke(); g.fillStyle = INK; g.beginPath(); g.arc(0, -0.655, 0.062, 0, 7); g.fill(); }), 0.3, 1.6, 0.0, 0, 0));
+    if (o.stick) up.add(plane(part(0.3, 1.6, 0, g => { g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = 0.04; g.beginPath(); g.moveTo(0, 0.02); g.lineTo(0, -(o.legLen || 0.66) + 0.01); g.stroke(); }), 0.3, 1.6, 0.0, 0, 0));
     else low.add(plane(shoeTex(o.shoe || '#f6f4ee', o.shoeTop || '#2a63c8'), 0.5, 0.25, 0.03, s * 0.01, -LL + 0.03)); return { up, low }; };
   c.legA = leg(-1); c.legB = leg(1);
   c.torso = new THREE.Group(); c.torso.position.set(0, 0.72, 0.02); rig.add(c.torso); const bodyPlane = plane(bodyTex(o), 1.6, 1.6, 0, 0, 0.9 - 0.72); c.torso.add(bodyPlane);
@@ -147,8 +150,8 @@ export function makeChar3(o) {
   c.head = new THREE.Group(); c.torso.add(c.head); c.head.position.set(0, 1.42 - 0.72, 0.05);
   c.headMesh = plane(headTex(o), 1.3, 1.3, 0, 0, 0.4); c.headMesh.scale.setScalar(0.88); c.head.add(c.headMesh); c.o = o; c.exprCache = {};
   c.setExpr = (eyes, mouth) => { const k = eyes + mouth; if (!c.exprCache[k]) c.exprCache[k] = headTex({ ...o, eyes, mouth }); c.headMesh.material.map = c.exprCache[k]; c.headMesh.material.needsUpdate = true; };
-  if (o.stick) { const k = o.bodyK || (o.traceBody ? 0.92 : 0.78), dy = 0; for (const l of [c.legA, c.legB]) l.up.position.y += dy; c.torso.position.y += dy; bodyPlane.scale.setScalar(k); bodyPlane.position.y = 0.18 * k; c.head.position.y = 0.70 * k;
-    for (const a of [c.armA, c.armB]) { a.up.position.y = 0.72 + dy + 0.66 * k; a.up.position.x *= k; a.up.scale.setScalar(k); } }
+  if (o.stick) { const H = o.bodyH || 0.9, dy = (o.legLen || 0.66) - 0.72; for (const l of [c.legA, c.legB]) l.up.position.y += dy; c.torso.position.y += dy; c.head.position.y = H;
+    for (const a of [c.armA, c.armB]) { a.up.position.y = 0.72 + dy + H * 0.86; a.up.position.x = a.s * (o.bodyW || 0.62) * 0.42; a.up.scale.setScalar(0.6); } }
   c.pose = p => { rig.position.y = p.hipY || 0; c.torso.rotation.z = p.lean || 0; c.head.rotation.z = p.tilt || 0;
     for (const k of ['armA', 'armB']) if (p[k]) c[k].set(p[k][0], p[k][1]);
     for (const k of ['legA', 'legB']) if (p[k]) { c[k].up.rotation.z = p[k][0]; c[k].low.rotation.z = p[k][1]; } return c; };
