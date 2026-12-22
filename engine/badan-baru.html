@@ -8,14 +8,23 @@ g.strokeStyle=INK;g.fillStyle=INK;
 // kaki (di belakang badan)
 g.lineWidth=18;g.lineCap='butt';
 for(const s of[-1,1]){g.beginPath();g.moveTo(X+s*62,TOP+H-14);g.lineTo(X+s*66,TOP+H+620);g.stroke();}
-// badan dua warna
-g.save();egg();g.clip();
-g.fillStyle='#6f7d4b';g.fillRect(0,0,1080,1920);
-g.fillStyle='#f1efe6';g.fillRect(X-52,TOP,104,H);
-g.fillStyle='#3c5f93';g.fillRect(0,TOP+H*0.74,1080,H);
-g.fillStyle=INK;g.fillRect(X-55,TOP,7,H*0.74);g.fillRect(X+48,TOP,7,H*0.74);g.fillRect(0,TOP+H*0.74-5,1080,10);
+// badan: titik kontur dari referensi "satu" (sengaja tidak simetris sempurna)
+const B=p=>[X+(p[0]-445)*0.47, 620+(p[1]-15)*0.47];
+function blob(P){const Q=P.map(B),n=Q.length;g.beginPath();g.moveTo(...Q[0]);for(let i=0;i<n;i++){const a=Q[(i-1+n)%n],b=Q[i],c=Q[(i+1)%n],d=Q[(i+2)%n];g.bezierCurveTo(b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6,c[0]-(d[0]-b[0])/6,c[1]-(d[1]-b[1])/6,c[0],c[1]);}g.closePath();}
+const BOUT=[[320,20],[440,15],[560,20],[670,40],[710,100],[755,180],[800,280],[822,370],[814,470],[805,560],[812,640],[808,730],[790,840],[745,940],[680,1010],[580,1060],[500,1070],[420,1065],[300,1030],[210,965],[150,890],[115,800],[97,700],[93,600],[93,500],[75,440],[68,360],[90,270],[125,180],[170,100],[215,40]];
+const BIN=[[320,75],[430,68],[560,70],[660,90],[700,190],[730,300],[745,420],[750,520],[752,620],[746,730],[725,840],[680,920],[600,990],[500,1012],[390,1002],[290,950],[220,870],[180,790],[158,700],[148,600],[143,450],[152,330],[172,220],[205,115]];
+g.fillStyle=INK;blob(BOUT);g.fill();
+g.save();blob(BIN);g.clip();
+const poly=(P,c)=>{g.beginPath();P.map(B).forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fillStyle=c;g.fill();};
+poly([[0,0],[900,0],[900,1100],[0,1100]],'#6f7d4b');
+poly([[280,40],[545,45],[552,668],[314,674]],'#f1efe6');
+poly([[0,808],[230,798],[450,802],[720,790],[900,786],[900,1100],[0,1100]],'#3c5f93');
+g.strokeStyle=INK;g.lineCap='round';
+const line=(P,w)=>{g.lineWidth=w;g.beginPath();P.map(B).forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.stroke();};
+line([[278,40],[296,330],[314,674]],6);line([[546,45],[544,330],[552,668]],6);
+line([[140,688],[314,674],[552,668],[760,660]],6);line([[170,806],[450,800],[740,786]],8);
 g.restore();
-egg();g.lineWidth=27;g.lineJoin='round';g.stroke();
+g.strokeStyle=INK;g.fillStyle=INK;
 // lengan lurus dan panjang, keluar dari bahu (digambar di atas outline badan biar kelihatan utuh)
 g.lineWidth=18;g.lineCap='round';g.strokeStyle=INK;g.fillStyle=INK;
 for(const s of[-1,1]){const hx=X+s*226,hy=TOP+H*0.86;g.beginPath();g.moveTo(X+s*(hw(0.16)+4),TOP+H*0.16);g.bezierCurveTo(X+s*200,TOP+H*0.30,X+s*232,TOP+H*0.55,hx,hy);g.stroke();g.beginPath();g.arc(hx,hy,23,0,7);g.fill();}
