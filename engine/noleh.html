@@ -1,0 +1,64 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#fff"><canvas id=c width=1080 height=1920></canvas><script>
+const g=document.getElementById('c').getContext('2d');
+function draw(turn,blink){g.setTransform(1,0,0,1,0,0);
+g.fillStyle='#fff';g.fillRect(0,0,1080,1920);
+const X=540,TOP=640,H=460,W=330,INK='#1b100b';
+const hw=u=>{const v=1-Math.pow(2*u-1,2);return (W/2)*Math.pow(Math.max(v,0),0.5)*(0.94+0.12*u);};
+function egg(){g.beginPath();const N=120;for(let i=0;i<=N;i++){const t=Math.PI*2*i/N,u=0.5-0.5*Math.cos(t<=Math.PI?t:2*Math.PI-t),x=X+(t<=Math.PI?1:-1)*hw(u),y=TOP+u*H;i?g.lineTo(x,y):g.moveTo(x,y);}g.closePath();}
+g.strokeStyle=INK;g.fillStyle=INK;
+// kaki (di belakang badan)
+g.lineWidth=18;g.lineCap='butt';
+for(const s of[-1,1]){g.beginPath();g.moveTo(X+s*62,TOP+H-14);g.lineTo(X+s*66,TOP+H+620);g.stroke();g.beginPath();g.ellipse(X+s*80,TOP+H+626,40,23,s*0.08,0,7);g.fill();}
+// badan: titik kontur dari referensi "satu" (sengaja tidak simetris sempurna)
+const B=p=>[X+(p[0]-445)*0.47, 620+(p[1]-15)*0.47];
+function blob(P){const Q=P.map(B),n=Q.length;g.beginPath();g.moveTo(...Q[0]);for(let i=0;i<n;i++){const a=Q[(i-1+n)%n],b=Q[i],c=Q[(i+1)%n],d=Q[(i+2)%n];g.bezierCurveTo(b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6,c[0]-(d[0]-b[0])/6,c[1]-(d[1]-b[1])/6,c[0],c[1]);}g.closePath();}
+const BOUT=[[320,20],[440,15],[560,20],[670,40],[710,100],[755,180],[800,280],[822,370],[816,470],[813,560],[812,640],[808,730],[790,840],[745,940],[680,1010],[580,1060],[500,1070],[420,1065],[300,1030],[210,965],[150,890],[115,800],[97,700],[93,600],[88,500],[80,430],[78,355],[90,270],[125,180],[170,100],[215,40]];
+const BIN=[[320,75],[430,68],[560,70],[660,90],[700,190],[730,300],[745,420],[750,520],[752,620],[746,730],[725,840],[680,920],[600,990],[500,1012],[390,1002],[290,950],[220,870],[180,790],[158,700],[148,600],[143,450],[152,330],[172,220],[205,115]];
+g.fillStyle=INK;blob(BOUT);g.fill();
+g.save();blob(BIN);g.clip();
+const poly=(P,c)=>{g.beginPath();P.map(B).forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fillStyle=c;g.fill();};
+poly([[0,0],[900,0],[900,1100],[0,1100]],'#6f7d4b');
+const q=turn*34;poly([[280+q,40],[545+q,45],[552+q,668],[314+q,674]],'#f1efe6');
+poly([[0,808],[230,798],[450,802],[720,790],[900,786],[900,1100],[0,1100]],'#3c5f93');
+g.strokeStyle=INK;g.lineCap='round';
+const line=(P,w)=>{g.lineWidth=w;g.beginPath();P.map(B).forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.stroke();};
+line([[278+q,40],[296+q,330],[314+q,674]],6);line([[546+q,45],[544+q,330],[552+q,668]],6);
+line([[140,688],[314,674],[552,668],[760,660]],6);line([[170,806],[450,800],[740,786]],8);
+g.restore();
+g.strokeStyle=INK;g.fillStyle=INK;
+// lengan lurus dan panjang, keluar dari bahu (digambar di atas outline badan biar kelihatan utuh)
+g.lineWidth=18;g.lineCap='round';g.strokeStyle=INK;g.fillStyle=INK;
+for(const s of[-1,1]){const hx=X+s*226,hy=TOP+H*0.86;g.beginPath();g.moveTo(X+s*148,TOP+H*0.22);g.bezierCurveTo(X+s*202,TOP+H*0.32,X+s*232,TOP+H*0.55,hx,hy);g.stroke();g.beginPath();g.arc(hx,hy,23,0,7);g.fill();}
+g.save();g.translate(540,660);g.rotate(turn*0.045);g.translate(-540,-660);
+// kepala: titik kontur dari zoom referensi "satu" (tidak bulat sempurna)
+const K=0.55, T=p=>[X+(p[0]-513)*K, 115+(p[1]-57)*K];
+function shape(P){const Q=P.map(T),n=Q.length;g.beginPath();g.moveTo(...Q[0]);for(let i=0;i<n;i++){const a=Q[(i-1+n)%n],b=Q[i],c=Q[(i+1)%n],d=Q[(i+2)%n];g.bezierCurveTo(b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6,c[0]-(d[0]-b[0])/6,c[1]-(d[1]-b[1])/6,c[0],c[1]);}g.closePath();}
+const OUT=[[480,57],[600,68],[690,95],[780,150],[850,220],[910,300],[950,390],[968,490],[978,600],[978,700],[965,780],[935,870],[880,950],[800,1015],[700,1055],[600,1072],[500,1075],[400,1068],[300,1045],[220,1000],[150,930],[105,850],[75,760],[55,650],[48,550],[55,450],[78,350],[125,260],[200,165],[300,100],[390,66]];
+const FACE=[[120,660],[120,580],[140,510],[175,445],[215,400],[260,377],[330,355],[385,318],[430,280],[500,268],[555,272],[600,300],[650,335],[700,355],[750,366],[766,402],[795,450],[820,510],[840,570],[856,630],[875,705],[920,738],[902,800],[870,868],[820,922],[750,966],[650,1000],[550,1015],[450,1012],[350,992],[270,955],[200,900],[152,832],[126,745]];
+const MOUTH=[[228,766],[300,775],[400,782],[500,780],[600,768],[714,743],[692,798],[640,865],[580,915],[520,940],[470,943],[410,925],[340,880],[275,825]];
+g.fillStyle='#22130d';shape(OUT);g.fill();
+const A=Math.abs(turn), shift=p=>{const w=Math.min(1,Math.max(0,(p[0]-120)/800)), back=turn>0?1-w:w; return [p[0]+turn*(35+95*back), p[1]];};
+g.fillStyle='#ecc89c';shape(FACE.map(shift));g.fill();
+if(A>0.3){const k=Math.min(1,(A-0.3)/0.5), ex=turn>0?262:790, ey=655; g.save();g.translate(...T([ex,ey]));g.scale(k,k);
+ g.fillStyle='#ecc89c';g.strokeStyle='#22130d';g.lineWidth=11;g.beginPath();g.ellipse(0,0,25,30,0,0,7);g.fill();g.stroke();
+ g.lineWidth=7;g.lineCap='round';g.beginPath();g.arc(turn>0?3:-3,0,11,turn>0?1.7:-1.4,turn>0?4.6:1.5);g.stroke();g.restore();}
+const F=p=>[p[0]+turn*140*((p[0]-467)*turn>0?1-0.3*Math.min(1,Math.abs(p[0]-467)/220):1), p[1]];
+g.lineCap='round';g.strokeStyle='#22130d';g.lineWidth=36*K;
+for(const [a,c,b] of[[[238,418],[318,364],[400,404]],[[515,398],[590,352],[674,408]]]){g.beginPath();g.moveTo(...T(F(a)));g.quadraticCurveTo(...T(F(c)),...T(F(b)));g.stroke();}
+g.fillStyle='#3a1f12';for(const e of[[340,620],[594,610]]){const far=(e[0]-467)*turn>0?1-0.3*A:1;g.beginPath();g.ellipse(...T(F(e)),37*K*far,62*K*Math.max(0.1,1-blink),0,0,7);g.fill();}
+g.save();g.translate(turn*140*K,0);const mc=T([471,840])[0];g.translate(mc,0);g.scale(1-0.14*A,1);g.translate(-mc,0);
+g.fillStyle='#22130d';shape(MOUTH);g.fill();
+g.fillStyle='#fff';for(const t of[[[278,798],[316,798],[318,830]],[[330,806],[378,808],[378,830],[332,830]],[[392,810],[440,810],[440,830],[392,830]],[[452,809],[501,809],[501,827],[452,827]],[[513,805],[562,802],[563,822],[514,826]],[[574,798],[620,793],[622,815],[575,820]],[[634,790],[672,782],[638,818]]]){g.beginPath();t.map(T).forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fill();}
+g.restore();
+g.save();g.translate(turn*50*K,0);g.fillStyle="#fff";g.beginPath();[[462,228],[520,226],[522,238],[466,242]].map(T).forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.fill();g.restore();
+g.restore();
+}
+
+// noleh: depan -> kiri -> depan -> kanan -> depan, ada sedikit pantulan di ujung
+const back=x=>{const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const KEY=[[0,0],[0.6,0],[1.0,-1],[2.0,-1],[2.4,0],[3.0,0],[3.4,1],[4.4,1],[4.8,0],[5.4,0]];
+function turnAt(t){for(let i=1;i<KEY.length;i++){const [t1,v1]=KEY[i],[t0,v0]=KEY[i-1];if(t<=t1)return v0+(v1-v0)*back((t-t0)/(t1-t0));}return 0;}
+const blinkAt=t=>Math.max(...[0.35,2.7,5.0].map(b=>1-Math.abs(t-b)/0.09),0);
+window.DUR=5.4;window.frame=t=>{draw(turnAt(t),blinkAt(t));return document.getElementById('c').toDataURL('image/jpeg',0.95);};
+draw(0,0);window.ready=true;
+</script>
