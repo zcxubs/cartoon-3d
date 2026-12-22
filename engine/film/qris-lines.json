@@ -1,0 +1,1873 @@
+{
+"duration": 125.14,
+"lines": [
+{
+"who": "N",
+"text": "Jari Raka tinggal satu milimeter lagi menekan tombol bayar,",
+"t0": 0.0,
+"t1": 2.965,
+"words": [
+[
+"Jari",
+0.0
+],
+[
+"Raka",
+0.27
+],
+[
+"tinggal",
+0.539
+],
+[
+"satu",
+0.809
+],
+[
+"milimeter",
+1.078
+],
+[
+"lagi",
+1.617
+],
+[
+"menekan",
+1.887
+],
+[
+"tombol",
+2.291
+],
+[
+"bayar,",
+2.561
+]
+]
+},
+{
+"who": "N",
+"text": "ketika Bu Sari tiba-tiba berteriak,",
+"t0": 3.139,
+"t1": 4.922,
+"words": [
+[
+"ketika",
+3.139
+],
+[
+"Bu",
+3.496
+],
+[
+"Sari",
+3.614
+],
+[
+"tiba-tiba",
+3.852
+],
+[
+"berteriak,",
+4.328
+]
+]
+},
+{
+"who": "B",
+"text": "Stop! Jangan dibayar dulu!",
+"t0": 5.096,
+"t1": 6.591,
+"words": [
+[
+"Stop!",
+5.096
+],
+[
+"Jangan",
+5.395
+],
+[
+"dibayar",
+5.694
+],
+[
+"dulu!",
+6.143
+]
+]
+},
+{
+"who": "N",
+"text": "Raka langsung mematung.",
+"t0": 6.765,
+"t1": 8.026,
+"words": [
+[
+"Raka",
+6.765
+],
+[
+"langsung",
+7.08
+],
+[
+"mematung.",
+7.396
+]
+]
+},
+{
+"who": "N",
+"text": "Masalahnya, sejak pagi warung Bu Sari ramai sekali.",
+"t0": 8.2,
+"t1": 11.157,
+"words": [
+[
+"Masalahnya,",
+8.2
+],
+[
+"sejak",
+8.904
+],
+[
+"pagi",
+9.186
+],
+[
+"warung",
+9.467
+],
+[
+"Bu",
+9.749
+],
+[
+"Sari",
+9.889
+],
+[
+"ramai",
+10.171
+],
+[
+"sekali.",
+10.593
+]
+]
+},
+{
+"who": "N",
+"text": "Gorengan ludes, es batu habis,",
+"t0": 11.33,
+"t1": 12.974,
+"words": [
+[
+"Gorengan",
+11.33
+],
+[
+"ludes,",
+11.741
+],
+[
+"es",
+12.152
+],
+[
+"batu",
+12.289
+],
+[
+"habis,",
+12.563
+]
+]
+},
+{
+"who": "N",
+"text": "beras tinggal setengah karung.",
+"t0": 12.974,
+"t1": 14.643,
+"words": [
+[
+"beras",
+12.974
+],
+[
+"tinggal",
+13.308
+],
+[
+"setengah",
+13.642
+],
+[
+"karung.",
+14.143
+]
+]
+},
+{
+"who": "N",
+"text": "Hampir semua pembeli bayar pakai scan.",
+"t0": 14.817,
+"t1": 16.574,
+"words": [
+[
+"Hampir",
+14.817
+],
+[
+"semua",
+15.052
+],
+[
+"pembeli",
+15.403
+],
+[
+"bayar",
+15.754
+],
+[
+"pakai",
+15.988
+],
+[
+"scan.",
+16.34
+]
+]
+},
+{
+"who": "N",
+"text": "Tapi waktu Bu Sari membuka HP,",
+"t0": 16.748,
+"t1": 18.165,
+"words": [
+[
+"Tapi",
+16.748
+],
+[
+"waktu",
+16.984
+],
+[
+"Bu",
+17.22
+],
+[
+"Sari",
+17.338
+],
+[
+"membuka",
+17.575
+],
+[
+"HP,",
+17.929
+]
+]
+},
+{
+"who": "N",
+"text": "uang yang masuk nol rupiah.",
+"t0": 18.339,
+"t1": 20.061,
+"words": [
+[
+"uang",
+18.339
+],
+[
+"yang",
+18.683
+],
+[
+"masuk",
+18.856
+],
+[
+"nol",
+19.2
+],
+[
+"rupiah.",
+19.372
+]
+]
+},
+{
+"who": "D",
+"text": "Lho, saya tadi sudah bayar, Bu. Lihat nih, berhasil,",
+"t0": 20.235,
+"t1": 22.913,
+"words": [
+[
+"Lho,",
+20.235
+],
+[
+"saya",
+20.49
+],
+[
+"tadi",
+20.745
+],
+[
+"sudah",
+21.0
+],
+[
+"bayar,",
+21.255
+],
+[
+"Bu.",
+21.638
+],
+[
+"Lihat",
+21.893
+],
+[
+"nih,",
+22.148
+],
+[
+"berhasil,",
+22.403
+]
+]
+},
+{
+"who": "N",
+"text": "kata Pak Darto sambil menyodorkan layarnya.",
+"t0": 23.087,
+"t1": 24.948,
+"words": [
+[
+"kata",
+23.087
+],
+[
+"Pak",
+23.335
+],
+[
+"Darto",
+23.459
+],
+[
+"sambil",
+23.707
+],
+[
+"menyodorkan",
+23.955
+],
+[
+"layarnya.",
+24.452
+]
+]
+},
+{
+"who": "B",
+"text": "Berhasil di HP Bapak, di HP saya kosong!",
+"t0": 25.122,
+"t1": 27.87,
+"words": [
+[
+"Berhasil",
+25.122
+],
+[
+"di",
+25.607
+],
+[
+"HP",
+25.768
+],
+[
+"Bapak,",
+26.092
+],
+[
+"di",
+26.576
+],
+[
+"HP",
+26.738
+],
+[
+"saya",
+27.061
+],
+[
+"kosong!",
+27.385
+]
+]
+},
+{
+"who": "N",
+"text": "jawab Bu Sari.",
+"t0": 28.043,
+"t1": 28.661,
+"words": [
+[
+"jawab",
+28.043
+],
+[
+"Bu",
+28.249
+],
+[
+"Sari.",
+28.352
+]
+]
+},
+{
+"who": "N",
+"text": "Pak Darto tersinggung. Bu Sari curiga.",
+"t0": 28.835,
+"t1": 30.809,
+"words": [
+[
+"Pak",
+28.835
+],
+[
+"Darto",
+28.976
+],
+[
+"tersinggung.",
+29.258
+],
+[
+"Bu",
+29.822
+],
+[
+"Sari",
+29.963
+],
+[
+"curiga.",
+30.245
+]
+]
+},
+{
+"who": "N",
+"text": "Tetangga mulai berkerumun, dan suasana makin panas.",
+"t0": 30.983,
+"t1": 33.913,
+"words": [
+[
+"Tetangga",
+30.983
+],
+[
+"mulai",
+31.401
+],
+[
+"berkerumun,",
+31.82
+],
+[
+"dan",
+32.518
+],
+[
+"suasana",
+32.657
+],
+[
+"makin",
+33.215
+],
+[
+"panas.",
+33.494
+]
+]
+},
+{
+"who": "N",
+"text": "Raka yang dari tadi diam, menunduk lagi ke layar HP-nya.",
+"t0": 34.087,
+"t1": 36.8,
+"words": [
+[
+"Raka",
+34.087
+],
+[
+"yang",
+34.358
+],
+[
+"dari",
+34.494
+],
+[
+"tadi",
+34.765
+],
+[
+"diam,",
+35.037
+],
+[
+"menunduk",
+35.443
+],
+[
+"lagi",
+35.85
+],
+[
+"ke",
+36.122
+],
+[
+"layar",
+36.257
+],
+[
+"HP-nya.",
+36.529
+]
+]
+},
+{
+"who": "N",
+"text": "Di situ ada yang aneh.",
+"t0": 36.974,
+"t1": 38.157,
+"words": [
+[
+"Di",
+36.974
+],
+[
+"situ",
+37.105
+],
+[
+"ada",
+37.368
+],
+[
+"yang",
+37.631
+],
+[
+"aneh.",
+37.762
+]
+]
+},
+{
+"who": "N",
+"text": "Nama penerimanya bukan Warung Bu Sari,",
+"t0": 38.33,
+"t1": 40.174,
+"words": [
+[
+"Nama",
+38.33
+],
+[
+"penerimanya",
+38.576
+],
+[
+"bukan",
+39.191
+],
+[
+"Warung",
+39.437
+],
+[
+"Bu",
+39.682
+],
+[
+"Sari,",
+39.805
+]
+]
+},
+{
+"who": "N",
+"text": "tapi Dedi Jaya Cell.",
+"t0": 40.348,
+"t1": 41.783,
+"words": [
+[
+"tapi",
+40.348
+],
+[
+"Dedi",
+40.707
+],
+[
+"Jaya",
+41.065
+],
+[
+"Cell.",
+41.424
+]
+]
+},
+{
+"who": "R",
+"text": "Bu, Dedi itu siapa?",
+"t0": 41.957,
+"t1": 43.148,
+"words": [
+[
+"Bu,",
+41.957
+],
+[
+"Dedi",
+42.195
+],
+[
+"itu",
+42.433
+],
+[
+"siapa?",
+42.671
+]
+]
+},
+{
+"who": "N",
+"text": "Bu Sari menggeleng.",
+"t0": 43.322,
+"t1": 44.148,
+"words": [
+[
+"Bu",
+43.322
+],
+[
+"Sari",
+43.44
+],
+[
+"menggeleng.",
+43.676
+]
+]
+},
+{
+"who": "N",
+"text": "Raka mendekati stiker di meja kasir,",
+"t0": 44.322,
+"t1": 45.974,
+"words": [
+[
+"Raka",
+44.322
+],
+[
+"mendekati",
+44.558
+],
+[
+"stiker",
+45.03
+],
+[
+"di",
+45.266
+],
+[
+"meja",
+45.384
+],
+[
+"kasir,",
+45.62
+]
+]
+},
+{
+"who": "N",
+"text": "lalu mengorek ujungnya pelan-pelan dengan kuku.",
+"t0": 46.148,
+"t1": 48.322,
+"words": [
+[
+"lalu",
+46.148
+],
+[
+"mengorek",
+46.404
+],
+[
+"ujungnya",
+46.787
+],
+[
+"pelan-pelan",
+47.171
+],
+[
+"dengan",
+47.682
+],
+[
+"kuku.",
+47.938
+]
+]
+},
+{
+"who": "N",
+"text": "Sret!",
+"t0": 48.496,
+"t1": 48.922,
+"words": [
+[
+"Sret!",
+48.496
+]
+]
+},
+{
+"who": "N",
+"text": "Ternyata di bawah stiker itu masih ada satu stiker lagi.",
+"t0": 49.096,
+"t1": 52.304,
+"words": [
+[
+"Ternyata",
+49.096
+],
+[
+"di",
+49.554
+],
+[
+"bawah",
+49.707
+],
+[
+"stiker",
+50.012
+],
+[
+"itu",
+50.318
+],
+[
+"masih",
+50.624
+],
+[
+"ada",
+50.929
+],
+[
+"satu",
+51.235
+],
+[
+"stiker",
+51.54
+],
+[
+"lagi.",
+51.846
+]
+]
+},
+{
+"who": "N",
+"text": "Semalam, saat semua orang tidur,",
+"t0": 52.478,
+"t1": 54.313,
+"words": [
+[
+"Semalam,",
+52.478
+],
+[
+"saat",
+53.002
+],
+[
+"semua",
+53.265
+],
+[
+"orang",
+53.658
+],
+[
+"tidur,",
+53.92
+]
+]
+},
+{
+"who": "N",
+"text": "seorang pria berjaket hitam datang mengendap-endap.",
+"t0": 54.487,
+"t1": 56.739,
+"words": [
+[
+"seorang",
+54.487
+],
+[
+"pria",
+54.862
+],
+[
+"berjaket",
+55.113
+],
+[
+"hitam",
+55.488
+],
+[
+"datang",
+55.738
+],
+[
+"mengendap-endap.",
+55.988
+]
+]
+},
+{
+"who": "N",
+"text": "Dia menempelkan stikernya sendiri tepat di atas milik Bu Sari,",
+"t0": 56.913,
+"t1": 59.843,
+"words": [
+[
+"Dia",
+56.913
+],
+[
+"menempelkan",
+57.168
+],
+[
+"stikernya",
+57.678
+],
+[
+"sendiri",
+58.06
+],
+[
+"tepat",
+58.442
+],
+[
+"di",
+58.697
+],
+[
+"atas",
+58.824
+],
+[
+"milik",
+59.079
+],
+[
+"Bu",
+59.334
+],
+[
+"Sari,",
+59.461
+]
+]
+},
+{
+"who": "N",
+"text": "lalu pulang sambil cekikikan.",
+"t0": 60.017,
+"t1": 61.53,
+"words": [
+[
+"lalu",
+60.017
+],
+[
+"pulang",
+60.292
+],
+[
+"sambil",
+60.568
+],
+[
+"cekikikan.",
+60.843
+]
+]
+},
+{
+"who": "N",
+"text": "Di kamarnya, masih menumpuk puluhan stiker untuk warung-warung lain.",
+"t0": 61.704,
+"t1": 64.991,
+"words": [
+[
+"Di",
+61.704
+],
+[
+"kamarnya,",
+61.841
+],
+[
+"masih",
+62.389
+],
+[
+"menumpuk",
+62.663
+],
+[
+"puluhan",
+63.074
+],
+[
+"stiker",
+63.485
+],
+[
+"untuk",
+63.759
+],
+[
+"warung-warung",
+64.033
+],
+[
+"lain.",
+64.58
+]
+]
+},
+{
+"who": "N",
+"text": "Bu Sari sudah mau mencabut stiker itu,",
+"t0": 65.165,
+"t1": 66.913,
+"words": [
+[
+"Bu",
+65.165
+],
+[
+"Sari",
+65.282
+],
+[
+"sudah",
+65.515
+],
+[
+"mau",
+65.748
+],
+[
+"mencabut",
+65.981
+],
+[
+"stiker",
+66.33
+],
+[
+"itu,",
+66.563
+]
+]
+},
+{
+"who": "N",
+"text": "tapi Raka menahan tangannya.",
+"t0": 67.087,
+"t1": 68.426,
+"words": [
+[
+"tapi",
+67.087
+],
+[
+"Raka",
+67.33
+],
+[
+"menahan",
+67.574
+],
+[
+"tangannya.",
+67.939
+]
+]
+},
+{
+"who": "R",
+"text": "Jangan, Bu. Biarkan saja. Kita tunggu orangnya.",
+"t0": 68.6,
+"t1": 70.826,
+"words": [
+[
+"Jangan,",
+68.6
+],
+[
+"Bu.",
+68.951
+],
+[
+"Biarkan",
+69.186
+],
+[
+"saja.",
+69.537
+],
+[
+"Kita",
+69.889
+],
+[
+"tunggu",
+70.123
+],
+[
+"orangnya.",
+70.357
+]
+]
+},
+{
+"who": "N",
+"text": "Sore itu juga Bu Sari melapor ke Pak RT,",
+"t0": 71.0,
+"t1": 73.209,
+"words": [
+[
+"Sore",
+71.0
+],
+[
+"itu",
+71.276
+],
+[
+"juga",
+71.552
+],
+[
+"Bu",
+71.828
+],
+[
+"Sari",
+71.966
+],
+[
+"melapor",
+72.242
+],
+[
+"ke",
+72.657
+],
+[
+"Pak",
+72.795
+],
+[
+"RT,",
+72.933
+]
+]
+},
+{
+"who": "N",
+"text": "sementara stiker palsunya ditutup kardus bertuliskan bayar tunai dulu.",
+"t0": 73.383,
+"t1": 76.974,
+"words": [
+[
+"sementara",
+73.383
+],
+[
+"stiker",
+73.935
+],
+[
+"palsunya",
+74.211
+],
+[
+"ditutup",
+74.626
+],
+[
+"kardus",
+75.04
+],
+[
+"bertuliskan",
+75.316
+],
+[
+"bayar",
+75.869
+],
+[
+"tunai",
+76.145
+],
+[
+"dulu.",
+76.56
+]
+]
+},
+{
+"who": "N",
+"text": "Malamnya kardus itu dilepas,",
+"t0": 77.148,
+"t1": 78.774,
+"words": [
+[
+"Malamnya",
+77.148
+],
+[
+"kardus",
+77.591
+],
+[
+"itu",
+77.887
+],
+[
+"dilepas,",
+78.183
+]
+]
+},
+{
+"who": "N",
+"text": "lampu warung dimatikan, dan mereka bersembunyi.",
+"t0": 78.948,
+"t1": 81.226,
+"words": [
+[
+"lampu",
+78.948
+],
+[
+"warung",
+79.201
+],
+[
+"dimatikan,",
+79.454
+],
+[
+"dan",
+80.087
+],
+[
+"mereka",
+80.214
+],
+[
+"bersembunyi.",
+80.593
+]
+]
+},
+{
+"who": "N",
+"text": "Jam sebelas lewat, si jaket hitam muncul.",
+"t0": 81.4,
+"t1": 83.635,
+"words": [
+[
+"Jam",
+81.4
+],
+[
+"sebelas",
+81.549
+],
+[
+"lewat,",
+81.996
+],
+[
+"si",
+82.443
+],
+[
+"jaket",
+82.592
+],
+[
+"hitam",
+82.89
+],
+[
+"muncul.",
+83.188
+]
+]
+},
+{
+"who": "N",
+"text": "Dia clingak-clinguk, lalu mengeluarkan stiker baru.",
+"t0": 83.809,
+"t1": 86.322,
+"words": [
+[
+"Dia",
+83.809
+],
+[
+"clingak-clinguk,",
+84.073
+],
+[
+"lalu",
+84.735
+],
+[
+"mengeluarkan",
+84.999
+],
+[
+"stiker",
+85.66
+],
+[
+"baru.",
+85.925
+]
+]
+},
+{
+"who": "N",
+"text": "Belum sempat ditempel, klik! Semua lampu menyala.",
+"t0": 86.496,
+"t1": 89.087,
+"words": [
+[
+"Belum",
+86.496
+],
+[
+"sempat",
+86.768
+],
+[
+"ditempel,",
+87.041
+],
+[
+"klik!",
+87.587
+],
+[
+"Semua",
+87.859
+],
+[
+"lampu",
+88.269
+],
+[
+"menyala.",
+88.541
+]
+]
+},
+{
+"who": "N",
+"text": "Di depannya sudah berdiri Raka, Bu Sari, Pak RT,",
+"t0": 89.261,
+"t1": 92.148,
+"words": [
+[
+"Di",
+89.261
+],
+[
+"depannya",
+89.413
+],
+[
+"sudah",
+89.869
+],
+[
+"berdiri",
+90.173
+],
+[
+"Raka,",
+90.628
+],
+[
+"Bu",
+91.084
+],
+[
+"Sari,",
+91.236
+],
+[
+"Pak",
+91.692
+],
+[
+"RT,",
+91.844
+]
+]
+},
+{
+"who": "N",
+"text": "dan Pak Darto yang masih dendam karena dituduh tidak bayar.",
+"t0": 92.252,
+"t1": 94.939,
+"words": [
+[
+"dan",
+92.252
+],
+[
+"Pak",
+92.387
+],
+[
+"Darto",
+92.521
+],
+[
+"yang",
+92.79
+],
+[
+"masih",
+92.924
+],
+[
+"dendam",
+93.193
+],
+[
+"karena",
+93.461
+],
+[
+"dituduh",
+93.864
+],
+[
+"tidak",
+94.267
+],
+[
+"bayar.",
+94.536
+]
+]
+},
+{
+"who": "J",
+"text": "Saya cuma mau bersih-bersih stiker, Pak,",
+"t0": 95.113,
+"t1": 96.696,
+"words": [
+[
+"Saya",
+95.113
+],
+[
+"cuma",
+95.324
+],
+[
+"mau",
+95.535
+],
+[
+"bersih-bersih",
+95.746
+],
+[
+"stiker,",
+96.168
+],
+[
+"Pak,",
+96.485
+]
+]
+},
+{
+"who": "N",
+"text": "kata Dedi gemetar.",
+"t0": 96.87,
+"t1": 97.678,
+"words": [
+[
+"kata",
+96.87
+],
+[
+"Dedi",
+97.072
+],
+[
+"gemetar.",
+97.274
+]
+]
+},
+{
+"who": "D",
+"text": "Rajin sekali,",
+"t0": 97.852,
+"t1": 98.522,
+"words": [
+[
+"Rajin",
+97.852
+],
+[
+"sekali,",
+98.075
+]
+]
+},
+{
+"who": "N",
+"text": "kata Pak Darto.",
+"t0": 98.522,
+"t1": 99.47,
+"words": [
+[
+"kata",
+98.522
+],
+[
+"Pak",
+98.838
+],
+[
+"Darto.",
+98.996
+]
+]
+},
+{
+"who": "D",
+"text": "Bersih-bersih kok bawa stiker satu tas?",
+"t0": 99.643,
+"t1": 101.304,
+"words": [
+[
+"Bersih-bersih",
+99.643
+],
+[
+"kok",
+100.155
+],
+[
+"bawa",
+100.282
+],
+[
+"stiker",
+100.538
+],
+[
+"satu",
+100.793
+],
+[
+"tas?",
+101.049
+]
+]
+},
+{
+"who": "N",
+"text": "Dedi tidak bisa menjawab.",
+"t0": 101.478,
+"t1": 102.635,
+"words": [
+[
+"Dedi",
+101.478
+],
+[
+"tidak",
+101.71
+],
+[
+"bisa",
+101.941
+],
+[
+"menjawab.",
+102.172
+]
+]
+},
+{
+"who": "N",
+"text": "Malam itu juga dia digiring ke kantor polisi, lengkap dengan tas dan seluruh isinya.",
+"t0": 102.809,
+"t1": 107.348,
+"words": [
+[
+"Malam",
+102.809
+],
+[
+"itu",
+103.102
+],
+[
+"juga",
+103.394
+],
+[
+"dia",
+103.687
+],
+[
+"digiring",
+103.98
+],
+[
+"ke",
+104.419
+],
+[
+"kantor",
+104.566
+],
+[
+"polisi,",
+104.859
+],
+[
+"lengkap",
+105.444
+],
+[
+"dengan",
+105.737
+],
+[
+"tas",
+106.03
+],
+[
+"dan",
+106.176
+],
+[
+"seluruh",
+106.323
+],
+[
+"isinya.",
+106.762
+]
+]
+},
+{
+"who": "N",
+"text": "Besoknya, Raka datang lagi untuk bayar gorengan.",
+"t0": 107.522,
+"t1": 109.809,
+"words": [
+[
+"Besoknya,",
+107.522
+],
+[
+"Raka",
+108.03
+],
+[
+"datang",
+108.284
+],
+[
+"lagi",
+108.538
+],
+[
+"untuk",
+108.792
+],
+[
+"bayar",
+109.046
+],
+[
+"gorengan.",
+109.3
+]
+]
+},
+{
+"who": "N",
+"text": "Dia scan, lalu membaca nama penerimanya keras-keras,",
+"t0": 109.983,
+"t1": 112.696,
+"words": [
+[
+"Dia",
+109.983
+],
+[
+"scan,",
+110.241
+],
+[
+"lalu",
+110.499
+],
+[
+"membaca",
+110.758
+],
+[
+"nama",
+111.145
+],
+[
+"penerimanya",
+111.404
+],
+[
+"keras-keras,",
+112.05
+]
+]
+},
+{
+"who": "R",
+"text": "Warung Bu Sari!",
+"t0": 112.87,
+"t1": 113.835,
+"words": [
+[
+"Warung",
+112.87
+],
+[
+"Bu",
+113.191
+],
+[
+"Sari!",
+113.352
+]
+]
+},
+{
+"who": "N",
+"text": "Bu Sari mengecek HP, lalu tersenyum.",
+"t0": 114.009,
+"t1": 115.852,
+"words": [
+[
+"Bu",
+114.009
+],
+[
+"Sari",
+114.14
+],
+[
+"mengecek",
+114.404
+],
+[
+"HP,",
+114.799
+],
+[
+"lalu",
+115.062
+],
+[
+"tersenyum.",
+115.325
+]
+]
+},
+{
+"who": "B",
+"text": "Masuk.",
+"t0": 116.026,
+"t1": 116.617,
+"words": [
+[
+"Masuk.",
+116.026
+]
+]
+},
+{
+"who": "N",
+"text": "Jadi sebelum bayar, baca dulu nama penerimanya.",
+"t0": 116.791,
+"t1": 119.13,
+"words": [
+[
+"Jadi",
+116.791
+],
+[
+"sebelum",
+117.025
+],
+[
+"bayar,",
+117.376
+],
+[
+"baca",
+117.727
+],
+[
+"dulu",
+117.961
+],
+[
+"nama",
+118.195
+],
+[
+"penerimanya.",
+118.429
+]
+]
+},
+{
+"who": "N",
+"text": "Dan kalau kamu yang jualan, jangan cuma percaya layar pembeli,",
+"t0": 119.304,
+"t1": 122.557,
+"words": [
+[
+"Dan",
+119.304
+],
+[
+"kalau",
+119.44
+],
+[
+"kamu",
+119.846
+],
+[
+"yang",
+120.117
+],
+[
+"jualan,",
+120.253
+],
+[
+"jangan",
+120.795
+],
+[
+"cuma",
+121.066
+],
+[
+"percaya",
+121.337
+],
+[
+"layar",
+121.743
+],
+[
+"pembeli,",
+122.014
+]
+]
+},
+{
+"who": "N",
+"text": "cek uangnya benar-benar masuk.",
+"t0": 122.557,
+"t1": 123.94,
+"words": [
+[
+"cek",
+122.557
+],
+[
+"uangnya",
+122.682
+],
+[
+"benar-benar",
+123.06
+],
+[
+"masuk.",
+123.563
+]
+]
+}
+]
+}
