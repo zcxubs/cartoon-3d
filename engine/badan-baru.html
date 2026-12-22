@@ -8,9 +8,6 @@ g.strokeStyle=INK;g.fillStyle=INK;
 // kaki (di belakang badan)
 g.lineWidth=18;g.lineCap='butt';
 for(const s of[-1,1]){g.beginPath();g.moveTo(X+s*62,TOP+H-14);g.lineTo(X+s*66,TOP+H+620);g.stroke();}
-// lengan lurus (pangkalnya di belakang badan)
-g.lineWidth=18;g.lineCap='round';
-for(const s of[-1,1]){const hx=X+s*(W/2+82),hy=TOP+H*0.76;g.beginPath();g.moveTo(X+s*(hw(0.22)-30),TOP+H*0.22);g.lineTo(hx,hy);g.stroke();g.beginPath();g.arc(hx,hy,27,0,7);g.fill();}
 // badan dua warna
 g.save();egg();g.clip();
 g.fillStyle='#6f7d4b';g.fillRect(0,0,1080,1920);
@@ -19,6 +16,9 @@ g.fillStyle='#3c5f93';g.fillRect(0,TOP+H*0.74,1080,H);
 g.fillStyle=INK;g.fillRect(X-55,TOP,7,H*0.74);g.fillRect(X+48,TOP,7,H*0.74);g.fillRect(0,TOP+H*0.74-5,1080,10);
 g.restore();
 egg();g.lineWidth=27;g.lineJoin='round';g.stroke();
+// lengan lurus dan panjang, keluar dari bahu (digambar di atas outline badan biar kelihatan utuh)
+g.lineWidth=18;g.lineCap='round';g.strokeStyle=INK;g.fillStyle=INK;
+for(const s of[-1,1]){const hx=X+s*262,hy=TOP+H*0.88;g.beginPath();g.moveTo(X+s*(hw(0.2)-2),TOP+H*0.2);g.lineTo(hx,hy);g.stroke();g.beginPath();g.arc(hx,hy,23,0,7);g.fill();}
 // kepala
 const cy=395,rx=255,ry=268;
 const p=(x,y)=>[X+x*rx,cy+y*ry];
