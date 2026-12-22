@@ -1,0 +1,59 @@
+name: Render Tes 10 Detik
+
+# Tes visual 10 dtk tanpa suara (engine/test10.js). Jalan otomatis saat file tesnya berubah, atau manual lewat Run workflow.
+on:
+  push:
+    branches: [ulangan-mendadak]
+    paths: [engine/test10.js, engine/test10.html, engine/char2.js, .github/workflows/render-test10.yml]
+  workflow_dispatch:
+
+env:
+  CHROME: /usr/bin/google-chrome
+  PAGE: test10.html
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+      - run: npm ci
+        working-directory: engine
+      - name: Render frames
+        working-directory: engine
+        env:
+          SHARD_INDEX: ${{ matrix.shard }}
+          SHARD_COUNT: 5
+          FRAMES_DIR: out/frames
+        run: node render-page.cjs out/x.mp4 720 1280 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.shard }}
+          path: engine/out/frames
+          retention-days: 1
+
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: frames
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: mkdir -p out && ffmpeg -y -v error -framerate 30 -i frames/f%05d.jpg -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -movflags +faststart out/tes-10-detik.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tes-10-detik
+          path: out/tes-10-detik.mp4
+          retention-days: 14
