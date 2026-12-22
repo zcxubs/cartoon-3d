@@ -18,9 +18,12 @@ g.fillRect(0,TOP+H*0.74-3,1080,6);
 g.restore();
 // outline tebal
 egg();g.lineWidth=15;g.strokeStyle=INK;g.lineJoin='round';g.stroke();
-// lengan: garis tipis melengkung + tangan bulat kecil
-for(const s of[-1,1]){const sx=X+s*(hw(0.2)-4),sy=TOP+H*0.2,hx=X+s*118,hy=TOP+H*0.62;
- g.strokeStyle=INK;g.lineWidth=9;g.lineCap='round';g.beginPath();g.moveTo(sx,sy);g.quadraticCurveTo(X+s*(hw(0.5)+14),TOP+H*0.45,hx,hy);g.stroke();
- g.fillStyle=INK;g.beginPath();g.arc(hx,hy,19,0,7);g.fill();}
+// lengan panjang (2 ruas, siku nekuk): bahu -> siku (di luar badan) -> tangan di pinggang
+const ARM=300; // panjang lengan lurus total (bahu ke tangan)
+function arm(s,sh,el,ha){ // sh bahu, el siku, ha tangan (relatif ke X, TOP)
+ const P=p=>[X+s*p[0],TOP+p[1]];const A=P(sh),E=P(el),Hn=P(ha);
+ g.strokeStyle=INK;g.lineWidth=9;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(...A);g.lineTo(E[0]-s*(-2),E[1]-26);g.quadraticCurveTo(E[0],E[1],E[0]-s*26,E[1]+14);g.lineTo(...Hn);g.stroke();
+ g.fillStyle=INK;g.beginPath();g.arc(Hn[0],Hn[1],19,0,7);g.fill();}
+for(const s of[-1,1]) arm(s,[hw(0.18)-2,H*0.2],[hw(0.55)+62,H*0.56],[92,H*0.68]);
 window.ready=true;
 </script>
