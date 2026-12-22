@@ -7,7 +7,7 @@ function egg(){g.beginPath();const N=120;for(let i=0;i<=N;i++){const t=Math.PI*2
 g.strokeStyle=INK;g.fillStyle=INK;
 // kaki (di belakang badan)
 g.lineWidth=18;g.lineCap='butt';
-for(const s of[-1,1]){g.beginPath();g.moveTo(X+s*62,TOP+H-14);g.lineTo(X+s*66,TOP+H+620);g.stroke();}
+for(const s of[-1,1]){g.beginPath();g.moveTo(X+s*62,TOP+H-14);g.lineTo(X+s*66,TOP+H+620);g.stroke();g.beginPath();g.ellipse(X+s*80,TOP+H+626,40,23,s*0.08,0,7);g.fill();}
 // badan: titik kontur dari referensi "satu" (sengaja tidak simetris sempurna)
 const B=p=>[X+(p[0]-445)*0.47, 620+(p[1]-15)*0.47];
 function blob(P){const Q=P.map(B),n=Q.length;g.beginPath();g.moveTo(...Q[0]);for(let i=0;i<n;i++){const a=Q[(i-1+n)%n],b=Q[i],c=Q[(i+1)%n],d=Q[(i+2)%n];g.bezierCurveTo(b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6,c[0]-(d[0]-b[0])/6,c[1]-(d[1]-b[1])/6,c[0],c[1]);}g.closePath();}
