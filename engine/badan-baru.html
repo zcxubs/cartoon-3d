@@ -18,7 +18,7 @@ g.restore();
 egg();g.lineWidth=27;g.lineJoin='round';g.stroke();
 // lengan lurus dan panjang, keluar dari bahu (digambar di atas outline badan biar kelihatan utuh)
 g.lineWidth=18;g.lineCap='round';g.strokeStyle=INK;g.fillStyle=INK;
-for(const s of[-1,1]){const hx=X+s*262,hy=TOP+H*0.88;g.beginPath();g.moveTo(X+s*(hw(0.2)-2),TOP+H*0.2);g.lineTo(hx,hy);g.stroke();g.beginPath();g.arc(hx,hy,23,0,7);g.fill();}
+for(const s of[-1,1]){const hx=X+s*282,hy=TOP+H*0.72;g.beginPath();g.moveTo(X+s*(hw(0.11)-2),TOP+H*0.11);g.lineTo(hx,hy);g.stroke();g.beginPath();g.arc(hx,hy,23,0,7);g.fill();}
 // kepala
 const cy=395,rx=255,ry=268;
 const p=(x,y)=>[X+x*rx,cy+y*ry];
