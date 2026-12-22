@@ -1,0 +1,26 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#fff"><canvas id=c width=1080 height=1350></canvas><script>
+const g=document.getElementById('c').getContext('2d');
+g.fillStyle='#fff';g.fillRect(0,0,1080,1350);
+const X=540,TOP=170,H=460,W=330,INK='#1b100b';
+// telur mulus: lebar tergantung tinggi u (0 atas..1 bawah), sedikit lebih lebar di bawah
+const hw=u=>{const v=1-Math.pow(2*u-1,2);return (W/2)*Math.pow(Math.max(v,0),0.5)*(0.94+0.12*u);};
+function egg(){g.beginPath();const N=120;for(let i=0;i<=N;i++){const t=Math.PI*2*i/N,u=0.5-0.5*Math.cos(t/2*1)*0;const th=t;const uu=0.5-0.5*Math.cos(th<=Math.PI?th:2*Math.PI-th);const side=th<=Math.PI?1:-1;const x=X+side*hw(uu),y=TOP+uu*H;i?g.lineTo(x,y):g.moveTo(x,y);}g.closePath();}
+// kaki (di belakang badan)
+g.strokeStyle=INK;g.lineWidth=10;g.lineCap='butt';
+for(const s of[-1,1]){g.beginPath();g.moveTo(X+s*62,TOP+H-14);g.lineTo(X+s*66,TOP+H+640);g.stroke();}
+// isi badan dua warna
+g.save();egg();g.clip();
+g.fillStyle='#6f7d4b';g.fillRect(0,0,1080,1350);               // rompi
+g.fillStyle='#f1efe6';g.fillRect(X-52,TOP,104,H);              // kaos putih di tengah
+g.fillStyle='#3c5f93';g.fillRect(0,TOP+H*0.74,1080,H);         // celana biru
+g.fillStyle=INK;g.fillRect(X-52,TOP,4,H*0.74);g.fillRect(X+48,TOP,4,H*0.74);
+g.fillRect(0,TOP+H*0.74-3,1080,6);
+g.restore();
+// outline tebal
+egg();g.lineWidth=15;g.strokeStyle=INK;g.lineJoin='round';g.stroke();
+// lengan: garis tipis melengkung + tangan bulat kecil
+for(const s of[-1,1]){const sx=X+s*(hw(0.2)-4),sy=TOP+H*0.2,hx=X+s*118,hy=TOP+H*0.62;
+ g.strokeStyle=INK;g.lineWidth=9;g.lineCap='round';g.beginPath();g.moveTo(sx,sy);g.quadraticCurveTo(X+s*(hw(0.5)+14),TOP+H*0.45,hx,hy);g.stroke();
+ g.fillStyle=INK;g.beginPath();g.arc(hx,hy,19,0,7);g.fill();}
+window.ready=true;
+</script>
