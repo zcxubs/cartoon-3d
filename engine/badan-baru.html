@@ -1,29 +1,49 @@
-<!doctype html><meta charset=utf-8><body style="margin:0;background:#fff"><canvas id=c width=1080 height=1350></canvas><script>
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#fff"><canvas id=c width=1080 height=1920></canvas><script>
 const g=document.getElementById('c').getContext('2d');
-g.fillStyle='#fff';g.fillRect(0,0,1080,1350);
-const X=540,TOP=170,H=460,W=330,INK='#1b100b';
-// telur mulus: lebar tergantung tinggi u (0 atas..1 bawah), sedikit lebih lebar di bawah
+g.fillStyle='#fff';g.fillRect(0,0,1080,1920);
+const X=540,TOP=640,H=460,W=330,INK='#1b100b';
 const hw=u=>{const v=1-Math.pow(2*u-1,2);return (W/2)*Math.pow(Math.max(v,0),0.5)*(0.94+0.12*u);};
-function egg(){g.beginPath();const N=120;for(let i=0;i<=N;i++){const t=Math.PI*2*i/N,u=0.5-0.5*Math.cos(t/2*1)*0;const th=t;const uu=0.5-0.5*Math.cos(th<=Math.PI?th:2*Math.PI-th);const side=th<=Math.PI?1:-1;const x=X+side*hw(uu),y=TOP+uu*H;i?g.lineTo(x,y):g.moveTo(x,y);}g.closePath();}
+function egg(){g.beginPath();const N=120;for(let i=0;i<=N;i++){const t=Math.PI*2*i/N,u=0.5-0.5*Math.cos(t<=Math.PI?t:2*Math.PI-t),x=X+(t<=Math.PI?1:-1)*hw(u),y=TOP+u*H;i?g.lineTo(x,y):g.moveTo(x,y);}g.closePath();}
+g.strokeStyle=INK;g.fillStyle=INK;
 // kaki (di belakang badan)
-g.strokeStyle=INK;g.lineWidth=10;g.lineCap='butt';
-for(const s of[-1,1]){g.beginPath();g.moveTo(X+s*62,TOP+H-14);g.lineTo(X+s*66,TOP+H+640);g.stroke();}
-// isi badan dua warna
+g.lineWidth=18;g.lineCap='butt';
+for(const s of[-1,1]){g.beginPath();g.moveTo(X+s*62,TOP+H-14);g.lineTo(X+s*66,TOP+H+620);g.stroke();}
+// lengan lurus (pangkalnya di belakang badan)
+g.lineWidth=18;g.lineCap='round';
+for(const s of[-1,1]){const hx=X+s*(W/2+82),hy=TOP+H*0.76;g.beginPath();g.moveTo(X+s*(hw(0.22)-30),TOP+H*0.22);g.lineTo(hx,hy);g.stroke();g.beginPath();g.arc(hx,hy,27,0,7);g.fill();}
+// badan dua warna
 g.save();egg();g.clip();
-g.fillStyle='#6f7d4b';g.fillRect(0,0,1080,1350);               // rompi
-g.fillStyle='#f1efe6';g.fillRect(X-52,TOP,104,H);              // kaos putih di tengah
-g.fillStyle='#3c5f93';g.fillRect(0,TOP+H*0.74,1080,H);         // celana biru
-g.fillStyle=INK;g.fillRect(X-52,TOP,4,H*0.74);g.fillRect(X+48,TOP,4,H*0.74);
-g.fillRect(0,TOP+H*0.74-3,1080,6);
+g.fillStyle='#6f7d4b';g.fillRect(0,0,1080,1920);
+g.fillStyle='#f1efe6';g.fillRect(X-52,TOP,104,H);
+g.fillStyle='#3c5f93';g.fillRect(0,TOP+H*0.74,1080,H);
+g.fillStyle=INK;g.fillRect(X-55,TOP,7,H*0.74);g.fillRect(X+48,TOP,7,H*0.74);g.fillRect(0,TOP+H*0.74-5,1080,10);
 g.restore();
-// outline tebal
-egg();g.lineWidth=15;g.strokeStyle=INK;g.lineJoin='round';g.stroke();
-// lengan panjang (2 ruas, siku nekuk): bahu -> siku (di luar badan) -> tangan di pinggang
-const ARM=300; // panjang lengan lurus total (bahu ke tangan)
-function arm(s,sh,el,ha){ // sh bahu, el siku, ha tangan (relatif ke X, TOP)
- const P=p=>[X+s*p[0],TOP+p[1]];const A=P(sh),E=P(el),Hn=P(ha);
- g.strokeStyle=INK;g.lineWidth=9;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(...A);g.lineTo(E[0]-s*(-2),E[1]-26);g.quadraticCurveTo(E[0],E[1],E[0]-s*26,E[1]+14);g.lineTo(...Hn);g.stroke();
- g.fillStyle=INK;g.beginPath();g.arc(Hn[0],Hn[1],19,0,7);g.fill();}
-for(const s of[-1,1]) arm(s,[hw(0.18)-2,H*0.2],[hw(0.55)+62,H*0.56],[92,H*0.68]);
+egg();g.lineWidth=27;g.lineJoin='round';g.stroke();
+// kepala
+const cy=395,rx=255,ry=268;
+const p=(x,y)=>[X+x*rx,cy+y*ry];
+const head=()=>{g.beginPath();g.ellipse(X,cy,rx,ry,0,0,7);g.closePath();};
+g.save();head();g.clip();
+g.fillStyle='#efc596';g.fillRect(0,0,1080,900);
+// rambut: menutup atas + samping, belahan di tengah dahi
+g.fillStyle='#23130c';g.beginPath();g.moveTo(...p(-1.2,-1.2));g.lineTo(...p(1.2,-1.2));g.lineTo(...p(1.2,0.56));g.lineTo(...p(0.90,0.50));
+g.bezierCurveTo(...p(0.82,0.30),...p(0.80,-0.14),...p(0.58,-0.36));
+g.bezierCurveTo(...p(0.40,-0.50),...p(0.16,-0.55),...p(0.02,-0.70));
+g.bezierCurveTo(...p(-0.16,-0.50),...p(-0.50,-0.45),...p(-0.70,-0.26));
+g.bezierCurveTo(...p(-0.82,-0.10),...p(-0.84,0.20),...p(-0.80,0.62));
+g.lineTo(...p(-1.2,0.75));g.closePath();g.fill();
+g.restore();
+head();g.lineWidth=27;g.strokeStyle=INK;g.stroke();
+// alis
+g.lineCap='round';g.lineWidth=17;g.strokeStyle='#23130c';
+for(const s of[-1,1]){g.beginPath();g.moveTo(...p(s*0.57,-0.23));g.quadraticCurveTo(...p(s*0.37,-0.42),...p(s*0.14,-0.29));g.stroke();}
+// mata
+g.fillStyle='#3a1f12';for(const s of[-1,1]){g.beginPath();g.ellipse(...p(s*0.30,-0.03),22,35,0,0,7);g.fill();}
+// mulut senyum lebar + gigi
+const mouth=()=>{g.beginPath();g.moveTo(...p(-0.56,0.26));g.quadraticCurveTo(...p(0,0.40),...p(0.56,0.22));g.bezierCurveTo(...p(0.44,0.80),...p(-0.40,0.82),...p(-0.56,0.26));g.closePath();};
+g.fillStyle=INK;mouth();g.fill();
+g.save();mouth();g.clip();g.strokeStyle='#fff';g.lineWidth=38;g.lineCap='butt';g.beginPath();g.moveTo(...p(-0.56,0.30));g.quadraticCurveTo(...p(0,0.45),...p(0.56,0.26));g.stroke();
+g.strokeStyle=INK;g.lineWidth=5;for(let x=-0.36;x<=0.37;x+=0.145){g.beginPath();g.moveTo(...p(x,0.22));g.lineTo(...p(x,0.50));g.stroke();}g.restore();
+g.strokeStyle=INK;g.lineWidth=14;g.lineJoin='round';mouth();g.stroke();
 window.ready=true;
 </script>
