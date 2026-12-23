@@ -186,10 +186,11 @@ const actor = look => {
   return { mesh, draw(S) { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.setTransform(TS, 0, 0, TS, 0, 0); drawChar(g, look, S); t.needsUpdate = true; } };
 };
 // jadwal pose: gerak lurus 0,55-0,95 dtk lalu tahan sebentar, arah miring bergantian
+const SPEED = 8.5; // derajat per detik, sama untuk semua pindah pose
 function track(seed) {
   let s = seed; const rn = (a, b) => a + ((s = (s * 16807) % 2147483647) / 2147483647) * (b - a);
   const K = [{ t: 0, lean: 0, big: 1, tilt: 0, turn: 0 }]; let t = 0, side = seed % 2 ? 1 : -1;
-  while (t < DUR) { t += rn(0.55, 0.95); side = -side; const k = { t, lean: side * rn(1.2, 2.8), big: rn(1, 1.06), tilt: rn(-0.035, 0.035), turn: rn(-0.28, 0.28) }; K.push(k); t += rn(0.06, 0.2); K.push({ ...k, t }); }
+  while (t < DUR) { side = -side; const lean = side * rn(1.2, 2.8); t += Math.abs(lean - K[K.length - 1].lean) / SPEED; const k = { t, lean, big: rn(1, 1.06), tilt: rn(-0.035, 0.035), turn: rn(-0.28, 0.28) }; K.push(k); t += rn(0.06, 0.2); K.push({ ...k, t }); }
   return t => { let i = 1; while (i < K.length - 1 && K[i].t < t) i++; const a = K[i - 1], b = K[i], u = clamp((t - a.t) / (b.t - a.t)), o = {}; for (const n of ['lean', 'big', 'tilt', 'turn']) o[n] = lerp(a[n], b[n], u); return o; };
 }
 const CHARS = {
