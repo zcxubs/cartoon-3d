@@ -377,11 +377,12 @@ function cam(t) {
   const c = CUT = CUTS[i], end = i < CUTS.length - 1 ? CUTS[i + 1].t : DUR, u = clamp((t - c.t) / (c.dur || Math.max(0.5, end - c.t)));
   const k = c.dur ? ease(u) : lerp(u, ease(u), 0.2);
   const punch = i ? 1 + 0.16 * (1 - ease((t - c.t) / 0.22)) : 1;
-  const d = lerp(c.d[0], c.d[1], k) * punch, a = (c.a[0] + c.a[1]) * 0.2, h = lerp(c.h[0], c.h[1], k);
+  const d = lerp(c.d[0], c.d[1], k) * punch, a = (c.a[0] + c.a[1]) * 0.2 + (c.a[1] - c.a[0]) * (k - 0.5) * 0.16, h = lerp(c.h[0], c.h[1], k);
   const q = new THREE.Vector3(...c.q), p = new THREE.Vector3(q.x + Math.sin(a) * d, q.y + h, q.z + Math.cos(a) * d);
-  const sh = c.shake ? c.shake * 0.035 * Math.max(0, 1 - (t - c.t) / 0.45) : 0;
-  p.y += Math.sin(t * 57) * sh;
-  camera.position.copy(p); camera.lookAt(q); camera.fov = c.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  const sh = c.shake ? c.shake * 0.035 * Math.max(0, 1 - (t - c.t) / 0.45) : 0, n = Math.min(d, 5) * 0.008;
+  p.x += Math.sin(t * 5.3) * n * 0.3; p.y += Math.sin(t * 3.7 + 1) * n + Math.sin(t * 7.1) * n * 0.3 + Math.sin(t * 57) * sh;
+  q.y += Math.sin(t * 3.0) * n * 0.45;
+  camera.position.copy(p); camera.lookAt(q); camera.rotateZ(Math.sin(t * 2.2 + i) * 0.007); camera.fov = c.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   fg.visible = !!c.fg;
   if (c.fg) { const f = 0.85, hh = f * Math.tan(c.fov * PI / 360), hw = hh * WW / HH; fg.position.set(c.fg * hw * 1.0, -hh * 0.7, -f).applyMatrix4(camera.matrixWorld); fg.rotation.set(Math.sin(t * 2) * 0.04, 0.6, Math.sin(t * 2.6) * 0.05); }
   return { c, focus: p.distanceTo(q), ap: c.ap };
