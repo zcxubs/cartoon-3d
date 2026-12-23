@@ -1,0 +1,1693 @@
+{
+"duration": 112.683,
+"lines": [
+{
+"who": "N",
+"text": "Bubar salat Isya, Raka turun dari teras masjid,",
+"t0": 0.0,
+"t1": 2.557,
+"words": [
+[
+"Bubar",
+0.0
+],
+[
+"salat",
+0.284
+],
+[
+"Isya,",
+0.568
+],
+[
+"Raka",
+0.994
+],
+[
+"turun",
+1.278
+],
+[
+"dari",
+1.562
+],
+[
+"teras",
+1.846
+],
+[
+"masjid,",
+2.13
+]
+]
+},
+{
+"who": "N",
+"text": "dan sandalnya tinggal sebelah.",
+"t0": 2.73,
+"t1": 4.217,
+"words": [
+[
+"dan",
+2.73
+],
+[
+"sandalnya",
+2.879
+],
+[
+"tinggal",
+3.325
+],
+[
+"sebelah.",
+3.623
+]
+]
+},
+{
+"who": "N",
+"text": "Yang kanan masih ada. Yang kiri lenyap.",
+"t0": 4.391,
+"t1": 6.557,
+"words": [
+[
+"Yang",
+4.391
+],
+[
+"kanan",
+4.546
+],
+[
+"masih",
+4.855
+],
+[
+"ada.",
+5.165
+],
+[
+"Yang",
+5.629
+],
+[
+"kiri",
+5.783
+],
+[
+"lenyap.",
+6.093
+]
+]
+},
+{
+"who": "N",
+"text": "Raka baru mau ngomel,",
+"t0": 6.73,
+"t1": 8.017,
+"words": [
+[
+"Raka",
+6.73
+],
+[
+"baru",
+7.016
+],
+[
+"mau",
+7.302
+],
+[
+"ngomel,",
+7.588
+]
+]
+},
+{
+"who": "N",
+"text": "waktu dia sadar semua orang di teras juga lagi berdiri pakai satu kaki.",
+"t0": 8.191,
+"t1": 11.461,
+"words": [
+[
+"waktu",
+8.191
+],
+[
+"dia",
+8.417
+],
+[
+"sadar",
+8.642
+],
+[
+"semua",
+8.868
+],
+[
+"orang",
+9.206
+],
+[
+"di",
+9.431
+],
+[
+"teras",
+9.544
+],
+[
+"juga",
+9.77
+],
+[
+"lagi",
+9.995
+],
+[
+"berdiri",
+10.221
+],
+[
+"pakai",
+10.559
+],
+[
+"satu",
+10.897
+],
+[
+"kaki.",
+11.123
+]
+]
+},
+{
+"who": "N",
+"text": "Dua belas pasang sandal, dua belas yang kiri hilang.",
+"t0": 11.635,
+"t1": 14.496,
+"words": [
+[
+"Dua",
+11.635
+],
+[
+"belas",
+11.936
+],
+[
+"pasang",
+12.237
+],
+[
+"sandal,",
+12.538
+],
+[
+"dua",
+12.99
+],
+[
+"belas",
+13.291
+],
+[
+"yang",
+13.592
+],
+[
+"kiri",
+13.743
+],
+[
+"hilang.",
+14.044
+]
+]
+},
+{
+"who": "N",
+"text": "Bu Sari langsung panik.",
+"t0": 14.67,
+"t1": 15.696,
+"words": [
+[
+"Bu",
+14.67
+],
+[
+"Sari",
+14.798
+],
+[
+"langsung",
+15.054
+],
+[
+"panik.",
+15.311
+]
+]
+},
+{
+"who": "B",
+"text": "Ini bukan maling biasa! Maling mana yang nyolong sebelah doang?",
+"t0": 15.87,
+"t1": 18.565,
+"words": [
+[
+"Ini",
+15.87
+],
+[
+"bukan",
+16.104
+],
+[
+"maling",
+16.338
+],
+[
+"biasa!",
+16.573
+],
+[
+"Maling",
+17.042
+],
+[
+"mana",
+17.276
+],
+[
+"yang",
+17.51
+],
+[
+"nyolong",
+17.628
+],
+[
+"sebelah",
+17.862
+],
+[
+"doang?",
+18.214
+]
+]
+},
+{
+"who": "N",
+"text": "Malam itu warga pulang sambil engklek.",
+"t0": 18.739,
+"t1": 20.687,
+"words": [
+[
+"Malam",
+18.739
+],
+[
+"itu",
+19.039
+],
+[
+"warga",
+19.338
+],
+[
+"pulang",
+19.638
+],
+[
+"sambil",
+19.938
+],
+[
+"engklek.",
+20.237
+]
+]
+},
+{
+"who": "N",
+"text": "Besoknya kejadian lagi. Lusa, lagi.",
+"t0": 20.861,
+"t1": 23.53,
+"words": [
+[
+"Besoknya",
+20.861
+],
+[
+"kejadian",
+21.361
+],
+[
+"lagi.",
+22.029
+],
+[
+"Lusa,",
+22.529
+],
+[
+"lagi.",
+23.03
+]
+]
+},
+{
+"who": "N",
+"text": "Ada yang mulai salat bawa sandal di dalam kresek,",
+"t0": 23.704,
+"t1": 25.791,
+"words": [
+[
+"Ada",
+23.704
+],
+[
+"yang",
+23.936
+],
+[
+"mulai",
+24.052
+],
+[
+"salat",
+24.4
+],
+[
+"bawa",
+24.632
+],
+[
+"sandal",
+24.864
+],
+[
+"di",
+25.096
+],
+[
+"dalam",
+25.212
+],
+[
+"kresek,",
+25.443
+]
+]
+},
+{
+"who": "N",
+"text": "ada yang nekat datang pakai sepatu bot.",
+"t0": 25.965,
+"t1": 27.678,
+"words": [
+[
+"ada",
+25.965
+],
+[
+"yang",
+26.194
+],
+[
+"nekat",
+26.308
+],
+[
+"datang",
+26.536
+],
+[
+"pakai",
+26.765
+],
+[
+"sepatu",
+27.107
+],
+[
+"bot.",
+27.45
+]
+]
+},
+{
+"who": "N",
+"text": "Raka nggak terima,",
+"t0": 27.852,
+"t1": 28.722,
+"words": [
+[
+"Raka",
+27.852
+],
+[
+"nggak",
+28.101
+],
+[
+"terima,",
+28.225
+]
+]
+},
+{
+"who": "N",
+"text": "soalnya sandal yang hilang itu baru dia beli tadi sore.",
+"t0": 28.887,
+"t1": 31.4,
+"words": [
+[
+"soalnya",
+28.887
+],
+[
+"sandal",
+29.246
+],
+[
+"yang",
+29.485
+],
+[
+"hilang",
+29.605
+],
+[
+"itu",
+29.844
+],
+[
+"baru",
+30.084
+],
+[
+"dia",
+30.323
+],
+[
+"beli",
+30.562
+],
+[
+"tadi",
+30.802
+],
+[
+"sore.",
+31.041
+]
+]
+},
+{
+"who": "N",
+"text": "Malam keempat, dia pasang umpan.",
+"t0": 31.574,
+"t1": 33.27,
+"words": [
+[
+"Malam",
+31.574
+],
+[
+"keempat,",
+31.835
+],
+[
+"dia",
+32.357
+],
+[
+"pasang",
+32.617
+],
+[
+"umpan.",
+32.878
+]
+]
+},
+{
+"who": "N",
+"text": "Sandal kiri paling empuk ditaruh di tangga,",
+"t0": 33.443,
+"t1": 35.496,
+"words": [
+[
+"Sandal",
+33.443
+],
+[
+"kiri",
+33.717
+],
+[
+"paling",
+33.991
+],
+[
+"empuk",
+34.264
+],
+[
+"ditaruh",
+34.538
+],
+[
+"di",
+34.948
+],
+[
+"tangga,",
+35.085
+]
+]
+},
+{
+"who": "N",
+"text": "diikat benang panjang, ujungnya dililit di jari.",
+"t0": 35.67,
+"t1": 38.261,
+"words": [
+[
+"diikat",
+35.67
+],
+[
+"benang",
+36.101
+],
+[
+"panjang,",
+36.389
+],
+[
+"ujungnya",
+36.821
+],
+[
+"dililit",
+37.253
+],
+[
+"di",
+37.685
+],
+[
+"jari.",
+37.829
+]
+]
+},
+{
+"who": "N",
+"text": "Lalu dia sembunyi di balik beduk.",
+"t0": 38.435,
+"t1": 39.948,
+"words": [
+[
+"Lalu",
+38.435
+],
+[
+"dia",
+38.668
+],
+[
+"sembunyi",
+38.9
+],
+[
+"di",
+39.249
+],
+[
+"balik",
+39.366
+],
+[
+"beduk.",
+39.599
+]
+]
+},
+{
+"who": "N",
+"text": "Jam sembilan, ada bayangan mengendap di halaman.",
+"t0": 40.122,
+"t1": 42.435,
+"words": [
+[
+"Jam",
+40.122
+],
+[
+"sembilan,",
+40.25
+],
+[
+"ada",
+40.764
+],
+[
+"bayangan",
+41.021
+],
+[
+"mengendap",
+41.407
+],
+[
+"di",
+41.792
+],
+[
+"halaman.",
+41.921
+]
+]
+},
+{
+"who": "N",
+"text": "Bayangan itu bawa karung.",
+"t0": 42.609,
+"t1": 44.026,
+"words": [
+[
+"Bayangan",
+42.609
+],
+[
+"itu",
+43.034
+],
+[
+"bawa",
+43.317
+],
+[
+"karung.",
+43.601
+]
+]
+},
+{
+"who": "N",
+"text": "Raka loncat keluar.",
+"t0": 44.2,
+"t1": 45.296,
+"words": [
+[
+"Raka",
+44.2
+],
+[
+"loncat",
+44.474
+],
+[
+"keluar.",
+44.748
+]
+]
+},
+{
+"who": "R",
+"text": "Ketahuan!",
+"t0": 45.47,
+"t1": 46.104,
+"words": [
+[
+"Ketahuan!",
+45.47
+]
+]
+},
+{
+"who": "N",
+"text": "Ternyata Pak Darto.",
+"t0": 46.278,
+"t1": 47.487,
+"words": [
+[
+"Ternyata",
+46.278
+],
+[
+"Pak",
+46.796
+],
+[
+"Darto.",
+46.969
+]
+]
+},
+{
+"who": "N",
+"text": "Karungnya dibuka, isinya sandal kanan semua.",
+"t0": 47.661,
+"t1": 50.009,
+"words": [
+[
+"Karungnya",
+47.661
+],
+[
+"dibuka,",
+48.052
+],
+[
+"isinya",
+48.574
+],
+[
+"sandal",
+48.965
+],
+[
+"kanan",
+49.226
+],
+[
+"semua.",
+49.487
+]
+]
+},
+{
+"who": "N",
+"text": "Warga langsung mengepung. Pak Darto pucat.",
+"t0": 50.183,
+"t1": 52.47,
+"words": [
+[
+"Warga",
+50.183
+],
+[
+"langsung",
+50.509
+],
+[
+"mengepung.",
+50.836
+],
+[
+"Pak",
+51.489
+],
+[
+"Darto",
+51.653
+],
+[
+"pucat.",
+51.98
+]
+]
+},
+{
+"who": "D",
+"text": "Sumpah, bukan saya! Saya cuma ngumpulin yang ditinggal,",
+"t0": 52.643,
+"t1": 55.696,
+"words": [
+[
+"Sumpah,",
+52.643
+],
+[
+"bukan",
+53.101
+],
+[
+"saya!",
+53.407
+],
+[
+"Saya",
+53.864
+],
+[
+"cuma",
+54.17
+],
+[
+"ngumpulin",
+54.475
+],
+[
+"yang",
+54.933
+],
+[
+"ditinggal,",
+55.085
+]
+]
+},
+{
+"who": "D",
+"text": "siapa tahu pasangannya ketemu!",
+"t0": 55.696,
+"t1": 56.896,
+"words": [
+[
+"siapa",
+55.696
+],
+[
+"tahu",
+55.973
+],
+[
+"pasangannya",
+56.157
+],
+[
+"ketemu!",
+56.526
+]
+]
+},
+{
+"who": "N",
+"text": "Nggak ada yang percaya.",
+"t0": 57.07,
+"t1": 58.174,
+"words": [
+[
+"Nggak",
+57.07
+],
+[
+"ada",
+57.208
+],
+[
+"yang",
+57.484
+],
+[
+"percaya.",
+57.622
+]
+]
+},
+{
+"who": "N",
+"text": "Sampai tiba-tiba, jari Raka ketarik.",
+"t0": 58.348,
+"t1": 60.461,
+"words": [
+[
+"Sampai",
+58.348
+],
+[
+"tiba-tiba,",
+58.744
+],
+[
+"jari",
+59.404
+],
+[
+"Raka",
+59.668
+],
+[
+"ketarik.",
+59.933
+]
+]
+},
+{
+"who": "N",
+"text": "Benangnya jalan sendiri.",
+"t0": 60.635,
+"t1": 61.861,
+"words": [
+[
+"Benangnya",
+60.635
+],
+[
+"jalan",
+61.043
+],
+[
+"sendiri.",
+61.316
+]
+]
+},
+{
+"who": "N",
+"text": "Semua orang diam.",
+"t0": 62.035,
+"t1": 63.252,
+"words": [
+[
+"Semua",
+62.035
+],
+[
+"orang",
+62.491
+],
+[
+"diam.",
+62.796
+]
+]
+},
+{
+"who": "N",
+"text": "Sandal umpan itu meluncur turun tangga,",
+"t0": 63.426,
+"t1": 65.348,
+"words": [
+[
+"Sandal",
+63.426
+],
+[
+"umpan",
+63.701
+],
+[
+"itu",
+63.975
+],
+[
+"meluncur",
+64.25
+],
+[
+"turun",
+64.661
+],
+[
+"tangga,",
+64.936
+]
+]
+},
+{
+"who": "N",
+"text": "menyeberangi halaman,",
+"t0": 65.348,
+"t1": 66.635,
+"words": [
+[
+"menyeberangi",
+65.348
+],
+[
+"halaman,",
+66.063
+]
+]
+},
+{
+"who": "N",
+"text": "lalu masuk ke kolong rumah kosong di belakang masjid.",
+"t0": 66.748,
+"t1": 68.896,
+"words": [
+[
+"lalu",
+66.748
+],
+[
+"masuk",
+66.986
+],
+[
+"ke",
+67.225
+],
+[
+"kolong",
+67.344
+],
+[
+"rumah",
+67.583
+],
+[
+"kosong",
+67.822
+],
+[
+"di",
+68.06
+],
+[
+"belakang",
+68.18
+],
+[
+"masjid.",
+68.538
+]
+]
+},
+{
+"who": "N",
+"text": "Bu Sari mundur tiga langkah.",
+"t0": 69.07,
+"t1": 70.557,
+"words": [
+[
+"Bu",
+69.07
+],
+[
+"Sari",
+69.218
+],
+[
+"mundur",
+69.516
+],
+[
+"tiga",
+69.813
+],
+[
+"langkah.",
+70.11
+]
+]
+},
+{
+"who": "N",
+"text": "Pak Darto mendadak sakit perut.",
+"t0": 70.73,
+"t1": 72.122,
+"words": [
+[
+"Pak",
+70.73
+],
+[
+"Darto",
+70.857
+],
+[
+"mendadak",
+71.11
+],
+[
+"sakit",
+71.489
+],
+[
+"perut.",
+71.742
+]
+]
+},
+{
+"who": "N",
+"text": "Terpaksa Raka yang merangkak masuk sambil bawa senter.",
+"t0": 72.296,
+"t1": 74.957,
+"words": [
+[
+"Terpaksa",
+72.296
+],
+[
+"Raka",
+72.739
+],
+[
+"yang",
+73.035
+],
+[
+"merangkak",
+73.183
+],
+[
+"masuk",
+73.626
+],
+[
+"sambil",
+73.922
+],
+[
+"bawa",
+74.217
+],
+[
+"senter.",
+74.513
+]
+]
+},
+{
+"who": "N",
+"text": "Di ujung kolong, ada dua mata menyala.",
+"t0": 75.13,
+"t1": 77.357,
+"words": [
+[
+"Di",
+75.13
+],
+[
+"ujung",
+75.27
+],
+[
+"kolong,",
+75.548
+],
+[
+"ada",
+75.965
+],
+[
+"dua",
+76.243
+],
+[
+"mata",
+76.522
+],
+[
+"menyala.",
+76.8
+]
+]
+},
+{
+"who": "N",
+"text": "Raka menahan napas, mengarahkan senternya,",
+"t0": 77.53,
+"t1": 79.843,
+"words": [
+[
+"Raka",
+77.53
+],
+[
+"menahan",
+77.82
+],
+[
+"napas,",
+78.253
+],
+[
+"mengarahkan",
+78.687
+],
+[
+"senternya,",
+79.265
+]
+]
+},
+{
+"who": "N",
+"text": "dan menemukan seekor induk kucing.",
+"t0": 79.965,
+"t1": 81.817,
+"words": [
+[
+"dan",
+79.965
+],
+[
+"menemukan",
+80.108
+],
+[
+"seekor",
+80.678
+],
+[
+"induk",
+81.105
+],
+[
+"kucing.",
+81.39
+]
+]
+},
+{
+"who": "N",
+"text": "Di sekelilingnya, puluhan sandal kiri disusun rapi jadi kasur,",
+"t0": 81.991,
+"t1": 85.217,
+"words": [
+[
+"Di",
+81.991
+],
+[
+"sekelilingnya,",
+82.126
+],
+[
+"puluhan",
+82.932
+],
+[
+"sandal",
+83.336
+],
+[
+"kiri",
+83.604
+],
+[
+"disusun",
+83.873
+],
+[
+"rapi",
+84.276
+],
+[
+"jadi",
+84.545
+],
+[
+"kasur,",
+84.814
+]
+]
+},
+{
+"who": "N",
+"text": "dan di tengahnya tidur lima anak kucing.",
+"t0": 85.33,
+"t1": 87.33,
+"words": [
+[
+"dan",
+85.33
+],
+[
+"di",
+85.473
+],
+[
+"tengahnya",
+85.616
+],
+[
+"tidur",
+86.045
+],
+[
+"lima",
+86.33
+],
+[
+"anak",
+86.616
+],
+[
+"kucing.",
+86.902
+]
+]
+},
+{
+"who": "N",
+"text": "Bu Sari yang tadinya mau ngamuk langsung luluh.",
+"t0": 87.504,
+"t1": 89.739,
+"words": [
+[
+"Bu",
+87.504
+],
+[
+"Sari",
+87.644
+],
+[
+"yang",
+87.923
+],
+[
+"tadinya",
+88.063
+],
+[
+"mau",
+88.482
+],
+[
+"ngamuk",
+88.761
+],
+[
+"langsung",
+89.041
+],
+[
+"luluh.",
+89.32
+]
+]
+},
+{
+"who": "N",
+"text": "Akhirnya warga sepakat,",
+"t0": 89.913,
+"t1": 91.13,
+"words": [
+[
+"Akhirnya",
+89.913
+],
+[
+"warga",
+90.319
+],
+[
+"sepakat,",
+90.589
+]
+]
+},
+{
+"who": "N",
+"text": "sandal diambil, diganti kardus dan kain bekas.",
+"t0": 91.296,
+"t1": 93.913,
+"words": [
+[
+"sandal",
+91.296
+],
+[
+"diambil,",
+91.604
+],
+[
+"diganti",
+92.219
+],
+[
+"kardus",
+92.681
+],
+[
+"dan",
+92.989
+],
+[
+"kain",
+93.143
+],
+[
+"bekas.",
+93.451
+]
+]
+},
+{
+"who": "N",
+"text": "Pak Darto minta maaf sudah bikin curiga,",
+"t0": 94.087,
+"t1": 95.922,
+"words": [
+[
+"Pak",
+94.087
+],
+[
+"Darto",
+94.209
+],
+[
+"minta",
+94.454
+],
+[
+"maaf",
+94.699
+],
+[
+"sudah",
+94.943
+],
+[
+"bikin",
+95.188
+],
+[
+"curiga,",
+95.432
+]
+]
+},
+{
+"who": "N",
+"text": "Raka minta maaf sudah menuduh,",
+"t0": 96.096,
+"t1": 97.8,
+"words": [
+[
+"Raka",
+96.096
+],
+[
+"minta",
+96.38
+],
+[
+"maaf",
+96.664
+],
+[
+"sudah",
+96.948
+],
+[
+"menuduh,",
+97.232
+]
+]
+},
+{
+"who": "N",
+"text": "dan semua pulang dengan sandal lengkap. Kasus selesai.",
+"t0": 97.8,
+"t1": 100.557,
+"words": [
+[
+"dan",
+97.8
+],
+[
+"semua",
+97.938
+],
+[
+"pulang",
+98.351
+],
+[
+"dengan",
+98.627
+],
+[
+"sandal",
+98.903
+],
+[
+"lengkap.",
+99.178
+],
+[
+"Kasus",
+99.592
+],
+[
+"selesai.",
+99.867
+]
+]
+},
+{
+"who": "N",
+"text": "Besoknya, bubar salat Isya, Raka turun dari teras masjid.",
+"t0": 100.73,
+"t1": 103.809,
+"words": [
+[
+"Besoknya,",
+100.73
+],
+[
+"bubar",
+101.29
+],
+[
+"salat",
+101.57
+],
+[
+"Isya,",
+101.85
+],
+[
+"Raka",
+102.27
+],
+[
+"turun",
+102.549
+],
+[
+"dari",
+102.829
+],
+[
+"teras",
+103.109
+],
+[
+"masjid.",
+103.389
+]
+]
+},
+{
+"who": "N",
+"text": "Sandal kirinya masih ada.",
+"t0": 103.983,
+"t1": 105.487,
+"words": [
+[
+"Sandal",
+103.983
+],
+[
+"kirinya",
+104.283
+],
+[
+"masih",
+104.735
+],
+[
+"ada.",
+105.036
+]
+]
+},
+{
+"who": "N",
+"text": "Yang kanan hilang.",
+"t0": 105.661,
+"t1": 106.252,
+"words": [
+[
+"Yang",
+105.661
+],
+[
+"kanan",
+105.759
+],
+[
+"hilang.",
+105.957
+]
+]
+},
+{
+"who": "N",
+"text": "Dari kolong rumah kosong, terdengar anak kucing mengeong.",
+"t0": 106.426,
+"t1": 109.478,
+"words": [
+[
+"Dari",
+106.426
+],
+[
+"kolong",
+106.731
+],
+[
+"rumah",
+107.037
+],
+[
+"kosong,",
+107.342
+],
+[
+"terdengar",
+107.8
+],
+[
+"anak",
+108.257
+],
+[
+"kucing",
+108.563
+],
+[
+"mengeong.",
+108.868
+]
+]
+},
+{
+"who": "N",
+"text": "Kali ini suaranya bukan lima.",
+"t0": 109.652,
+"t1": 111.483,
+"words": [
+[
+"Kali",
+109.652
+],
+[
+"ini",
+109.934
+],
+[
+"suaranya",
+110.216
+],
+[
+"bukan",
+110.779
+],
+[
+"lima.",
+111.061
+]
+]
+}
+]
+}
