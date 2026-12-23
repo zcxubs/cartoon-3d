@@ -340,7 +340,7 @@ const CUTS = [
   C(T0(20), [JX - 0.15, 1.15, 0], [2.3, 1.9], [0.4, 0.1], [0.05, 0.02], { shake: 1 }),
   one(T0(21), 0.42, [2.8, 1.8], [-0.35, 0.05], { wipe: 1 }),
   // Bu Sari datang
-  C(T0(22), [-0.3, 1.0, 0], [7.6, 6.8], [0.45, -0.1], [0.7, 0.3], { fg: 1 }),
+  C(T0(22), [0, 1.0, 0], [8.4, 7.6], [0.45, -0.1], [0.7, 0.3], { fg: 1 }),
   one(T0(23), -0.84, [2.7, 1.95], [0.55, 0.15], { shake: 2 }),
   ins(T0(24), 'otp1', -0.84),
   ins(T0(25) + 0.7, 'otp2', -0.84, [-0.2, 0.1]),
@@ -377,14 +377,13 @@ function cam(t) {
   const c = CUT = CUTS[i], end = i < CUTS.length - 1 ? CUTS[i + 1].t : DUR, u = clamp((t - c.t) / (c.dur || Math.max(0.5, end - c.t)));
   const k = c.dur ? ease(u) : lerp(u, ease(u), 0.2);
   const punch = i ? 1 + 0.16 * (1 - ease((t - c.t) / 0.22)) : 1;
-  const d = lerp(c.d[0], c.d[1], k) * punch, a = lerp(c.a[0], c.a[1], k), h = lerp(c.h[0], c.h[1], k);
+  const d = lerp(c.d[0], c.d[1], k) * punch, a = (c.a[0] + c.a[1]) * 0.2, h = lerp(c.h[0], c.h[1], k);
   const q = new THREE.Vector3(...c.q), p = new THREE.Vector3(q.x + Math.sin(a) * d, q.y + h, q.z + Math.cos(a) * d);
-  const sh = c.shake ? c.shake * 0.035 * Math.max(0, 1 - (t - c.t) / 0.45) : 0, n = Math.min(d, 5) * 0.009;
-  p.x += Math.sin(t * 2.9) * n + Math.sin(t * 6.3) * n * 0.35 + Math.sin(t * 71) * sh; p.y += Math.sin(t * 3.7 + 1) * n * 0.8 + Math.sin(t * 57) * sh;
-  q.x += Math.sin(t * 2.1 + 2) * n * 0.5; q.y += Math.sin(t * 3.0) * n * 0.4;
-  camera.position.copy(p); camera.lookAt(q); camera.rotateZ(Math.sin(t * 1.6 + i) * 0.012); camera.fov = c.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  const sh = c.shake ? c.shake * 0.035 * Math.max(0, 1 - (t - c.t) / 0.45) : 0;
+  p.y += Math.sin(t * 57) * sh;
+  camera.position.copy(p); camera.lookAt(q); camera.fov = c.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   fg.visible = !!c.fg;
-  if (c.fg) { const f = 0.85, hh = f * Math.tan(c.fov * PI / 360), hw = hh * WW / HH; fg.position.set(c.fg * hw * (1.15 - 0.3 * Math.sin(u * PI)), -hh * (0.75 - u * 0.25), -f).applyMatrix4(camera.matrixWorld); fg.rotation.set(Math.sin(t * 2) * 0.08, t * 0.25, Math.sin(t * 2.6) * 0.1); }
+  if (c.fg) { const f = 0.85, hh = f * Math.tan(c.fov * PI / 360), hw = hh * WW / HH; fg.position.set(c.fg * hw * 1.0, -hh * 0.7, -f).applyMatrix4(camera.matrixWorld); fg.rotation.set(Math.sin(t * 2) * 0.04, 0.6, Math.sin(t * 2.6) * 0.05); }
   return { c, focus: p.distanceTo(q), ap: c.ap };
 }
 
@@ -415,7 +414,7 @@ function shot(t) {
   stool.visible = t >= T0(33) && t < T0(34);
   for (const [g, ph] of sway) g.rotation.z = Math.sin(t * 2.6 + ph) * 0.05;
   big.visible = !!info.c.ins; let ap = info.ap;
-  if (info.c.ins) { const pop = back((t - info.c.t) / 0.24); big.material.map = screens[info.c.ins]; big.position.set(info.c.q[0] + Math.sin(t * 2.7) * 0.01, 1.09 - (1 - pop) * 0.25 + Math.sin(t * 3.9) * 0.008, 0.75); big.scale.setScalar(0.6 + 0.4 * pop); big.rotation.set(0, Math.sin(t * 2.4) * 0.14, Math.sin(t * 3.1) * 0.03); ap = 1.4; }
+  if (info.c.ins) { const pop = back((t - info.c.t) / 0.24); big.material.map = screens[info.c.ins]; big.position.set(info.c.q[0], 1.09 - (1 - pop) * 0.25 + Math.sin(t * 3.9) * 0.008, 0.75); big.scale.setScalar(0.6 + 0.4 * pop); big.rotation.set(0, (info.c.a[0] + info.c.a[1]) * 0.2, 0); ap = 1.4; }
   post.uniforms.focus.value = info.focus; post.uniforms.ap.value = ap;
   renderer.setRenderTarget(rt); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.render(pScene, pCam);
 }
