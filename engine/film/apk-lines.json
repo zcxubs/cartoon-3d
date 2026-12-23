@@ -1,0 +1,1369 @@
+{
+"duration": 92.548,
+"lines": [
+{
+"who": "N",
+"text": "Jempol Pak Darto tinggal sedikit lagi menekan tombol instal,",
+"t0": 0.0,
+"t1": 2.722,
+"words": [
+[
+"Jempol",
+0.0
+],
+[
+"Pak",
+0.272
+],
+[
+"Darto",
+0.408
+],
+[
+"tinggal",
+0.68
+],
+[
+"sedikit",
+0.953
+],
+[
+"lagi",
+1.361
+],
+[
+"menekan",
+1.633
+],
+[
+"tombol",
+2.041
+],
+[
+"instal,",
+2.313
+]
+]
+},
+{
+"who": "N",
+"text": "ketika Raka merebut HP-nya.",
+"t0": 2.896,
+"t1": 4.391,
+"words": [
+[
+"ketika",
+2.896
+],
+[
+"Raka",
+3.344
+],
+[
+"merebut",
+3.643
+],
+[
+"HP-nya.",
+4.092
+]
+]
+},
+{
+"who": "R",
+"text": "Jangan dipencet, Pak!",
+"t0": 4.565,
+"t1": 5.609,
+"words": [
+[
+"Jangan",
+4.565
+],
+[
+"dipencet,",
+4.826
+],
+[
+"Pak!",
+5.348
+]
+]
+},
+{
+"who": "N",
+"text": "Pak Darto melotot.",
+"t0": 5.783,
+"t1": 6.548,
+"words": [
+[
+"Pak",
+5.783
+],
+[
+"Darto",
+5.892
+],
+[
+"melotot.",
+6.111
+]
+]
+},
+{
+"who": "D",
+"text": "Balikin! Saya mau lihat menu prasmanannya!",
+"t0": 6.722,
+"t1": 8.696,
+"words": [
+[
+"Balikin!",
+6.722
+],
+[
+"Saya",
+7.186
+],
+[
+"mau",
+7.418
+],
+[
+"lihat",
+7.651
+],
+[
+"menu",
+7.883
+],
+[
+"prasmanannya!",
+8.115
+]
+]
+},
+{
+"who": "N",
+"text": "Lima menit sebelumnya, ada nomor asing mengirim pesan.",
+"t0": 8.87,
+"t1": 11.348,
+"words": [
+[
+"Lima",
+8.87
+],
+[
+"menit",
+9.106
+],
+[
+"sebelumnya,",
+9.342
+],
+[
+"ada",
+9.932
+],
+[
+"nomor",
+10.168
+],
+[
+"asing",
+10.404
+],
+[
+"mengirim",
+10.64
+],
+[
+"pesan.",
+10.994
+]
+]
+},
+{
+"who": "N",
+"text": "Undangan pernikahan, mohon kehadirannya.",
+"t0": 11.522,
+"t1": 13.574,
+"words": [
+[
+"Undangan",
+11.522
+],
+[
+"pernikahan,",
+11.907
+],
+[
+"mohon",
+12.548
+],
+[
+"kehadirannya.",
+12.804
+]
+]
+},
+{
+"who": "N",
+"text": "Di bawahnya ada satu file.",
+"t0": 13.748,
+"t1": 15.339,
+"words": [
+[
+"Di",
+13.748
+],
+[
+"bawahnya",
+13.892
+],
+[
+"ada",
+14.326
+],
+[
+"satu",
+14.616
+],
+[
+"file.",
+14.905
+]
+]
+},
+{
+"who": "N",
+"text": "Pak Darto langsung semangat,",
+"t0": 15.513,
+"t1": 16.765,
+"words": [
+[
+"Pak",
+15.513
+],
+[
+"Darto",
+15.652
+],
+[
+"langsung",
+15.93
+],
+[
+"semangat,",
+16.209
+]
+]
+},
+{
+"who": "N",
+"text": "karena baginya undangan artinya makan gratis.",
+"t0": 16.939,
+"t1": 19.661,
+"words": [
+[
+"karena",
+16.939
+],
+[
+"baginya",
+17.419
+],
+[
+"undangan",
+17.9
+],
+[
+"artinya",
+18.38
+],
+[
+"makan",
+18.86
+],
+[
+"gratis.",
+19.181
+]
+]
+},
+{
+"who": "N",
+"text": "Tapi Raka melihat ujung nama file itu.",
+"t0": 19.835,
+"t1": 22.461,
+"words": [
+[
+"Tapi",
+19.835
+],
+[
+"Raka",
+20.163
+],
+[
+"melihat",
+20.491
+],
+[
+"ujung",
+20.984
+],
+[
+"nama",
+21.312
+],
+[
+"file",
+21.64
+],
+[
+"itu.",
+21.968
+]
+]
+},
+{
+"who": "N",
+"text": "Titik apk.",
+"t0": 22.635,
+"t1": 23.235,
+"words": [
+[
+"Titik",
+22.635
+],
+[
+"apk.",
+22.935
+]
+]
+},
+{
+"who": "R",
+"text": "Pak, ini bukan undangan. Ini aplikasi.",
+"t0": 23.409,
+"t1": 25.696,
+"words": [
+[
+"Pak,",
+23.409
+],
+[
+"ini",
+23.678
+],
+[
+"bukan",
+23.947
+],
+[
+"undangan.",
+24.216
+],
+[
+"Ini",
+24.754
+],
+[
+"aplikasi.",
+25.023
+]
+]
+},
+{
+"who": "N",
+"text": "Kalau sampai terpasang, penipu bisa mengintip SMS,",
+"t0": 25.87,
+"t1": 28.557,
+"words": [
+[
+"Kalau",
+25.87
+],
+[
+"sampai",
+26.273
+],
+[
+"terpasang,",
+26.676
+],
+[
+"penipu",
+27.213
+],
+[
+"bisa",
+27.616
+],
+[
+"mengintip",
+27.885
+],
+[
+"SMS,",
+28.288
+]
+]
+},
+{
+"who": "N",
+"text": "mencuri kode rahasia, lalu menguras rekening.",
+"t0": 28.722,
+"t1": 31.026,
+"words": [
+[
+"mencuri",
+28.722
+],
+[
+"kode",
+29.086
+],
+[
+"rahasia,",
+29.328
+],
+[
+"lalu",
+29.935
+],
+[
+"menguras",
+30.177
+],
+[
+"rekening.",
+30.541
+]
+]
+},
+{
+"who": "N",
+"text": "Pak Darto tidak percaya.",
+"t0": 31.2,
+"t1": 32.374,
+"words": [
+[
+"Pak",
+31.2
+],
+[
+"Darto",
+31.33
+],
+[
+"tidak",
+31.591
+],
+[
+"percaya.",
+31.852
+]
+]
+},
+{
+"who": "D",
+"text": "Ngawur! Ini dari Jono, teman SD saya!",
+"t0": 32.548,
+"t1": 35.13,
+"words": [
+[
+"Ngawur!",
+32.548
+],
+[
+"Ini",
+33.004
+],
+[
+"dari",
+33.307
+],
+[
+"Jono,",
+33.611
+],
+[
+"teman",
+34.067
+],
+[
+"SD",
+34.371
+],
+[
+"saya!",
+34.675
+]
+]
+},
+{
+"who": "N",
+"text": "Raka menyuruhnya menelepon nomor Jono yang lama.",
+"t0": 35.304,
+"t1": 37.27,
+"words": [
+[
+"Raka",
+35.304
+],
+[
+"menyuruhnya",
+35.523
+],
+[
+"menelepon",
+35.959
+],
+[
+"nomor",
+36.396
+],
+[
+"Jono",
+36.614
+],
+[
+"yang",
+36.833
+],
+[
+"lama.",
+36.942
+]
+]
+},
+{
+"who": "N",
+"text": "Jono mengangkat.",
+"t0": 37.443,
+"t1": 38.052,
+"words": [
+[
+"Jono",
+37.443
+],
+[
+"mengangkat.",
+37.646
+]
+]
+},
+{
+"who": "J",
+"text": "Nikah? To, saya nikah dua puluh tahun lalu.",
+"t0": 38.226,
+"t1": 40.713,
+"words": [
+[
+"Nikah?",
+38.226
+],
+[
+"To,",
+38.641
+],
+[
+"saya",
+38.917
+],
+[
+"nikah",
+39.193
+],
+[
+"dua",
+39.47
+],
+[
+"puluh",
+39.746
+],
+[
+"tahun",
+40.022
+],
+[
+"lalu.",
+40.299
+]
+]
+},
+{
+"who": "J",
+"text": "Kamu datang, makan tiga piring!",
+"t0": 40.887,
+"t1": 42.374,
+"words": [
+[
+"Kamu",
+40.887
+],
+[
+"datang,",
+41.135
+],
+[
+"makan",
+41.507
+],
+[
+"tiga",
+41.754
+],
+[
+"piring!",
+42.002
+]
+]
+},
+{
+"who": "N",
+"text": "Pak Darto terdiam.",
+"t0": 42.548,
+"t1": 43.522,
+"words": [
+[
+"Pak",
+42.548
+],
+[
+"Darto",
+42.687
+],
+[
+"terdiam.",
+42.965
+]
+]
+},
+{
+"who": "N",
+"text": "Belum sempat malu, Bu Sari berlari dari warung sambil pucat.",
+"t0": 43.696,
+"t1": 46.652,
+"words": [
+[
+"Belum",
+43.696
+],
+[
+"sempat",
+43.964
+],
+[
+"malu,",
+44.233
+],
+[
+"Bu",
+44.636
+],
+[
+"Sari",
+44.771
+],
+[
+"berlari",
+45.04
+],
+[
+"dari",
+45.443
+],
+[
+"warung",
+45.711
+],
+[
+"sambil",
+45.98
+],
+[
+"pucat.",
+46.249
+]
+]
+},
+{
+"who": "B",
+"text": "Raka! Undangan tadi sudah Ibu pasang!",
+"t0": 46.826,
+"t1": 48.896,
+"words": [
+[
+"Raka!",
+46.826
+],
+[
+"Undangan",
+47.24
+],
+[
+"tadi",
+47.654
+],
+[
+"sudah",
+47.93
+],
+[
+"Ibu",
+48.206
+],
+[
+"pasang!",
+48.482
+]
+]
+},
+{
+"who": "N",
+"text": "HP Bu Sari bergetar.",
+"t0": 49.07,
+"t1": 50.27,
+"words": [
+[
+"HP",
+49.07
+],
+[
+"Bu",
+49.336
+],
+[
+"Sari",
+49.47
+],
+[
+"bergetar.",
+49.736
+]
+]
+},
+{
+"who": "N",
+"text": "Satu kode masuk. Lalu dua. Lalu tiga.",
+"t0": 50.443,
+"t1": 52.757,
+"words": [
+[
+"Satu",
+50.443
+],
+[
+"kode",
+50.716
+],
+[
+"masuk.",
+50.988
+],
+[
+"Lalu",
+51.396
+],
+[
+"dua.",
+51.668
+],
+[
+"Lalu",
+52.076
+],
+[
+"tiga.",
+52.348
+]
+]
+},
+{
+"who": "N",
+"text": "Seseorang sedang membobol rekeningnya sekarang juga.",
+"t0": 52.93,
+"t1": 55.365,
+"words": [
+[
+"Seseorang",
+52.93
+],
+[
+"sedang",
+53.443
+],
+[
+"membobol",
+53.699
+],
+[
+"rekeningnya",
+54.084
+],
+[
+"sekarang",
+54.596
+],
+[
+"juga.",
+54.981
+]
+]
+},
+{
+"who": "R",
+"text": "Mode pesawat, Bu! Cepat!",
+"t0": 55.539,
+"t1": 56.913,
+"words": [
+[
+"Mode",
+55.539
+],
+[
+"pesawat,",
+55.789
+],
+[
+"Bu!",
+56.289
+],
+[
+"Cepat!",
+56.538
+]
+]
+},
+{
+"who": "N",
+"text": "Klik! Internetnya putus.",
+"t0": 57.087,
+"t1": 58.417,
+"words": [
+[
+"Klik!",
+57.087
+],
+[
+"Internetnya",
+57.383
+],
+[
+"putus.",
+57.974
+]
+]
+},
+{
+"who": "N",
+"text": "Raka langsung meminjam HP Pak Darto, menelepon bank,",
+"t0": 58.591,
+"t1": 61.174,
+"words": [
+[
+"Raka",
+58.591
+],
+[
+"langsung",
+58.863
+],
+[
+"meminjam",
+59.135
+],
+[
+"HP",
+59.543
+],
+[
+"Pak",
+59.815
+],
+[
+"Darto,",
+59.951
+],
+[
+"menelepon",
+60.358
+],
+[
+"bank,",
+60.902
+]
+]
+},
+{
+"who": "N",
+"text": "dan meminta rekening Bu Sari diblokir.",
+"t0": 61.322,
+"t1": 63.061,
+"words": [
+[
+"dan",
+61.322
+],
+[
+"meminta",
+61.446
+],
+[
+"rekening",
+61.819
+],
+[
+"Bu",
+62.191
+],
+[
+"Sari",
+62.316
+],
+[
+"diblokir.",
+62.564
+]
+]
+},
+{
+"who": "N",
+"text": "Hening. Semua menahan napas.",
+"t0": 63.235,
+"t1": 64.965,
+"words": [
+[
+"Hening.",
+63.235
+],
+[
+"Semua",
+63.667
+],
+[
+"menahan",
+64.1
+],
+[
+"napas.",
+64.533
+]
+]
+},
+{
+"who": "N",
+"text": "Lalu petugas bank bilang, uangnya masih utuh.",
+"t0": 65.139,
+"t1": 67.374,
+"words": [
+[
+"Lalu",
+65.139
+],
+[
+"petugas",
+65.402
+],
+[
+"bank",
+65.796
+],
+[
+"bilang,",
+65.928
+],
+[
+"uangnya",
+66.322
+],
+[
+"masih",
+66.717
+],
+[
+"utuh.",
+66.98
+]
+]
+},
+{
+"who": "N",
+"text": "Bu Sari langsung lemas di kursi.",
+"t0": 67.548,
+"t1": 68.991,
+"words": [
+[
+"Bu",
+67.548
+],
+[
+"Sari",
+67.679
+],
+[
+"langsung",
+67.942
+],
+[
+"lemas",
+68.204
+],
+[
+"di",
+68.466
+],
+[
+"kursi.",
+68.598
+]
+]
+},
+{
+"who": "N",
+"text": "Tiba-tiba HP Pak Darto berbunyi.",
+"t0": 69.165,
+"t1": 71.0,
+"words": [
+[
+"Tiba-tiba",
+69.165
+],
+[
+"HP",
+69.73
+],
+[
+"Pak",
+70.012
+],
+[
+"Darto",
+70.153
+],
+[
+"berbunyi.",
+70.435
+]
+]
+},
+{
+"who": "N",
+"text": "Si nomor asing menelepon.",
+"t0": 71.174,
+"t1": 72.27,
+"words": [
+[
+"Si",
+71.174
+],
+[
+"nomor",
+71.283
+],
+[
+"asing",
+71.503
+],
+[
+"menelepon.",
+71.722
+]
+]
+},
+{
+"who": "P",
+"text": "Halo, Pak, undangannya sudah dibuka belum?",
+"t0": 72.443,
+"t1": 74.13,
+"words": [
+[
+"Halo,",
+72.443
+],
+[
+"Pak,",
+72.741
+],
+[
+"undangannya",
+72.94
+],
+[
+"sudah",
+73.337
+],
+[
+"dibuka",
+73.535
+],
+[
+"belum?",
+73.833
+]
+]
+},
+{
+"who": "N",
+"text": "Pak Darto tersenyum lebar.",
+"t0": 74.304,
+"t1": 75.652,
+"words": [
+[
+"Pak",
+74.304
+],
+[
+"Darto",
+74.454
+],
+[
+"tersenyum",
+74.754
+],
+[
+"lebar.",
+75.203
+]
+]
+},
+{
+"who": "D",
+"text": "Sudah, Mas. Saya pasti datang.",
+"t0": 75.826,
+"t1": 77.383,
+"words": [
+[
+"Sudah,",
+75.826
+],
+[
+"Mas.",
+76.215
+],
+[
+"Saya",
+76.475
+],
+[
+"pasti",
+76.734
+],
+[
+"datang.",
+76.993
+]
+]
+},
+{
+"who": "D",
+"text": "Resepsinya di kantor polisi, kan?",
+"t0": 77.383,
+"t1": 79.217,
+"words": [
+[
+"Resepsinya",
+77.383
+],
+[
+"di",
+77.947
+],
+[
+"kantor",
+78.088
+],
+[
+"polisi,",
+78.371
+],
+[
+"kan?",
+78.935
+]
+]
+},
+{
+"who": "N",
+"text": "Tut. Teleponnya langsung mati.",
+"t0": 79.391,
+"t1": 80.852,
+"words": [
+[
+"Tut.",
+79.391
+],
+[
+"Teleponnya",
+79.657
+],
+[
+"langsung",
+80.188
+],
+[
+"mati.",
+80.454
+]
+]
+},
+{
+"who": "N",
+"text": "Jadi ingat, undangan itu cukup dibaca,",
+"t0": 81.026,
+"t1": 83.13,
+"words": [
+[
+"Jadi",
+81.026
+],
+[
+"ingat,",
+81.289
+],
+[
+"undangan",
+81.684
+],
+[
+"itu",
+82.078
+],
+[
+"cukup",
+82.341
+],
+[
+"dibaca,",
+82.604
+]
+]
+},
+{
+"who": "N",
+"text": "tidak perlu diinstal.",
+"t0": 83.304,
+"t1": 84.278,
+"words": [
+[
+"tidak",
+83.304
+],
+[
+"perlu",
+83.548
+],
+[
+"diinstal.",
+83.791
+]
+]
+},
+{
+"who": "N",
+"text": "Kalau ada file berakhiran apk dari chat, jangan dipencet.",
+"t0": 84.452,
+"t1": 87.348,
+"words": [
+[
+"Kalau",
+84.452
+],
+[
+"ada",
+84.847
+],
+[
+"file",
+85.11
+],
+[
+"berakhiran",
+85.374
+],
+[
+"apk",
+85.9
+],
+[
+"dari",
+86.032
+],
+[
+"chat,",
+86.295
+],
+[
+"jangan",
+86.558
+],
+[
+"dipencet.",
+86.821
+]
+]
+},
+{
+"who": "N",
+"text": "Dan kalau sudah terlanjur,",
+"t0": 87.522,
+"t1": 88.687,
+"words": [
+[
+"Dan",
+87.522
+],
+[
+"kalau",
+87.638
+],
+[
+"sudah",
+87.988
+],
+[
+"terlanjur,",
+88.221
+]
+]
+},
+{
+"who": "N",
+"text": "matikan internet, lalu segera hubungi bank kamu.",
+"t0": 88.826,
+"t1": 91.349,
+"words": [
+[
+"matikan",
+88.826
+],
+[
+"internet,",
+89.224
+],
+[
+"lalu",
+89.755
+],
+[
+"segera",
+90.021
+],
+[
+"hubungi",
+90.419
+],
+[
+"bank",
+90.817
+],
+[
+"kamu.",
+90.95
+]
+]
+}
+]
+}
