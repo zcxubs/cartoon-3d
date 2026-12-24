@@ -1,0 +1,10 @@
+WAKTU lebar: 24.0 detik
+WAKTU sedang: 21.7 detik
+WAKTU dekat: 20.3 detik
+kayu_col.jpg
+kayu_nor.jpg
+kayu_rgh.jpg
+langit.hdr
+tanah_col.jpg
+tanah_nor.jpg
+tanah_rgh.jpg
