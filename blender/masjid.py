@@ -3,7 +3,7 @@
 import bpy, bmesh, math, os, sys, random, time, argparse
 from mathutils import Vector, Matrix, noise
 ap = argparse.ArgumentParser(); ap.add_argument('--chars', required=True); ap.add_argument('--assets', default=''); ap.add_argument('--out', required=True)
-ap.add_argument('--res', type=int, default=720); ap.add_argument('--samples', type=int, default=64); ap.add_argument('--views', default='lebar,sedang,dekat')
+ap.add_argument('--res', type=int, default=720); ap.add_argument('--samples', type=int, default=64); ap.add_argument('--views', default='lebar,sedang,dekat'); ap.add_argument('--bounces', type=int, default=6)
 A = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
 random.seed(7); R = random.uniform
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -86,9 +86,9 @@ def arch(w, h, depth, m, x, y, z):
     return obj(from_bm(bm), m, P(x, y, z))
 
 # ---------- material ----------
-dirt = mat('tanah', '#b98b63', 0.95, 0.025, 9, 0.28, tex='tanah', tex_scale=0.55, tint='#ffe2c4')
+dirt = mat('tanah', '#b98b63', 0.95, 0.025, 9, 0.28, tex='tanah', tex_scale=0.55, tint='#f4eee6')
 grassm = mat('rumput', '#5f9a3c', 0.9, 0.02, 5, 0.3)
-wall = mat('tembok', '#f3e8cb', 0.85, 0.004, 26, 0.07, tex='tembok', tex_scale=0.7, tint='#fff2d6')
+wall = mat('tembok', '#f3e8cb', 0.85, 0.004, 26, 0.07)
 green = mat('hijau', '#2f9671', 0.7, 0.004, 24, 0.12)
 wood = mat('kayu', '#96562c', 0.55, 0.006, 40, 0.3, tex='kayu', tex_scale=1.2)
 wood2 = mat('kayu2', '#6d3c1e', 0.55, 0.004, 40, 0.25)
@@ -322,10 +322,10 @@ so.rotation_euler = P(-0.55, 0.75, 0.6).normalized().to_track_quat('Z', 'Y').to_
 cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); S.collection.objects.link(co); S.camera = co
 cam.sensor_fit = 'VERTICAL'; cam.sensor_height = 36; cam.lens = 18 / math.tan(math.radians(34 / 2))
 S.render.engine = 'CYCLES'; C = S.cycles; C.device = 'CPU'; C.samples = A.samples; C.use_adaptive_sampling = True; C.adaptive_threshold = 0.03
-C.use_denoising = True; C.max_bounces = 6; C.diffuse_bounces = 3; C.transparent_max_bounces = 8
+C.use_denoising = True; C.max_bounces = A.bounces; C.diffuse_bounces = min(3, A.bounces); C.transparent_max_bounces = 8
 S.render.resolution_x = A.res; S.render.resolution_y = A.res * 16 // 9; S.render.use_persistent_data = True
 S.render.image_settings.file_format = 'JPEG'; S.render.image_settings.quality = 93
-S.view_settings.view_transform = 'Standard'; S.view_settings.exposure = -0.1
+S.view_settings.view_transform = 'Standard'; S.view_settings.exposure = 0.12
 # [target, jarak, sudut, tinggi]
 VIEWS = {'lebar': ((0, 2.1, -1.8), 14.5, -0.3, 2.2), 'sedang': ((-0.2, 1.0, 0), 4.6, 0.14, 0.35), 'dekat': ((-0.35, 1.22, 0.1), 2.45, -0.12, 0.08)}
 os.makedirs(A.out, exist_ok=True)

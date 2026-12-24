@@ -12,5 +12,5 @@ Render di GitHub: workflow **Render Blender (tes)**. Hasilnya di artifact `blend
 
 ```
 node blender/chars.cjs out/chars
-python blender/masjid.py --chars out/chars --assets blender/assets --out out --res 720 --samples 64
+python blender/masjid.py --chars out/chars --assets blender/assets --out out --res 720 --samples 8 --bounces 2
 ```

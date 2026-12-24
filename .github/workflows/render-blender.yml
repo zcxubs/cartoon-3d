@@ -37,7 +37,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p out/blender
-          python blender/masjid.py --chars out/chars --assets blender/assets --out out/blender --res 720 --samples 64 | tee out/blender/log.txt
+          python blender/masjid.py --chars out/chars --assets blender/assets --out out/blender --res 720 --samples 8 --bounces 2 | tee out/blender/log.txt
           grep WAKTU out/blender/log.txt > out/blender/waktu.txt
           ls blender/assets >> out/blender/waktu.txt
       - uses: actions/upload-artifact@v4
