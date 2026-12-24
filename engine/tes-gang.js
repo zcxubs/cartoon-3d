@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { drawChar, CW, CH, OY, FOOT, RAKA, SARI, REST } from './schar2.js';
+import { drawChar, CW, CH, OY, FOOT, RAKA, SARI, REST, lerpArm } from './schar2.js';
 
 const Q = new URLSearchParams(location.search), WW = +(Q.get('w') || 1440), HH = +(Q.get('h') || 2560);
 const PI = Math.PI;
@@ -196,37 +196,60 @@ const slide = (t, keys) => { let v = keys[0][1]; for (const [k, x, d] of keys.sl
 const talk = (t, spans, rest) => spans.some(([a, b]) => t >= a && t < b) ? (Math.floor(t * FPS / 4) % 2 ? 'flat' : 'o') : rest;
 const blink = (t, list) => list.some(b => t >= b && t < b + 0.1) ? 1 : 0;
 const raka = actor(), sari = actor();
-const poseRaka = t => ({
-  turn: at(t, [[0, 0], [1.3, 0.8], [4.9, 0.25], [7.0, -0.7], [8.3, 0.75]]),
-  eyes: at(t, [[0, 'dot'], [3.4, 'wide'], [5.6, 'dot'], [8.3, 'wide'], [9.3, 'happy']]),
-  mouth: talk(t, [[5.8, 6.9]], at(t, [[0, 'smile'], [1.3, 'flat'], [3.4, 'o'], [5.0, 'flat'], [6.9, 'smile'], [8.3, 'o'], [9.3, 'grin']])),
-  brow: at(t, [[0, 0], [3.4, 1], [5.6, 0], [8.3, 0.9], [9.3, 0.2]]),
-  armL: REST, armR: at(t, [[0, REST], [3.4, hand], [5.0, REST], [5.8, chest], [7.0, point], [8.3, REST]]),
-  blink: blink(t, [0.7, 2.6, 6.3]), shoeL: '#2f7fd8', shoeR: '#2f7fd8' });
-const poseSari = t => ({
-  turn: at(t, [[0, -0.2], [1.6, -0.75], [4.0, 0], [4.9, -0.45], [7.4, 0.6], [8.6, -0.7]]),
-  eyes: at(t, [[0, 'dot'], [4.0, 'wide'], [4.9, 'dot'], [7.4, 'wide'], [8.9, 'happy']]),
-  mouth: talk(t, [[1.9, 3.3], [4.9, 5.7], [7.6, 8.4]], at(t, [[0, 'smile'], [1.6, 'flat'], [4.0, 'o'], [5.7, 'smile'], [8.9, 'grin']])),
-  brow: at(t, [[0, 0], [1.9, 0.4], [4.0, 1], [4.9, -0.3], [7.4, 0.8], [8.9, 0.3]]),
-  armL: at(t, [[0, REST], [1.9, chest], [3.4, REST], [7.4, point], [8.6, REST]]), armR: at(t, [[0, REST], [4.0, hand], [5.7, REST]]),
-  blink: blink(t, [1.0, 3.0, 6.0]), shoeL: '#e0483c', shoeR: '#e0483c' });
+// pindah cepat dengan sedikit kelewatan lalu balik (bukan ganti posisi pelan-pelan)
+const back = u => 1 + 2.4 * Math.pow(u - 1, 3) + 1.4 * Math.pow(u - 1, 2);
+const snap = (t, keys, d = 0.22, mixF = lerp) => { let v = keys[0][1]; for (let i = 1; i < keys.length; i++) { const [k, x] = keys[i]; if (t < k) break; v = mixF(v, x, back(Math.min(1, (t - k) / d))); } return v; };
+const hop = (t, list) => list.reduce((y, k) => y + (t > k && t < k + 0.34 ? Math.sin((t - k) / 0.34 * PI) * 0.085 : 0), 0);
+const speaking = (t, spans) => spans.some(([a, b]) => t >= a && t < b);
+const q = v => Math.round(v * 250) / 250;
+const low = { e: [262, 860], h: [305, 960] }, wave = { e: [330, 760], h: [345, 560] }, open = { e: [330, 840], h: [455, 835] }, hip = { e: [300, 870], h: [150, 960] };
+const TALK_R = [[5.7, 7.1]], TALK_S = [[1.7, 3.2], [4.7, 5.6], [7.5, 8.6]];
 
-// kamera: tidak pernah diam, selalu maju pelan (tanpa goyang kiri-kanan). [mulai, selesai, fov, dari, ke, lihat, fokus]
+const poseRaka = t => ({
+  turn: at(t, [[0, 0], [1.25, 0.8], [4.9, 0.25], [6.9, -0.7], [8.3, 0.75]]),
+  tilt: q(snap(t, [[0, 0.02], [0.55, -0.09], [1.25, 0.1], [2.1, -0.06], [2.5, 0.08], [3.35, -0.13], [4.3, 0.05], [5.7, 0.11], [6.15, -0.08], [6.6, 0.09], [7.1, -0.11], [7.8, 0.06], [8.35, -0.14], [9.3, 0.1]])),
+  eyes: at(t, [[0, 'dot'], [3.35, 'wide'], [5.6, 'dot'], [8.35, 'wide'], [9.3, 'happy']]),
+  mouth: talk(t, TALK_R, at(t, [[0, 'smile'], [1.25, 'flat'], [3.35, 'o'], [5.0, 'flat'], [7.1, 'smile'], [8.35, 'o'], [9.3, 'grin']])),
+  brow: at(t, [[0, 0], [3.35, 1], [5.6, 0], [8.35, 0.9], [9.3, 0.2]]),
+  armL: snap(t, [[0, REST], [1.25, low], [2.5, REST], [3.35, open], [4.4, REST], [6.15, hip], [7.1, REST], [8.35, wave], [9.3, open]], 0.2, lerpArm),
+  armR: snap(t, [[0, REST], [0.55, wave], [1.0, open], [1.25, REST], [2.1, chest], [2.5, low], [3.35, hand], [5.0, REST], [5.7, chest], [6.15, open], [6.6, point], [7.8, hip], [8.35, hand], [9.3, wave]], 0.2, lerpArm),
+  walk: t * 15, walkAmt: t > 2.5 && t < 3.3 ? 0.7 : 0,
+  blink: blink(t, [0.8, 2.8, 4.6, 6.4]), shoeL: '#2f7fd8', shoeR: '#2f7fd8' });
+const poseSari = t => ({
+  turn: at(t, [[0, -0.2], [1.5, -0.75], [4.0, 0], [4.7, -0.45], [7.4, 0.6], [8.6, -0.7]]),
+  tilt: q(snap(t, [[0, -0.03], [0.4, 0.09], [1.0, -0.07], [1.7, -0.13], [2.15, 0.05], [2.6, -0.11], [3.1, 0.08], [4.0, 0.14], [4.7, -0.1], [5.2, 0.07], [6.3, -0.08], [7.4, 0.12], [7.9, -0.04], [8.3, 0.1], [8.9, -0.12], [9.5, 0.07]])),
+  eyes: at(t, [[0, 'dot'], [4.0, 'wide'], [4.7, 'dot'], [7.4, 'wide'], [8.9, 'happy']]),
+  mouth: talk(t, TALK_S, at(t, [[0, 'smile'], [1.5, 'flat'], [4.0, 'o'], [5.6, 'smile'], [8.9, 'grin']])),
+  brow: at(t, [[0, 0], [1.7, 0.4], [4.0, 1], [4.7, -0.3], [7.4, 0.8], [8.9, 0.3]]),
+  armL: snap(t, [[0, REST], [0.4, hip], [1.7, chest], [2.15, open], [2.6, point], [3.2, REST], [4.7, chest], [5.2, hip], [6.3, REST], [7.4, point], [8.3, open], [8.9, REST]], 0.2, lerpArm),
+  armR: snap(t, [[0, REST], [1.0, low], [1.7, open], [2.6, hip], [3.2, REST], [4.0, hand], [4.7, open], [5.6, REST], [7.9, hand], [8.9, wave], [9.5, open]], 0.2, lerpArm),
+  blink: blink(t, [1.2, 3.4, 6.0, 7.0]), shoeL: '#e0483c', shoeR: '#e0483c' });
+
+// kamera: geser jelas dan terus jalan, satu arah per shot. [mulai, selesai, fov, dari, ke, lihat dari, lihat ke, fokus]
 const SHOTS = [
-  [0, 4.0, 53.5, [1.65, 1.62, 3.9], [1.45, 1.55, 3.35], [-0.42, 1.3, -0.7], 4.3],
-  [4.0, 5.7, 30, [1.05, 1.42, 3.1], [0.95, 1.4, 2.8], [0.12, 1.08, 0.08], 3.2],
-  [5.7, 7.0, 30, [0.75, 1.4, 3.35], [0.6, 1.38, 3.05], [-0.66, 1.05, 0.45], 3.0],
-  [7.0, 10, 53.5, [1.3, 1.5, 3.55], [1.7, 1.66, 4.05], [-0.42, 1.3, -0.7], 4.2],
+  [0, 3.6, 53.5, [2.05, 1.85, 4.7], [1.2, 1.42, 3.0], [-0.5, 1.35, -0.7], [-0.34, 1.22, -0.5], 4.2],
+  [3.6, 5.6, 28, [1.3, 1.25, 3.15], [0.7, 1.48, 2.6], [0.08, 1.02, 0.08], [0.08, 1.12, 0.08], 3.1],
+  [5.6, 7.2, 30, [0.4, 1.18, 3.55], [1.15, 1.52, 2.95], [-0.62, 1.02, 0.45], [-0.62, 1.1, 0.45], 3.0],
+  [7.2, 10, 53.5, [1.0, 1.3, 2.95], [1.95, 1.85, 4.6], [-0.34, 1.2, -0.5], [-0.5, 1.36, -0.7], 4.2],
 ];
 let focusU = null;
-const pose = t => {
-  const [a, b, fov, p0, p1, look, foc] = SHOTS.find(s => t < s[1]) || SHOTS[SHOTS.length - 1], u = (t - a) / (b - a);
-  camera.fov = fov; camera.updateProjectionMatrix(); camera.position.set(...p0.map((v, i) => lerp(v, p1[i], u))); camera.lookAt(...look); camera.updateMatrixWorld();
-  focusU.value = foc;
-  raka.m.position.set(slide(t, [[0, -0.67], [2.6, -0.54, 0.9], [7.0, -0.7, 0.8]]), 0.01, slide(t, [[0, 0.5], [2.6, 0.42, 0.9]]));
-  sari.m.position.set(slide(t, [[0, -0.04], [2.8, 0.06, 0.9], [8.6, -0.08, 0.7]]), 0.01, 0.08);
+const CUTS = [3.6, 5.6, 7.2], WHIP = 0.14;
+const shotOf = t => { let i = 0; while (i < SHOTS.length - 1 && t >= SHOTS[i][1]) i++; return i; };
+const pose = (t, shot = shotOf(t)) => {
+  const [a, b, fov, p0, p1, l0, l1, foc] = SHOTS[shot], u = Math.min(1, Math.max(0, (t - a) / (b - a))), e = 0.55 * u + 0.45 * (1 - Math.pow(1 - u, 3));
+  camera.fov = fov; camera.updateProjectionMatrix(); camera.position.set(...p0.map((v, i) => lerp(v, p1[i], e))); camera.lookAt(...l0.map((v, i) => lerp(v, l1[i], e)));
+  for (const c of CUTS) { const d = t - c; if (Math.abs(d) < WHIP) camera.rotateY((d < 0 ? 1 : -1) * 0.3 * Math.pow(1 - Math.abs(d) / WHIP, 2)); }
+  camera.updateMatrixWorld(); focusU.value = foc;
+  const rx = slide(t, [[0, -0.67], [2.5, -0.5, 0.85], [6.9, -0.7, 0.6]]), sx = slide(t, [[0, -0.04], [3.0, 0.08, 0.5], [8.6, -0.08, 0.5]]);
   raka.set(RAKA, poseRaka(t)); sari.set(SARI, poseSari(t));
-  for (const { m } of [raka, sari]) m.rotation.y = Math.atan2(camera.position.x - m.position.x, camera.position.z - m.position.z);
+  for (const [ac, x, z, hops, spans, ph, leans] of [
+    [raka, rx, slide(t, [[0, 0.5], [2.5, 0.42, 0.85]]), [3.35, 8.35, 9.3], TALK_R, 0, [[0, 0], [1.25, -0.07], [3.35, 0.09], [4.6, -0.03], [5.7, -0.08], [6.6, 0.07], [8.35, 0.08], [9.3, -0.06]]],
+    [sari, sx, 0.08, [4.0, 8.9], TALK_S, 2, [[0, 0], [0.4, 0.04], [1.7, 0.08], [2.6, -0.06], [4.0, -0.09], [4.7, 0.06], [6.3, -0.03], [7.4, 0.09], [8.9, -0.07]]],
+  ]) {
+    const m = ac.m, tk = speaking(t, spans) ? (Math.floor(t * FPS / 4) % 2 ? 0.02 : -0.012) : 0;
+    m.position.set(x, 0.01 + hop(t, hops), z); m.scale.set(1 - tk * 0.5, 1 + tk + 0.006 * Math.sin(t * 5.5 + ph), 1);
+    m.rotation.order = 'YXZ'; m.rotation.set(0, Math.atan2(camera.position.x - x, camera.position.z - z), snap(t, leans, 0.32) + 0.022 * Math.sin(t * 2.9 + ph));
+  }
 };
 
 // ---------- pasca: bayangan sudut (SSAO), blur jarak, grading ----------
@@ -276,6 +299,12 @@ const post = new THREE.ShaderMaterial({
 const pScene = new THREE.Scene(); pScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), post));
 const pCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 focusU = post.uniforms.focus;
+const [outC, out] = cnv(WW, HH);
+const draw = () => { renderer.setRenderTarget(rt); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.render(pScene, pCam); };
 window.DUR = 10;
-window.frame = t => { pose(t); renderer.setRenderTarget(rt); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.render(pScene, pCam); return renderer.domElement.toDataURL('image/jpeg', 0.96); };
+window.frame = t => {
+  const shot = shotOf(t), n = CUTS.some(c => Math.abs(t - c) < WHIP + 0.02) ? 9 : 1;       // blur gerak hanya pas kamera nyambar
+  for (let i = 0; i < n; i++) { pose(t + i / n / FPS * 0.9, shot); draw(); out.globalAlpha = 1 / (i + 1); out.drawImage(renderer.domElement, 0, 0); }
+  return outC.toDataURL('image/jpeg', 0.96);
+};
 window.ready = true;
