@@ -303,7 +303,7 @@ const [outC, out] = cnv(WW, HH);
 const draw = () => { renderer.setRenderTarget(rt); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.render(pScene, pCam); };
 window.DUR = 10;
 window.frame = t => {
-  const shot = shotOf(t), n = CUTS.some(c => Math.abs(t - c) < WHIP + 0.02) ? 9 : 1;       // blur gerak hanya pas kamera nyambar
+  const shot = shotOf(t), n = CUTS.some(c => Math.abs(t - c) < WHIP + 0.02) ? 5 : 1;       // blur gerak hanya pas kamera nyambar
   for (let i = 0; i < n; i++) { pose(t + i / n / FPS * 0.9, shot); draw(); out.globalAlpha = 1 / (i + 1); out.drawImage(renderer.domElement, 0, 0); }
   return outC.toDataURL('image/jpeg', 0.96);
 };

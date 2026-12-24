@@ -10,7 +10,7 @@ const CHROME = process.env.CHROME || ['/usr/bin/google-chrome', '/usr/bin/google
     if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
     r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0);
   const port = srv.address().port;
-  const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl'] });
+  const browser = await puppeteer.launch({ protocolTimeout: 900000, executablePath: CHROME, headless: 'new', args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl'] });
   const page = await browser.newPage();
   page.on('pageerror', e => console.log('PAGE ERROR', e.message)); page.on('console', m => { const t = m.text(); if (!/GPU stall|swiftshader|Automatic fallback/i.test(t)) console.log('console:', t); });
   page.on('response', r => { if (r.status() >= 400) console.log('HTTP', r.status(), r.url()); });
