@@ -1,0 +1,1313 @@
+{
+"duration": 92.159,
+"lines": [
+{
+"who": "N",
+"text": "Bang, ikhlas itu harganya berapa sih?",
+"t0": 0.0,
+"t1": 1.904,
+"words": [
+[
+"Bang,",
+0.0
+],
+[
+"ikhlas",
+0.272
+],
+[
+"itu",
+0.544
+],
+[
+"harganya",
+0.816
+],
+[
+"berapa",
+1.224
+],
+[
+"sih?",
+1.632
+]
+]
+},
+{
+"who": "N",
+"text": "Itu pertanyaan gw di depan toilet terminal, gara-gara satu tulisan.",
+"t0": 2.078,
+"t1": 5.548,
+"words": [
+[
+"Itu",
+2.078
+],
+[
+"pertanyaan",
+2.335
+],
+[
+"gw",
+2.849
+],
+[
+"di",
+2.978
+],
+[
+"depan",
+3.106
+],
+[
+"toilet",
+3.363
+],
+[
+"terminal,",
+3.749
+],
+[
+"gara-gara",
+4.263
+],
+[
+"satu",
+4.777
+],
+[
+"tulisan.",
+5.034
+]
+]
+},
+{
+"who": "N",
+"text": "Ceritanya gw lagi nunggu bus, terus perut gw mules.",
+"t0": 5.722,
+"t1": 8.504,
+"words": [
+[
+"Ceritanya",
+5.722
+],
+[
+"gw",
+6.308
+],
+[
+"lagi",
+6.454
+],
+[
+"nunggu",
+6.747
+],
+[
+"bus,",
+7.04
+],
+[
+"terus",
+7.333
+],
+[
+"perut",
+7.626
+],
+[
+"gw",
+7.919
+],
+[
+"mules.",
+8.065
+]
+]
+},
+{
+"who": "N",
+"text": "Larinya ke toilet belakang.",
+"t0": 8.678,
+"t1": 10.035,
+"words": [
+[
+"Larinya",
+8.678
+],
+[
+"ke",
+9.048
+],
+[
+"toilet",
+9.172
+],
+[
+"belakang.",
+9.542
+]
+]
+},
+{
+"who": "N",
+"text": "Di pintunya ada kardus, tulisannya gede banget,",
+"t0": 10.209,
+"t1": 12.791,
+"words": [
+[
+"Di",
+10.209
+],
+[
+"pintunya",
+10.352
+],
+[
+"ada",
+10.783
+],
+[
+"kardus,",
+11.07
+],
+[
+"tulisannya",
+11.5
+],
+[
+"gede",
+12.074
+],
+[
+"banget,",
+12.361
+]
+]
+},
+{
+"who": "N",
+"text": "bayar seikhlasnya.",
+"t0": 12.965,
+"t1": 14.157,
+"words": [
+[
+"bayar",
+12.965
+],
+[
+"seikhlasnya.",
+13.306
+]
+]
+},
+{
+"who": "N",
+"text": "Wah, baik bener.",
+"t0": 14.33,
+"t1": 15.391,
+"words": [
+[
+"Wah,",
+14.33
+],
+[
+"baik",
+14.634
+],
+[
+"bener.",
+14.937
+]
+]
+},
+{
+"who": "N",
+"text": "Keluar dari toilet, gw lega, gw masukin gopek ke kotaknya.",
+"t0": 15.391,
+"t1": 19.304,
+"words": [
+[
+"Keluar",
+15.391
+],
+[
+"dari",
+15.88
+],
+[
+"toilet,",
+16.207
+],
+[
+"gw",
+16.859
+],
+[
+"lega,",
+17.022
+],
+[
+"gw",
+17.511
+],
+[
+"masukin",
+17.674
+],
+[
+"gopek",
+18.163
+],
+[
+"ke",
+18.489
+],
+[
+"kotaknya.",
+18.652
+]
+]
+},
+{
+"who": "N",
+"text": "Baru jalan dua langkah, ada yang nepuk pundak gw.",
+"t0": 19.478,
+"t1": 21.957,
+"words": [
+[
+"Baru",
+19.478
+],
+[
+"jalan",
+19.754
+],
+[
+"dua",
+20.029
+],
+[
+"langkah,",
+20.304
+],
+[
+"ada",
+20.717
+],
+[
+"yang",
+20.993
+],
+[
+"nepuk",
+21.13
+],
+[
+"pundak",
+21.406
+],
+[
+"gw.",
+21.681
+]
+]
+},
+{
+"who": "N",
+"text": "Penjaganya, Bang Jono.",
+"t0": 22.13,
+"t1": 23.591,
+"words": [
+[
+"Penjaganya,",
+22.13
+],
+[
+"Bang",
+22.942
+],
+[
+"Jono.",
+23.104
+]
+]
+},
+{
+"who": "J",
+"text": "Mas, kurang.",
+"t0": 23.765,
+"t1": 24.73,
+"words": [
+[
+"Mas,",
+23.765
+],
+[
+"kurang.",
+24.151
+]
+]
+},
+{
+"who": "R",
+"text": "Kurang berapa, Bang?",
+"t0": 24.904,
+"t1": 25.652,
+"words": [
+[
+"Kurang",
+24.904
+],
+[
+"berapa,",
+25.091
+],
+[
+"Bang?",
+25.465
+]
+]
+},
+{
+"who": "J",
+"text": "Lima ribu.",
+"t0": 25.826,
+"t1": 26.487,
+"words": [
+[
+"Lima",
+25.826
+],
+[
+"ribu.",
+26.09
+]
+]
+},
+{
+"who": "R",
+"text": "Lah, itu tulisannya seikhlasnya.",
+"t0": 26.661,
+"t1": 28.348,
+"words": [
+[
+"Lah,",
+26.661
+],
+[
+"itu",
+26.92
+],
+[
+"tulisannya",
+27.18
+],
+[
+"seikhlasnya.",
+27.699
+]
+]
+},
+{
+"who": "J",
+"text": "Iya, seikhlasnya lima ribu.",
+"t0": 28.522,
+"t1": 30.435,
+"words": [
+[
+"Iya,",
+28.522
+],
+[
+"seikhlasnya",
+29.0
+],
+[
+"lima",
+29.638
+],
+[
+"ribu.",
+29.957
+]
+]
+},
+{
+"who": "N",
+"text": "Gw bilang,",
+"t0": 30.609,
+"t1": 31.104,
+"words": [
+[
+"Gw",
+30.609
+],
+[
+"bilang,",
+30.733
+]
+]
+},
+{
+"who": "R",
+"text": "Bang, ikhlasnya gw tuh gopek.",
+"t0": 31.278,
+"t1": 33.183,
+"words": [
+[
+"Bang,",
+31.278
+],
+[
+"ikhlasnya",
+31.659
+],
+[
+"gw",
+32.23
+],
+[
+"tuh",
+32.421
+],
+[
+"gopek.",
+32.611
+]
+]
+},
+{
+"who": "N",
+"text": "Dia jawab,",
+"t0": 33.357,
+"t1": 33.887,
+"words": [
+[
+"Dia",
+33.357
+],
+[
+"jawab,",
+33.569
+]
+]
+},
+{
+"who": "J",
+"text": "ikhlasnya Mas kekecilan.",
+"t0": 34.061,
+"t1": 35.67,
+"words": [
+[
+"ikhlasnya",
+34.061
+],
+[
+"Mas",
+34.597
+],
+[
+"kekecilan.",
+34.776
+]
+]
+},
+{
+"who": "N",
+"text": "Baru kali ini gw denger ikhlas ada ukurannya.",
+"t0": 35.843,
+"t1": 38.357,
+"words": [
+[
+"Baru",
+35.843
+],
+[
+"kali",
+36.123
+],
+[
+"ini",
+36.402
+],
+[
+"gw",
+36.681
+],
+[
+"denger",
+36.821
+],
+[
+"ikhlas",
+37.1
+],
+[
+"ada",
+37.379
+],
+[
+"ukurannya.",
+37.658
+]
+]
+},
+{
+"who": "N",
+"text": "Antrean di belakang mulai panjang.",
+"t0": 38.53,
+"t1": 40.261,
+"words": [
+[
+"Antrean",
+38.53
+],
+[
+"di",
+38.93
+],
+[
+"belakang",
+39.063
+],
+[
+"mulai",
+39.462
+],
+[
+"panjang.",
+39.862
+]
+]
+},
+{
+"who": "N",
+"text": "Gw tanya ke mereka,",
+"t0": 40.435,
+"t1": 41.33,
+"words": [
+[
+"Gw",
+40.435
+],
+[
+"tanya",
+40.547
+],
+[
+"ke",
+40.771
+],
+[
+"mereka,",
+40.883
+]
+]
+},
+{
+"who": "R",
+"text": "Pak, ikhlasnya berapa?",
+"t0": 41.504,
+"t1": 42.643,
+"words": [
+[
+"Pak,",
+41.504
+],
+[
+"ikhlasnya",
+41.757
+],
+[
+"berapa?",
+42.137
+]
+]
+},
+{
+"who": "P",
+"text": "Seribu.",
+"t0": 42.817,
+"t1": 43.348,
+"words": [
+[
+"Seribu.",
+42.817
+]
+]
+},
+{
+"who": "R",
+"text": "Kalau Ibu?",
+"t0": 43.522,
+"t1": 44.0,
+"words": [
+[
+"Kalau",
+43.522
+],
+[
+"Ibu?",
+43.761
+]
+]
+},
+{
+"who": "I",
+"text": "Saya lagi nggak ikhlas, Mas, airnya mati.",
+"t0": 44.174,
+"t1": 46.13,
+"words": [
+[
+"Saya",
+44.174
+],
+[
+"lagi",
+44.418
+],
+[
+"nggak",
+44.663
+],
+[
+"ikhlas,",
+44.785
+],
+[
+"Mas,",
+45.152
+],
+[
+"airnya",
+45.397
+],
+[
+"mati.",
+45.764
+]
+]
+},
+{
+"who": "N",
+"text": "Satu antrean ketawa semua. Muka Bang Jono merah.",
+"t0": 46.304,
+"t1": 49.583,
+"words": [
+[
+"Satu",
+46.304
+],
+[
+"antrean",
+46.632
+],
+[
+"ketawa",
+47.124
+],
+[
+"semua.",
+47.616
+],
+[
+"Muka",
+48.271
+],
+[
+"Bang",
+48.599
+],
+[
+"Jono",
+48.763
+],
+[
+"merah.",
+49.091
+]
+]
+},
+{
+"who": "N",
+"text": "Dia ambil spidol, terus nambahin tulisan di bawahnya, minimal dua ribu.",
+"t0": 49.757,
+"t1": 53.791,
+"words": [
+[
+"Dia",
+49.757
+],
+[
+"ambil",
+50.045
+],
+[
+"spidol,",
+50.333
+],
+[
+"terus",
+50.765
+],
+[
+"nambahin",
+51.053
+],
+[
+"tulisan",
+51.486
+],
+[
+"di",
+51.918
+],
+[
+"bawahnya,",
+52.062
+],
+[
+"minimal",
+52.639
+],
+[
+"dua",
+53.071
+],
+[
+"ribu.",
+53.359
+]
+]
+},
+{
+"who": "N",
+"text": "Gw bilang,",
+"t0": 53.965,
+"t1": 54.487,
+"words": [
+[
+"Gw",
+53.965
+],
+[
+"bilang,",
+54.096
+]
+]
+},
+{
+"who": "R",
+"text": "Bang, kalau ada minimalnya, itu namanya harga.",
+"t0": 54.661,
+"t1": 57.435,
+"words": [
+[
+"Bang,",
+54.661
+],
+[
+"kalau",
+54.938
+],
+[
+"ada",
+55.354
+],
+[
+"minimalnya,",
+55.632
+],
+[
+"itu",
+56.325
+],
+[
+"namanya",
+56.603
+],
+[
+"harga.",
+57.019
+]
+]
+},
+{
+"who": "N",
+"text": "Dia coret lagi, ganti jadi seikhlasnya penjaga.",
+"t0": 57.609,
+"t1": 60.539,
+"words": [
+[
+"Dia",
+57.609
+],
+[
+"coret",
+57.917
+],
+[
+"lagi,",
+58.226
+],
+[
+"ganti",
+58.688
+],
+[
+"jadi",
+58.997
+],
+[
+"seikhlasnya",
+59.305
+],
+[
+"penjaga.",
+59.922
+]
+]
+},
+{
+"who": "N",
+"text": "Bapak-bapak di belakang nyeletuk,",
+"t0": 60.713,
+"t1": 62.009,
+"words": [
+[
+"Bapak-bapak",
+60.713
+],
+[
+"di",
+61.145
+],
+[
+"belakang",
+61.253
+],
+[
+"nyeletuk,",
+61.577
+]
+]
+},
+{
+"who": "P",
+"text": "kalau gitu yang bayar Abang aja, kan yang ikhlas Abang.",
+"t0": 62.183,
+"t1": 64.817,
+"words": [
+[
+"kalau",
+62.183
+],
+[
+"gitu",
+62.578
+],
+[
+"yang",
+62.841
+],
+[
+"bayar",
+62.973
+],
+[
+"Abang",
+63.237
+],
+[
+"aja,",
+63.5
+],
+[
+"kan",
+63.895
+],
+[
+"yang",
+64.027
+],
+[
+"ikhlas",
+64.159
+],
+[
+"Abang.",
+64.422
+]
+]
+},
+{
+"who": "N",
+"text": "Bang Jono diem lama banget. Keringetnya segede jagung.",
+"t0": 64.991,
+"t1": 68.287,
+"words": [
+[
+"Bang",
+64.991
+],
+[
+"Jono",
+65.156
+],
+[
+"diem",
+65.486
+],
+[
+"lama",
+65.815
+],
+[
+"banget.",
+66.145
+],
+[
+"Keringetnya",
+66.639
+],
+[
+"segede",
+67.298
+],
+[
+"jagung.",
+67.793
+]
+]
+},
+{
+"who": "N",
+"text": "Akhirnya kardusnya dia balik, terus ditulis ulang,",
+"t0": 68.461,
+"t1": 70.757,
+"words": [
+[
+"Akhirnya",
+68.461
+],
+[
+"kardusnya",
+68.823
+],
+[
+"dia",
+69.186
+],
+[
+"balik,",
+69.427
+],
+[
+"terus",
+69.79
+],
+[
+"ditulis",
+70.032
+],
+[
+"ulang,",
+70.394
+]
+]
+},
+{
+"who": "N",
+"text": "toilet tiga ribu.",
+"t0": 70.93,
+"t1": 72.07,
+"words": [
+[
+"toilet",
+70.93
+],
+[
+"tiga",
+71.358
+],
+[
+"ribu.",
+71.642
+]
+]
+},
+{
+"who": "R",
+"text": "Nah, gitu dong, Bang, kan jelas.",
+"t0": 72.243,
+"t1": 73.626,
+"words": [
+[
+"Nah,",
+72.243
+],
+[
+"gitu",
+72.474
+],
+[
+"dong,",
+72.704
+],
+[
+"Bang,",
+72.935
+],
+[
+"kan",
+73.165
+],
+[
+"jelas.",
+73.28
+]
+]
+},
+{
+"who": "N",
+"text": "Gw keluarin duit sepuluh ribu, itung-itung sekalian damai.",
+"t0": 73.626,
+"t1": 77.07,
+"words": [
+[
+"Gw",
+73.626
+],
+[
+"keluarin",
+73.764
+],
+[
+"duit",
+74.315
+],
+[
+"sepuluh",
+74.59
+],
+[
+"ribu,",
+75.003
+],
+[
+"itung-itung",
+75.417
+],
+[
+"sekalian",
+75.968
+],
+[
+"damai.",
+76.519
+]
+]
+},
+{
+"who": "N",
+"text": "Bang Jono nerima, masukin ke kantong, terus senyum.",
+"t0": 77.243,
+"t1": 79.843,
+"words": [
+[
+"Bang",
+77.243
+],
+[
+"Jono",
+77.38
+],
+[
+"nerima,",
+77.654
+],
+[
+"masukin",
+78.201
+],
+[
+"ke",
+78.612
+],
+[
+"kantong,",
+78.749
+],
+[
+"terus",
+79.159
+],
+[
+"senyum.",
+79.433
+]
+]
+},
+{
+"who": "N",
+"text": "Gw tungguin kembaliannya.",
+"t0": 80.017,
+"t1": 81.087,
+"words": [
+[
+"Gw",
+80.017
+],
+[
+"tungguin",
+80.124
+],
+[
+"kembaliannya.",
+80.445
+]
+]
+},
+{
+"who": "N",
+"text": "Satu menit, dua menit, dia malah duduk santai sambil ngipas.",
+"t0": 81.261,
+"t1": 84.53,
+"words": [
+[
+"Satu",
+81.261
+],
+[
+"menit,",
+81.533
+],
+[
+"dua",
+81.942
+],
+[
+"menit,",
+82.214
+],
+[
+"dia",
+82.623
+],
+[
+"malah",
+82.896
+],
+[
+"duduk",
+83.168
+],
+[
+"santai",
+83.441
+],
+[
+"sambil",
+83.849
+],
+[
+"ngipas.",
+84.122
+]
+]
+},
+{
+"who": "R",
+"text": "Bang, kembaliannya mana?",
+"t0": 84.704,
+"t1": 85.939,
+"words": [
+[
+"Bang,",
+84.704
+],
+[
+"kembaliannya",
+84.951
+],
+[
+"mana?",
+85.569
+]
+]
+},
+{
+"who": "N",
+"text": "Dia nengok, naruh gopek di tangan gw, terus bilang,",
+"t0": 86.113,
+"t1": 88.652,
+"words": [
+[
+"Dia",
+86.113
+],
+[
+"nengok,",
+86.38
+],
+[
+"naruh",
+86.781
+],
+[
+"gopek",
+87.049
+],
+[
+"di",
+87.316
+],
+[
+"tangan",
+87.449
+],
+[
+"gw,",
+87.717
+],
+[
+"terus",
+87.984
+],
+[
+"bilang,",
+88.251
+]
+]
+},
+{
+"who": "J",
+"text": "kembaliannya seikhlasnya saya ya, Mas.",
+"t0": 88.826,
+"t1": 90.959,
+"words": [
+[
+"kembaliannya",
+88.826
+],
+[
+"seikhlasnya",
+89.537
+],
+[
+"saya",
+90.106
+],
+[
+"ya,",
+90.39
+],
+[
+"Mas.",
+90.674
+]
+]
+}
+]
+}
