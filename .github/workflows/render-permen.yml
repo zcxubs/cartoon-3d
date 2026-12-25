@@ -1,0 +1,70 @@
+name: Render Video Permen
+
+# Video "Kembalian Permen" (engine/permen.js). Hasil juga didorong ke branch permen-hasil.
+on:
+  push:
+    branches: [ulangan-mendadak]
+    paths: [engine/permen.js, engine/permen.html, engine/schar4.js, engine/film/permen-lines.json, engine/audio/permen-mix.mp3, .github/workflows/render-permen.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  CHROME: /usr/bin/google-chrome
+  PAGE: permen.html
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+      - run: npm ci
+        working-directory: engine
+      - name: Render frames
+        working-directory: engine
+        env:
+          SHARD_INDEX: ${{ matrix.shard }}
+          SHARD_COUNT: 16
+          FRAMES_DIR: out/frames
+        run: node render-page.cjs out/x.mp4 720 1280 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.shard }}
+          path: engine/out/frames
+          retention-days: 1
+
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: frames
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: mkdir -p out && ffmpeg -y -v error -framerate 30 -i frames/f%05d.jpg -i engine/audio/permen-mix.mp3 -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -af loudnorm=I=-16:TP=-1.5 -ar 48000 -c:a aac -b:a 192k -movflags +faststart out/permen.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-permen
+          path: out/permen.mp4
+          retention-days: 14
+      - name: Simpan hasil ke cabang permen-hasil
+        run: |
+          cd out
+          git init -q -b permen-hasil
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add permen.mp4 && git commit -qm "Hasil video permen ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" permen-hasil
