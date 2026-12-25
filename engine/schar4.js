@@ -37,7 +37,7 @@ export const lerpArm = (a, b, k) => ({ e: [mix(a.e[0], b.e[0], k), mix(a.e[1], b
 
 // L = tampilan tetap, S = keadaan frame: {turn, blink, eyes, mouth, armL, armR, walk, walkAmt, brow}
 export const EKSPRESI = {
-  dot: { eye: 'dot', brow: [0, 2] }, males: { eye: 'lid', brow: [-6, -6] }, datar: { eye: 'dot', brow: [-8, -8] },
+  dot: { eye: 'lid', brow: [-3, -3] }, melek: { eye: 'dot', brow: [0, 2] }, males: { eye: 'lid', brow: [-10, -10], low: true }, datar: { eye: 'lid', brow: [-3, -3] },
   sinis: { eye: 'sinis', brow: [-14, 8] }, marah: { eye: 'sinis', brow: [-20, 16] }, sedih: { eye: 'dot', brow: [18, -10] },
   happy: { eye: 'happy', brow: [8, 6] }, merem: { eye: 'merem', brow: [4, 4] }, jepit: { eye: 'jepit', brow: [14, -8] }, wide: { eye: 'wide', brow: [20, 14] },
 };
@@ -100,15 +100,15 @@ export function drawChar(g, L, S) {
   for (const [s, e] of [[-1, [340, 632]], [1, [594, 622]]]) {
     const far = (e[0] - 467) * turn > 0 ? 1 - 0.3 * A : 1, [x, y] = T(F(e));
     // alis: EX.brow = [tinggi ujung dalam, tinggi ujung luar] (positif = naik)
-    const [bi, bo] = S.browSet || EX.brow, by = y - 74, xi = x - s * 30 * far, xo = x + s * 40 * far;
+    const [bi, bo] = S.browSet || EX.brow, by = y - (EX.eye === 'lid' || EX.eye === 'sinis' ? 60 : 74), xi = x - s * 36 * far, xo = x + s * 44 * far;
     g.beginPath(); g.moveTo(xi, by - bi - 11); g.quadraticCurveTo(x + s * 4, by - (bi + bo) / 2 - 17, xo, by - bo - 3); g.quadraticCurveTo(x + s * 4, by - (bi + bo) / 2 + 3, xi, by - bi + 9); g.closePath(); g.fillStyle = INK; g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke();
     g.strokeStyle = INK; g.fillStyle = INK; g.lineCap = 'round';
     const k = blink > 0.8 && !['wide', 'jepit', 'happy', 'merem'].includes(eyes) ? 'blink' : EX.eye;
     if (k === 'blink') { g.beginPath(); g.moveTo(x - 22 * far, y); g.lineTo(x + 22 * far, y); g.lineWidth = 11; g.stroke(); }
     else if (k === 'dot') dot(g, x, y, 21 * far);
-    else if (k === 'lid' || k === 'sinis') { const t = k === 'sinis' ? s * 9 : 0, yl = y - t, yr = y + t;   // kelopak datar / miring
-      g.save(); g.beginPath(); g.moveTo(x - 40, yl - 4); g.lineTo(x + 40, yr - 4); g.lineTo(x + 40, y + 50); g.lineTo(x - 40, y + 50); g.closePath(); g.clip(); dot(g, x, y - 2, 22 * far); g.restore();
-      g.beginPath(); g.moveTo(x - 33 * far, yl - 4); g.lineTo(x + 33 * far, yr - 4); g.lineWidth = 11; g.stroke(); }
+    else if (k === 'lid' || k === 'sinis') { const drop = EX.low ? 6 : 0, t = k === 'sinis' ? s * 9 : 0, yl = y - t + drop, yr = y + t + drop;   // kelopak datar / miring
+      g.save(); g.beginPath(); g.moveTo(x - 40, yl - 4); g.lineTo(x + 40, yr - 4); g.lineTo(x + 40, y + 50); g.lineTo(x - 40, y + 50); g.closePath(); g.clip(); dot(g, x, y - 3, 25 * far); g.restore();
+      g.beginPath(); g.moveTo(x - 38 * far, yl - 4); g.lineTo(x + 38 * far, yr - 4); g.lineWidth = 14; g.stroke(); }
     else if (k === 'happy') { g.beginPath(); g.moveTo(x - 27 * far, y + 9); g.quadraticCurveTo(x, y - 27, x + 27 * far, y + 9); g.lineWidth = 12; g.stroke(); }
     else if (k === 'merem') { g.beginPath(); g.moveTo(x - 27 * far, y - 7); g.quadraticCurveTo(x, y + 17, x + 27 * far, y - 7); g.lineWidth = 12; g.stroke(); }
     else if (k === 'jepit') { g.beginPath(); g.moveTo(x + s * 26 * far, y - 20); g.lineTo(x - s * 18 * far, y); g.lineTo(x + s * 26 * far, y + 20); g.lineWidth = 12; g.lineJoin = 'round'; g.stroke(); }
