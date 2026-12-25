@@ -62,8 +62,8 @@ export function drawChar(g, L, S) {
   const q = turn * 34;
   poly(g, [[0,0],[900,0],[900,1100],[0,1100]], B, L.shirt);
   if (L.stripes) for (let x = 120; x < 800; x += 62) line(g, [[x + q, 30], [x + 40 + q, 800]], B, 11, L.stripes);
-  if (L.collar) { poly(g, [[345 + q, 55], [450 + q, 150], [330 + q, 175]], B, L.collar); poly(g, [[555 + q, 55], [450 + q, 150], [570 + q, 175]], B, L.collar); line(g, [[450 + q, 150], [455 + q, 800]], B, 6); for (const y of [240, 370, 500, 630]) dot(g, ...B([452 + q, y]), 7, '#efe6d2'); }
-  else { g.beginPath(); g.ellipse(...B([445 + q, 62]), 62, 40, 0, 0, Math.PI); g.lineWidth = 10; g.strokeStyle = L.neck; g.stroke(); }
+  if (L.collar && !S.back) { poly(g, [[345 + q, 55], [450 + q, 150], [330 + q, 175]], B, L.collar); poly(g, [[555 + q, 55], [450 + q, 150], [570 + q, 175]], B, L.collar); line(g, [[450 + q, 150], [455 + q, 800]], B, 6); for (const y of [240, 370, 500, 630]) dot(g, ...B([452 + q, y]), 7, '#efe6d2'); }
+  else if (!S.back) { g.beginPath(); g.ellipse(...B([445 + q, 62]), 62, 40, 0, 0, Math.PI); g.lineWidth = 10; g.strokeStyle = L.neck; g.stroke(); }
   poly(g, [[0,790],[230,782],[450,790],[720,776],[900,772],[900,1100],[0,1100]], B, L.pants);
   if (L.sarong) { for (let x = 170; x < 760; x += 110) line(g, [[x, 790], [x, 1060]], B, 7, L.sarong); line(g, [[100, 900], [800, 890]], B, 7, L.sarong); }
   line(g, [[130, 794], [450, 788], [760, 774]], B, 9);
@@ -92,6 +92,12 @@ export function drawChar(g, L, S) {
   g.lineWidth = 60 * K; g.strokeStyle = (L.hair || HAIR); curve(g, OUT.map(p => [HC[0] + (p[0] - HC[0]) * 0.94, HC[1] + (p[1] - HC[1]) * 0.945]), T); g.stroke();
   if (L.cap) { g.save(); curve(g, OUT, T); g.clip(); poly(g, [[0,0],[1040,0],[1040,330],[780,285],[500,262],[240,290],[0,345]], T, L.cap); g.restore(); const c = turn * 110; g.beginPath(); g.moveTo(...T([190 + c, 300])); g.quadraticCurveTo(...T([500 + c, 215]), ...T([850 + c, 300])); g.quadraticCurveTo(...T([520 + c, 395]), ...T([190 + c, 300])); g.fillStyle = L.cap; g.fill(); g.lineWidth = 11; g.strokeStyle = INK; g.stroke(); }
   if (L.peci) { g.save(); curve(g, OUT, T); g.clip(); poly(g, [[0,0],[1040,0],[1040,300],[760,268],[500,250],[250,272],[0,310]], T, '#14141c'); g.restore(); line(g, [[120,285],[330,252],[520,240],[720,252],[912,292]], T, 10, '#3a3a4a'); }
+  }
+  if (S.back) {
+    g.save(); curve(g, OUT, T); g.clip(); poly(g, [[0,0],[1040,0],[1040,1100],[0,1100]], T, L.hijab || L.hair || HAIR); if (!L.hijab) poly(g, [[250,1090],[300,940],[500,985],[700,940],[760,1090]], T, L.skin); line(g, [[300,940],[500,985],[700,940]], T, 9);
+    if (L.cap && !L.hijab) { poly(g, [[0,0],[1040,0],[1040,560],[700,620],[500,635],[300,620],[0,560]], T, L.cap); line(g, [[0,560],[300,620],[500,635],[700,620],[1040,560]], T, 12); line(g, [[510,60],[505,635]], T, 6, '#14141c'); }
+    g.restore(); g.lineWidth = 30 * K; g.strokeStyle = INK; curve(g, OUT, T); g.stroke();
+    g.restore(); g.restore(); if (up(aL)) arm(g, -1, aL); if (up(aR)) arm(g, 1, aR); g.restore(); return;
   }
   const F = p => [p[0] + turn * 140 * ((p[0] - 467) * turn > 0 ? 1 - 0.3 * Math.min(1, Math.abs(p[0] - 467) / 220) : 1), p[1]];
   // ekspresi gaya referensi: mata kecil, sering setengah merem, alis pendek tebal
