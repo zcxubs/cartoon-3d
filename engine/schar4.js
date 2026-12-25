@@ -137,7 +137,7 @@ export function drawChar(g, L, S) {
   g.restore();
   if (S.marah) { g.save(); g.restore(); }
   g.restore();
-  g.restore(); g.restore();
+  g.restore();
   if (up(aL)) arm(g, -1, aL); if (up(aR)) arm(g, 1, aR);
   g.restore();
 }
