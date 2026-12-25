@@ -152,6 +152,13 @@ let kLast = -1; const kardus = n => { if (n === kLast) return; kLast = n; kg.fil
   else { w('TOILET BAYAR', 70, 60); w('SEIKHLASNYA', 160, 72); if (n === 1) w('MINIMAL 2.000', 255, 58, '#c8241c'); }
   kt.needsUpdate = true; };
 
+// volume blok toilet (kelihatan dari serong) + sisi kanan
+for (const x of [-0.11, 2.25]) BX(0.1, 2.6, 1.2, wallC, x, 1.3, -1.7); BX(2.46, 2.6, 0.1, wallC, 1.07, 1.3, -2.35); BX(2.5, 0.12, 1.3, M('#c9452f'), 1.05, 2.72, -2.0);
+for (const z of [-1.45, -2.0]) BX(0.02, 0.28, 0.4, M('#2f5f86'), -0.175, 1.95, z);
+BX(0.15, 1.5, 4.2, M('#f0c2a6'), 4.0, 0.75, -1.6); for (let z = -3.4; z < 0.4; z += 0.9) BX(0.19, 1.6, 0.16, M('#c9855f'), 4.0, 0.8, z);
+{ const g = group(2.9, 0, -1.2); BX(0.7, 0.55, 0.5, M('#2272d8'), 0, 0.62, 0, g); BX(0.8, 0.05, 0.6, M('#ffd23f'), 0, 1.55, 0, g); for (const x of [-0.33, 0.33]) CY(0.015, 0.65, M('#5d646b'), x, 1.22, 0.22, g); for (const x of [-0.25, 0.25]) add(new THREE.TorusGeometry(0.16, 0.04, 10, 24), M('#1d1f22'), x, 0.2, 0.3, g); sign(0.62, 0.18, [['ES TEH 3000']], '#ffd23f', '#a81d14', 0, 0.62, 0.265, g); }
+tree(4.9, -2.6, 1.2); tree(5.2, 0.4, 1.0);
+
 // ---------- meja penjaga + kotak uang ----------
 BX(0.86, 0.05, 0.36, M('#c98a4a'), 0.62, 0.64, 0.02); BX(0.82, 0.58, 0.03, M('#2fa86a'), 0.62, 0.32, 0.17); for (const x of [0.22, 1.02]) BX(0.04, 0.6, 0.04, M('#8a4f2a'), x, 0.31, -0.13);
 sign(0.6, 0.2, [['KOTAK KEBERSIHAN', 40]], '#fff4d8', '#1d2a38', 0.62, 0.42, 0.205);
@@ -264,7 +271,7 @@ const place = (a, S, p, t, seed) => {
   a.m.rotation.y = Math.atan2(camera.position.x - p.x, camera.position.z - p.z);
   a.m.updateMatrixWorld();
 };
-const at = (o, v) => { o.position.copy(v); o.visible = true; };
+const at = (o, v) => { o.position.copy(v); o.rotation.y = Math.atan2(camera.position.x - v.x, camera.position.z - v.z); o.visible = true; };
 
 function pose(t) {
   const l = lineAt(t), halte = atHalte(t);
@@ -280,8 +287,12 @@ function pose(t) {
   if (halte) rp = t < T(3) ? { x: 29.55, z: 0.2, on: false } : walk(t, T(3) + 0.15, 1.1, 29.55, 0.2, 31.3, 0.35);
   else if (t >= T(7) && t < T(8)) rp = t < T(7) + 0.95 ? walk(t, T(7) + 0.25, 0.55, DX, -0.66, DX, 0.62) : walk(t, T(7) + 0.95, 0.65, DX, 0.62, -0.52, 0.38);
   else rp = { x: -0.52, z: 0.38, on: false };
+  const shot = SHOTS[shotAt(t)][1];
+  let jp = { x: 0.6, z: -0.33, on: false };
+  if (shot === 'otsR') { rp = { x: -0.45, z: 1.1, on: false }; S.get(R_).back = true; }
+  if (shot === 'otsJ') { rp = { x: -0.45, z: -0.15, on: false }; jp = { x: 0.58, z: 1.1, on: false }; S.get(J_).back = true; }
   place(R_, S.get(R_), rp, t, 0.7);
-  if (!halte) place(J_, S.get(J_), { x: 0.6, z: -0.33, on: false }, t, 1.9);
+  if (!halte) place(J_, S.get(J_), jp, t, 1.9);
   if (t >= T(20) && !halte) {
     const k = T(20);
     place(I_, S.get(I_), walk(t, k, 0.6, -3.4, 0.02, -1.22, 0.02), t, 0.2);
@@ -312,20 +323,21 @@ function pose(t) {
 }
 
 // ---------- kamera: nahan (maju tipis), pindah = meluncur cepat 0.32 dtk ----------
+// sudut gantian per tokoh (seperti referensi): [fov, posisi, lihat]
 const CAM = {
-  buka: [52, [0.45, 1.7, 4.5], [0.02, 1.3, -0.2]], dua: [46, [0.3, 1.55, 4.2], [0.04, 1.2, 0]],
-  raka: [33, [-0.05, 1.3, 3.2], [-0.43, 1.12, 0.38]], rakaT: [39, [-0.35, 1.3, 3.4], [-0.48, 1.0, 0.38]],
-  jono: [33, [0.2, 1.45, 3.1], [0.6, 1.3, -0.33]], tangan: [36, [0.0, 1.45, 3.1], [-0.3, 0.98, 0.35]],
-  papan: [41, [0.45, 1.65, 2.8], [0.62, 1.55, -0.8]], rame: [58, [-0.2, 1.8, 5.8], [-0.72, 1.1, 0]], antre: [42, [-0.8, 1.4, 4.2], [-1.6, 1.1, 0.1]],
-  luas: [60, [1.0, 2.3, 6.4], [-0.2, 1.3, -0.8]], akhir: [29, [-0.15, 1.32, 3.0], [-0.4, 1.14, 0.38]], pintu: [50, [0.7, 1.6, 4.6], [0.8, 1.2, -0.4]],
-  halte: [52, [30.2, 1.7, 4.4], [29.6, 1.25, -0.4]], halteR: [34, [29.75, 1.35, 3.2], [29.55, 1.12, 0.2]],
+  dua: [44, [1.9, 1.6, 3.8], [0.0, 1.17, 0.0]], luas: [50, [2.6, 2.2, 5.4], [-0.6, 1.15, -0.3]], rame: [52, [-2.2, 1.9, 5.6], [-0.75, 1.1, 0]], antre: [42, [-2.9, 1.6, 3.8], [-1.55, 1.1, 0.1]],
+  sisiR: [33, [1.35, 1.45, 2.85], [-0.5, 1.13, 0.37]], sisiJ: [34, [-1.35, 1.55, 2.3], [0.6, 1.28, -0.35]], sisiA: [33, [0.35, 1.45, 3.2], [-0.5, 1.13, 0.37]], tangan: [36, [0.9, 1.5, 3.0], [-0.34, 1.0, 0.36]],
+  papan: [39, [-0.75, 1.65, 2.6], [0.62, 1.55, -0.8]], otsJ: [42, [0.35, 1.65, 2.7], [-0.03, 1.12, 0]], otsR: [42, [-0.35, 1.65, 2.7], [0.07, 1.18, 0]],
+  bawah: [46, [-1.2, 0.7, 3.2], [0.04, 1.32, -0.2]], atas: [35, [-0.9, 2.45, 2.7], [0.6, 1.12, -0.33]], akhir: [29, [0.95, 1.38, 2.9], [-0.46, 1.14, 0.38]], pintu: [52, [2.4, 1.8, 4.8], [0.45, 1.15, -0.3]],
+  halte: [50, [32.2, 1.8, 3.9], [29.75, 1.2, -0.4]], halteR: [36, [30.7, 1.35, 3.0], [29.55, 1.12, 0.2]],
 };
+// angka 1 = potong langsung (pindah tempat / posisi tokoh berubah), sisanya meluncur
 const SHOTS = [
-  [0, 'dua'], [T(1), 'buka'], [T(1) + 1.8, 'papan'], [T(2), 'halte', 1], [T(2) + 1.3, 'halteR'], [T(3), 'halte'],
-  [T(4), 'pintu', 1], [T(4) + 1.3, 'papan'], [T(6), 'raka'], [T(7), 'pintu'], [T(7) + 1.7, 'tangan'],
-  [T(8), 'dua'], [T(9), 'jono'], [T(11), 'raka'], [T(12), 'jono'], [T(13), 'papan'], [T(14), 'jono'], [T(15), 'raka'], [T(16), 'tangan'], [T(18), 'jono'], [T(19), 'raka'],
-  [T(20), 'luas'], [T(21), 'rame'], [T(22), 'antre'], [T(25), 'antre'], [T(26), 'rame'], [T(26) + 1.7, 'jono'], [T(27), 'papan'], [T(27) + 3.0, 'dua'], [T(29), 'raka'], [T(30), 'papan'], [T(30) + 2.1, 'jono'],
-  [T(31), 'antre'], [T(32) + 1.4, 'dua'], [T(33), 'jono'], [T(34), 'papan'], [T(36), 'raka'], [T(37), 'tangan'], [T(38), 'dua'], [T(39), 'raka'], [T(40), 'jono'], [T(40) + 1.8, 'dua'], [T(41), 'raka'], [T(42), 'dua'], [T(42) + 1.4, 'tangan'], [T(43), 'jono'], [T(43) + 1.3, 'akhir'],
+  [0, 'dua'], [T(1), 'luas'], [T(1) + 1.8, 'papan'], [T(2), 'halte', 1], [T(2) + 1.3, 'halteR'], [T(3), 'halte'],
+  [T(4), 'pintu', 1], [T(4) + 1.3, 'papan'], [T(6), 'sisiR'], [T(7), 'pintu'], [T(7) + 1.7, 'tangan'],
+  [T(8), 'otsJ', 1], [T(9), 'sisiJ', 1], [T(10), 'otsR', 1], [T(11), 'sisiR', 1], [T(12), 'sisiJ'], [T(13), 'papan'], [T(14), 'otsR', 1], [T(15), 'sisiR', 1], [T(16), 'tangan'], [T(18), 'bawah'], [T(19), 'sisiR'],
+  [T(20), 'luas'], [T(21), 'rame'], [T(22), 'antre'], [T(26), 'rame'], [T(26) + 1.7, 'sisiJ'], [T(27), 'papan'], [T(27) + 3.0, 'bawah'], [T(29), 'sisiA'], [T(30), 'papan'], [T(30) + 2.1, 'sisiJ'],
+  [T(31), 'antre'], [T(32) + 1.4, 'dua'], [T(33), 'atas'], [T(34), 'papan'], [T(36), 'sisiA'], [T(37), 'tangan'], [T(38), 'dua'], [T(39), 'sisiA'], [T(40), 'sisiJ'], [T(40) + 1.8, 'bawah'], [T(41), 'otsR', 1], [T(42), 'dua', 1], [T(42) + 1.4, 'tangan'], [T(43), 'sisiJ'], [T(43) + 1.3, 'akhir'],
 ];
 const shotAt = t => { let i = 0; while (i < SHOTS.length - 1 && t >= SHOTS[i + 1][0]) i++; return i; };
 const still = (i, t) => { const [k, n] = SHOTS[i], [fov, p, look] = CAM[n], e = 0.06 * (1 - Math.exp(-Math.max(0, t - k) * 0.45)); return { fov, p: p.map((v, j) => lerp(v, look[j], e)), look }; };
@@ -334,25 +346,28 @@ const gliding = t => { const i = shotAt(t); return i > 0 && !SHOTS[i][2] && t - 
 const camAt = t => {
   const i = shotAt(t); let c = still(i, t);
   if (gliding(t)) { const a = still(i - 1, SHOTS[i][0]), e = smooth((t - SHOTS[i][0]) / GL); c = { fov: lerp(a.fov, c.fov, e), p: a.p.map((v, j) => lerp(v, c.p[j], e)), look: a.look.map((v, j) => lerp(v, c.look[j], e)) }; }
-  camera.fov = c.fov; camera.updateProjectionMatrix(); camera.position.set(...c.p); camera.lookAt(...c.look); camera.updateMatrixWorld();
+  camera.fov = c.fov; camera.updateProjectionMatrix(); camera.position.set(...c.p); camera.lookAt(...c.look); FOCUS.value = Math.hypot(c.p[0] - c.look[0], c.p[1] - c.look[1], c.p[2] - c.look[2]); camera.updateMatrixWorld();
   const X = c.look[0] > 15 ? HX : 0; sun.position.set(X + 4.6, 7.4, 4.8); sun.target.position.set(X, 0, -2); sun.target.updateMatrixWorld();
 };
 
 // ---------- pasca: garis tepi dari kedalaman ----------
+const FOCUS = { value: 3 };
 const rt = new THREE.WebGLRenderTarget(WW, HH, { samples: 4, type: THREE.HalfFloatType, depthTexture: new THREE.DepthTexture(WW, HH) });
 const post = new THREE.ShaderMaterial({
-  uniforms: { tC: { value: rt.texture }, tD: { value: rt.depthTexture }, res: { value: new THREE.Vector2(WW, HH) } },
+  uniforms: { focus: FOCUS, tC: { value: rt.texture }, tD: { value: rt.depthTexture }, res: { value: new THREE.Vector2(WW, HH) } },
   vertexShader: 'varying vec2 v; void main(){ v=uv; gl_Position=vec4(position.xy,0.,1.); }',
-  fragmentShader: `uniform sampler2D tC, tD; uniform vec2 res; varying vec2 v;
+  fragmentShader: `uniform sampler2D tC, tD; uniform vec2 res; uniform float focus; varying vec2 v;
     float zz(vec2 u){ float d=texture2D(tD,u).x; return (0.1*200.)/(200.-d*(200.-0.1)); }
     void main(){
-      vec3 col=texture2D(tC,v).rgb; vec2 px=vec2(res.y/1280.*1.6)/res;
+      vec3 col=texture2D(tC,v).rgb;
+      float blurR=clamp(abs(1./focus-1./zz(v))*26.-1.2,0.,8.)*res.y/1280.;
+      if(blurR>0.5){ vec3 acc=col; for(int i=1;i<40;i++){ float fi=float(i), a=fi*2.39996, rr=sqrt(fi/40.)*blurR; acc+=texture2D(tC,v+vec2(cos(a),sin(a))*rr/res).rgb; } col=acc/40.; } vec2 px=vec2(res.y/1280.*1.6)/res;
       float z=zz(v), i0=1./z;
       float e=abs(1./zz(v+vec2(px.x,0.))+1./zz(v-vec2(px.x,0.))-2.*i0);
       e=max(e,abs(1./zz(v+vec2(0.,px.y))+1./zz(v-vec2(0.,px.y))-2.*i0));
       e=max(e,abs(1./zz(v+px)+1./zz(v-px)-2.*i0));
       e=max(e,abs(1./zz(v+px*vec2(1.,-1.))+1./zz(v-px*vec2(1.,-1.))-2.*i0));
-      float line=smoothstep(.006,.014,e*z)*(1.-smoothstep(7.,16.,z));
+      float line=smoothstep(.006,.014,e*z)*(1.-smoothstep(7.,16.,z))*(1.-smoothstep(.8,3.5,blurR));
       float l=dot(col,vec3(.299,.587,.114)); col=max(mix(vec3(l),col,1.12),0.);
       col=mix(col,vec3(.012,.006,.004),line*.92);
       gl_FragColor=vec4(pow(col,vec3(1./2.2)),1.);
