@@ -67,7 +67,7 @@ function drawSide(g, L, S) {
   g.save(); g.translate(540, 660); g.rotate(S.tilt || 0); g.translate(-540, -660);
   const head = 'M540 112 C665 110 748 180 774 280 C792 345 790 395 796 440 C830 468 836 496 800 508 C806 560 790 616 732 646 C676 676 600 680 520 672 C385 660 292 566 290 408 C288 240 392 114 540 112 Z';
   shape(head, L.skin, 0); g.save(); g.clip(new Path2D(head));
-  shape('M200 40 L860 40 L860 262 C780 268 700 250 650 214 C640 300 604 352 540 384 C520 470 492 560 430 640 L380 760 L200 760 Z', L.hair || HAIR, 0); g.restore();
+  shape('M200 40 L860 40 L860 268 C790 270 716 252 664 224 C648 290 604 326 548 346 C500 366 476 410 456 456 C424 524 372 568 290 596 L200 600 Z', L.hair || HAIR, 0); g.restore();
   shape(head, null, 24);
   const eyes = S.eyes || 'dot', ex = 706, ey = 420;
   const EX = EKSPRESI[eyes] || EKSPRESI.dot;
