@@ -1,0 +1,2485 @@
+{
+"duration": 162.453,
+"lines": [
+{
+"who": "N",
+"text": "Raka itu nggak pernah nangis.",
+"t0": 0.0,
+"t1": 1.661,
+"words": [
+[
+"Raka",
+0.0
+],
+[
+"itu",
+0.332
+],
+[
+"nggak",
+0.664
+],
+[
+"pernah",
+0.83
+],
+[
+"nangis.",
+1.163
+]
+]
+},
+{
+"who": "N",
+"text": "Jatuh dari motor, nggak nangis.",
+"t0": 1.835,
+"t1": 3.435,
+"words": [
+[
+"Jatuh",
+1.835
+],
+[
+"dari",
+2.126
+],
+[
+"motor,",
+2.417
+],
+[
+"nggak",
+2.853
+],
+[
+"nangis.",
+2.998
+]
+]
+},
+{
+"who": "N",
+"text": "Diputusin pacar, cuma bilang,",
+"t0": 3.609,
+"t1": 5.087,
+"words": [
+[
+"Diputusin",
+3.609
+],
+[
+"pacar,",
+4.101
+],
+[
+"cuma",
+4.471
+],
+[
+"bilang,",
+4.717
+]
+]
+},
+{
+"who": "R",
+"text": "Oh.",
+"t0": 5.261,
+"t1": 5.652,
+"words": [
+[
+"Oh.",
+5.261
+]
+]
+},
+{
+"who": "N",
+"text": "Tapi hari ini, ada satu benda kecil yang bakal bikin dia kalah.",
+"t0": 5.826,
+"t1": 9.487,
+"words": [
+[
+"Tapi",
+5.826
+],
+[
+"hari",
+6.119
+],
+[
+"ini,",
+6.412
+],
+[
+"ada",
+6.851
+],
+[
+"satu",
+7.144
+],
+[
+"benda",
+7.437
+],
+[
+"kecil",
+7.73
+],
+[
+"yang",
+8.023
+],
+[
+"bakal",
+8.169
+],
+[
+"bikin",
+8.462
+],
+[
+"dia",
+8.755
+],
+[
+"kalah.",
+9.048
+]
+]
+},
+{
+"who": "N",
+"text": "Jam tiga pagi, dapur rumah udah nyala.",
+"t0": 9.661,
+"t1": 11.835,
+"words": [
+[
+"Jam",
+9.661
+],
+[
+"tiga",
+9.806
+],
+[
+"pagi,",
+10.096
+],
+[
+"dapur",
+10.53
+],
+[
+"rumah",
+10.82
+],
+[
+"udah",
+11.11
+],
+[
+"nyala.",
+11.4
+]
+]
+},
+{
+"who": "N",
+"text": "Ibu lagi masak.",
+"t0": 12.009,
+"t1": 12.8,
+"words": [
+[
+"Ibu",
+12.009
+],
+[
+"lagi",
+12.235
+],
+[
+"masak.",
+12.461
+]
+]
+},
+{
+"who": "N",
+"text": "Telur balado, orek tempe, sama nasi yang masih ngebul.",
+"t0": 12.974,
+"t1": 16.174,
+"words": [
+[
+"Telur",
+12.974
+],
+[
+"balado,",
+13.279
+],
+[
+"orek",
+13.888
+],
+[
+"tempe,",
+14.193
+],
+[
+"sama",
+14.65
+],
+[
+"nasi",
+14.955
+],
+[
+"yang",
+15.26
+],
+[
+"masih",
+15.412
+],
+[
+"ngebul.",
+15.717
+]
+]
+},
+{
+"who": "N",
+"text": "Raka keluar kamar, mukanya datar.",
+"t0": 16.348,
+"t1": 18.165,
+"words": [
+[
+"Raka",
+16.348
+],
+[
+"keluar",
+16.607
+],
+[
+"kamar,",
+16.997
+],
+[
+"mukanya",
+17.386
+],
+[
+"datar.",
+17.776
+]
+]
+},
+{
+"who": "R",
+"text": "Nggak usah repot, Bu. Di Jakarta banyak makanan.",
+"t0": 18.339,
+"t1": 20.626,
+"words": [
+[
+"Nggak",
+18.339
+],
+[
+"usah",
+18.466
+],
+[
+"repot,",
+18.72
+],
+[
+"Bu.",
+19.101
+],
+[
+"Di",
+19.356
+],
+[
+"Jakarta",
+19.483
+],
+[
+"banyak",
+19.864
+],
+[
+"makanan.",
+20.118
+]
+]
+},
+{
+"who": "N",
+"text": "Ibu nggak nengok.",
+"t0": 20.8,
+"t1": 21.513,
+"words": [
+[
+"Ibu",
+20.8
+],
+[
+"nggak",
+21.038
+],
+[
+"nengok.",
+21.157
+]
+]
+},
+{
+"who": "I",
+"text": "Banyak. Tapi yang masak Ibu, ada?",
+"t0": 21.687,
+"t1": 23.974,
+"words": [
+[
+"Banyak.",
+21.687
+],
+[
+"Tapi",
+22.177
+],
+[
+"yang",
+22.504
+],
+[
+"masak",
+22.667
+],
+[
+"Ibu,",
+22.994
+],
+[
+"ada?",
+23.484
+]
+]
+},
+{
+"who": "N",
+"text": "Raka diem. Kalah satu kosong.",
+"t0": 24.148,
+"t1": 25.965,
+"words": [
+[
+"Raka",
+24.148
+],
+[
+"diem.",
+24.451
+],
+[
+"Kalah",
+24.905
+],
+[
+"satu",
+25.208
+],
+[
+"kosong.",
+25.511
+]
+]
+},
+{
+"who": "N",
+"text": "Di teras, Bapak lagi ngelap motor tuanya.",
+"t0": 26.139,
+"t1": 28.304,
+"words": [
+[
+"Di",
+26.139
+],
+[
+"teras,",
+26.274
+],
+[
+"Bapak",
+26.68
+],
+[
+"lagi",
+26.951
+],
+[
+"ngelap",
+27.222
+],
+[
+"motor",
+27.492
+],
+[
+"tuanya.",
+27.763
+]
+]
+},
+{
+"who": "N",
+"text": "Motor itu nggak pernah dilap, kecuali lebaran.",
+"t0": 28.478,
+"t1": 30.826,
+"words": [
+[
+"Motor",
+28.478
+],
+[
+"itu",
+28.739
+],
+[
+"nggak",
+29.0
+],
+[
+"pernah",
+29.13
+],
+[
+"dilap,",
+29.391
+],
+[
+"kecuali",
+29.783
+],
+[
+"lebaran.",
+30.304
+]
+]
+},
+{
+"who": "N",
+"text": "Di atas kepala Bapak, ada sangkar burung.",
+"t0": 31.0,
+"t1": 33.043,
+"words": [
+[
+"Di",
+31.0
+],
+[
+"atas",
+31.128
+],
+[
+"kepala",
+31.383
+],
+[
+"Bapak,",
+31.766
+],
+[
+"ada",
+32.149
+],
+[
+"sangkar",
+32.405
+],
+[
+"burung.",
+32.66
+]
+]
+},
+{
+"who": "N",
+"text": "Kosong.",
+"t0": 33.217,
+"t1": 33.696,
+"words": [
+[
+"Kosong.",
+33.217
+]
+]
+},
+{
+"who": "N",
+"text": "Padahal di situ biasanya ada perkutut kesayangannya.",
+"t0": 33.87,
+"t1": 36.696,
+"words": [
+[
+"Padahal",
+33.87
+],
+[
+"di",
+34.273
+],
+[
+"situ",
+34.408
+],
+[
+"biasanya",
+34.677
+],
+[
+"ada",
+35.215
+],
+[
+"perkutut",
+35.484
+],
+[
+"kesayangannya.",
+35.888
+]
+]
+},
+{
+"who": "N",
+"text": "Tujuh tahun dipelihara, tiap pagi diajak ngobrol, lebih sering daripada Raka.",
+"t0": 36.87,
+"t1": 41.122,
+"words": [
+[
+"Tujuh",
+36.87
+],
+[
+"tahun",
+37.144
+],
+[
+"dipelihara,",
+37.418
+],
+[
+"tiap",
+38.241
+],
+[
+"pagi",
+38.516
+],
+[
+"diajak",
+38.79
+],
+[
+"ngobrol,",
+39.201
+],
+[
+"lebih",
+39.613
+],
+[
+"sering",
+39.887
+],
+[
+"daripada",
+40.162
+],
+[
+"Raka.",
+40.71
+]
+]
+},
+{
+"who": "R",
+"text": "Burungnya mana, Pak?",
+"t0": 41.296,
+"t1": 42.165,
+"words": [
+[
+"Burungnya",
+41.296
+],
+[
+"mana,",
+41.622
+],
+[
+"Pak?",
+41.948
+]
+]
+},
+{
+"who": "P",
+"text": "Lagi main,",
+"t0": 42.339,
+"t1": 42.739,
+"words": [
+[
+"Lagi",
+42.339
+],
+[
+"main,",
+42.499
+]
+]
+},
+{
+"who": "N",
+"text": "jawab Bapak. Raka ngangguk aja.",
+"t0": 42.739,
+"t1": 44.878,
+"words": [
+[
+"jawab",
+42.739
+],
+[
+"Bapak.",
+43.096
+],
+[
+"Raka",
+43.63
+],
+[
+"ngangguk",
+43.987
+],
+[
+"aja.",
+44.343
+]
+]
+},
+{
+"who": "N",
+"text": "Dia nggak mikir, burung mana yang main nggak pulang.",
+"t0": 45.052,
+"t1": 47.461,
+"words": [
+[
+"Dia",
+45.052
+],
+[
+"nggak",
+45.336
+],
+[
+"mikir,",
+45.477
+],
+[
+"burung",
+45.902
+],
+[
+"mana",
+46.186
+],
+[
+"yang",
+46.469
+],
+[
+"main",
+46.611
+],
+[
+"nggak",
+46.894
+],
+[
+"pulang.",
+47.036
+]
+]
+},
+{
+"who": "N",
+"text": "Jam lima, mereka berangkat.",
+"t0": 47.635,
+"t1": 48.93,
+"words": [
+[
+"Jam",
+47.635
+],
+[
+"lima,",
+47.753
+],
+[
+"mereka",
+48.106
+],
+[
+"berangkat.",
+48.459
+]
+]
+},
+{
+"who": "N",
+"text": "Di jalan, Raka lewat sekolahnya,",
+"t0": 49.104,
+"t1": 50.948,
+"words": [
+[
+"Di",
+49.104
+],
+[
+"jalan,",
+49.246
+],
+[
+"Raka",
+49.672
+],
+[
+"lewat",
+49.955
+],
+[
+"sekolahnya,",
+50.239
+]
+]
+},
+{
+"who": "N",
+"text": "lewat lapangan tempat dia main bola,",
+"t0": 51.07,
+"t1": 52.67,
+"words": [
+[
+"lewat",
+51.07
+],
+[
+"lapangan",
+51.298
+],
+[
+"tempat",
+51.641
+],
+[
+"dia",
+51.87
+],
+[
+"main",
+52.098
+],
+[
+"bola,",
+52.327
+]
+]
+},
+{
+"who": "N",
+"text": "lewat warung yang masih nyimpen utangnya.",
+"t0": 52.8,
+"t1": 54.704,
+"words": [
+[
+"lewat",
+52.8
+],
+[
+"warung",
+53.093
+],
+[
+"yang",
+53.386
+],
+[
+"masih",
+53.532
+],
+[
+"nyimpen",
+53.825
+],
+[
+"utangnya.",
+54.118
+]
+]
+},
+{
+"who": "N",
+"text": "Biasanya semua itu biasa aja.",
+"t0": 54.878,
+"t1": 56.678,
+"words": [
+[
+"Biasanya",
+54.878
+],
+[
+"semua",
+55.358
+],
+[
+"itu",
+55.718
+],
+[
+"biasa",
+55.958
+],
+[
+"aja.",
+56.318
+]
+]
+},
+{
+"who": "N",
+"text": "Pagi ini, rasanya kaya pamit satu-satu.",
+"t0": 56.852,
+"t1": 59.122,
+"words": [
+[
+"Pagi",
+56.852
+],
+[
+"ini,",
+57.119
+],
+[
+"rasanya",
+57.52
+],
+[
+"kaya",
+57.92
+],
+[
+"pamit",
+58.187
+],
+[
+"satu-satu.",
+58.454
+]
+]
+},
+{
+"who": "N",
+"text": "Sampai stasiun, Ibu mulai.",
+"t0": 59.296,
+"t1": 60.765,
+"words": [
+[
+"Sampai",
+59.296
+],
+[
+"stasiun,",
+59.635
+],
+[
+"Ibu",
+60.087
+],
+[
+"mulai.",
+60.313
+]
+]
+},
+{
+"who": "I",
+"text": "Jangan telat makan.",
+"t0": 60.939,
+"t1": 61.904,
+"words": [
+[
+"Jangan",
+60.939
+],
+[
+"telat",
+61.215
+],
+[
+"makan.",
+61.491
+]
+]
+},
+{
+"who": "R",
+"text": "Iya.",
+"t0": 62.078,
+"t1": 62.643,
+"words": [
+[
+"Iya.",
+62.078
+]
+]
+},
+{
+"who": "I",
+"text": "Jangan begadang.",
+"t0": 62.817,
+"t1": 63.713,
+"words": [
+[
+"Jangan",
+62.817
+],
+[
+"begadang.",
+63.116
+]
+]
+},
+{
+"who": "R",
+"text": "Iya.",
+"t0": 63.861,
+"t1": 64.435,
+"words": [
+[
+"Iya.",
+63.861
+]
+]
+},
+{
+"who": "I",
+"text": "Kalau sakit, bilang.",
+"t0": 64.6,
+"t1": 66.009,
+"words": [
+[
+"Kalau",
+64.6
+],
+[
+"sakit,",
+65.07
+],
+[
+"bilang.",
+65.539
+]
+]
+},
+{
+"who": "R",
+"text": "Iya, Bu.",
+"t0": 66.183,
+"t1": 66.878,
+"words": [
+[
+"Iya,",
+66.183
+],
+[
+"Bu.",
+66.6
+]
+]
+},
+{
+"who": "I",
+"text": "Kalau nggak punya duit, bilang.",
+"t0": 67.035,
+"t1": 68.643,
+"words": [
+[
+"Kalau",
+67.035
+],
+[
+"nggak",
+67.437
+],
+[
+"punya",
+67.571
+],
+[
+"duit,",
+67.839
+],
+[
+"bilang.",
+68.241
+]
+]
+},
+{
+"who": "N",
+"text": "Yang ini Raka nggak jawab.",
+"t0": 68.817,
+"t1": 70.165,
+"words": [
+[
+"Yang",
+68.817
+],
+[
+"ini",
+68.967
+],
+[
+"Raka",
+69.267
+],
+[
+"nggak",
+69.566
+],
+[
+"jawab.",
+69.716
+]
+]
+},
+{
+"who": "N",
+"text": "Peluit bunyi.",
+"t0": 70.339,
+"t1": 71.087,
+"words": [
+[
+"Peluit",
+70.339
+],
+[
+"bunyi.",
+70.713
+]
+]
+},
+{
+"who": "N",
+"text": "Bapak yang dari tadi diem, tiba-tiba ngajak salaman.",
+"t0": 71.261,
+"t1": 73.574,
+"words": [
+[
+"Bapak",
+71.261
+],
+[
+"yang",
+71.492
+],
+[
+"dari",
+71.608
+],
+[
+"tadi",
+71.839
+],
+[
+"diem,",
+72.07
+],
+[
+"tiba-tiba",
+72.417
+],
+[
+"ngajak",
+72.88
+],
+[
+"salaman.",
+73.111
+]
+]
+},
+{
+"who": "N",
+"text": "Di tangannya ada amplop. Lecek, dilipat dua.",
+"t0": 73.748,
+"t1": 76.33,
+"words": [
+[
+"Di",
+73.748
+],
+[
+"tangannya",
+73.891
+],
+[
+"ada",
+74.322
+],
+[
+"amplop.",
+74.609
+],
+[
+"Lecek,",
+75.039
+],
+[
+"dilipat",
+75.47
+],
+[
+"dua.",
+75.9
+]
+]
+},
+{
+"who": "P",
+"text": "Buat jaga-jaga.",
+"t0": 76.504,
+"t1": 77.409,
+"words": [
+[
+"Buat",
+76.504
+],
+[
+"jaga-jaga.",
+76.763
+]
+]
+},
+{
+"who": "R",
+"text": "Bapak sendiri gimana?",
+"t0": 77.583,
+"t1": 78.487,
+"words": [
+[
+"Bapak",
+77.583
+],
+[
+"sendiri",
+77.784
+],
+[
+"gimana?",
+78.085
+]
+]
+},
+{
+"who": "P",
+"text": "Bapak gampang.",
+"t0": 78.661,
+"t1": 79.661,
+"words": [
+[
+"Bapak",
+78.661
+],
+[
+"gampang.",
+79.061
+]
+]
+},
+{
+"who": "N",
+"text": "Dua kata itu selalu keluar tiap Bapak lagi susah.",
+"t0": 79.835,
+"t1": 82.53,
+"words": [
+[
+"Dua",
+79.835
+],
+[
+"kata",
+80.092
+],
+[
+"itu",
+80.348
+],
+[
+"selalu",
+80.605
+],
+[
+"keluar",
+80.99
+],
+[
+"tiap",
+81.375
+],
+[
+"Bapak",
+81.632
+],
+[
+"lagi",
+81.889
+],
+[
+"susah.",
+82.145
+]
+]
+},
+{
+"who": "N",
+"text": "Kereta mulai jalan.",
+"t0": 82.704,
+"t1": 83.6,
+"words": [
+[
+"Kereta",
+82.704
+],
+[
+"mulai",
+83.003
+],
+[
+"jalan.",
+83.301
+]
+]
+},
+{
+"who": "N",
+"text": "Ibu ikut jalan di samping jendela, mulutnya masih ngomong, suaranya udah nggak kedengeran.",
+"t0": 83.774,
+"t1": 87.852,
+"words": [
+[
+"Ibu",
+83.774
+],
+[
+"ikut",
+84.021
+],
+[
+"jalan",
+84.268
+],
+[
+"di",
+84.515
+],
+[
+"samping",
+84.639
+],
+[
+"jendela,",
+84.886
+],
+[
+"mulutnya",
+85.381
+],
+[
+"masih",
+85.751
+],
+[
+"ngomong,",
+85.998
+],
+[
+"suaranya",
+86.369
+],
+[
+"udah",
+86.864
+],
+[
+"nggak",
+87.111
+],
+[
+"kedengeran.",
+87.234
+]
+]
+},
+{
+"who": "N",
+"text": "Makin lama, jalannya makin cepet.",
+"t0": 88.026,
+"t1": 89.8,
+"words": [
+[
+"Makin",
+88.026
+],
+[
+"lama,",
+88.299
+],
+[
+"jalannya",
+88.708
+],
+[
+"makin",
+89.118
+],
+[
+"cepet.",
+89.391
+]
+]
+},
+{
+"who": "N",
+"text": "Bapak nggak ikut.",
+"t0": 89.974,
+"t1": 90.661,
+"words": [
+[
+"Bapak",
+89.974
+],
+[
+"nggak",
+90.203
+],
+[
+"ikut.",
+90.317
+]
+]
+},
+{
+"who": "N",
+"text": "Bapak cuma berdiri, tangannya di belakang,",
+"t0": 90.835,
+"t1": 93.148,
+"words": [
+[
+"Bapak",
+90.835
+],
+[
+"cuma",
+91.124
+],
+[
+"berdiri,",
+91.413
+],
+[
+"tangannya",
+91.991
+],
+[
+"di",
+92.425
+],
+[
+"belakang,",
+92.57
+]
+]
+},
+{
+"who": "N",
+"text": "makin kecil, makin kecil, terus hilang.",
+"t0": 93.148,
+"t1": 95.617,
+"words": [
+[
+"makin",
+93.148
+],
+[
+"kecil,",
+93.477
+],
+[
+"makin",
+93.971
+],
+[
+"kecil,",
+94.3
+],
+[
+"terus",
+94.794
+],
+[
+"hilang.",
+95.123
+]
+]
+},
+{
+"who": "N",
+"text": "Ibu di kursi depan nanya,",
+"t0": 95.791,
+"t1": 96.87,
+"words": [
+[
+"Ibu",
+95.791
+],
+[
+"di",
+96.007
+],
+[
+"kursi",
+96.115
+],
+[
+"depan",
+96.33
+],
+[
+"nanya,",
+96.546
+]
+]
+},
+{
+"who": "T",
+"text": "Nangis, Mas?",
+"t0": 97.043,
+"t1": 97.713,
+"words": [
+[
+"Nangis,",
+97.043
+],
+[
+"Mas?",
+97.445
+]
+]
+},
+{
+"who": "N",
+"text": "Raka jawab datar,",
+"t0": 97.887,
+"t1": 98.765,
+"words": [
+[
+"Raka",
+97.887
+],
+[
+"jawab",
+98.138
+],
+[
+"datar,",
+98.389
+]
+]
+},
+{
+"who": "R",
+"text": "Kelilipan.",
+"t0": 98.939,
+"t1": 99.617,
+"words": [
+[
+"Kelilipan.",
+98.939
+]
+]
+},
+{
+"who": "N",
+"text": "Satu jam, sawah.",
+"t0": 99.791,
+"t1": 101.07,
+"words": [
+[
+"Satu",
+99.791
+],
+[
+"jam,",
+100.157
+],
+[
+"sawah.",
+100.522
+]
+]
+},
+{
+"who": "N",
+"text": "Dua jam, gunung.",
+"t0": 101.243,
+"t1": 102.391,
+"words": [
+[
+"Dua",
+101.243
+],
+[
+"jam,",
+101.571
+],
+[
+"gunung.",
+101.899
+]
+]
+},
+{
+"who": "N",
+"text": "Tiga jam, perutnya bunyi.",
+"t0": 102.548,
+"t1": 104.217,
+"words": [
+[
+"Tiga",
+102.548
+],
+[
+"jam,",
+102.882
+],
+[
+"perutnya",
+103.216
+],
+[
+"bunyi.",
+103.717
+]
+]
+},
+{
+"who": "N",
+"text": "Raka buka bekal dari Ibu.",
+"t0": 104.391,
+"t1": 105.583,
+"words": [
+[
+"Raka",
+104.391
+],
+[
+"buka",
+104.608
+],
+[
+"bekal",
+104.825
+],
+[
+"dari",
+105.041
+],
+[
+"Ibu.",
+105.258
+]
+]
+},
+{
+"who": "N",
+"text": "Bungkusan daun pisang, masih anget.",
+"t0": 105.757,
+"t1": 107.339,
+"words": [
+[
+"Bungkusan",
+105.757
+],
+[
+"daun",
+106.122
+],
+[
+"pisang,",
+106.365
+],
+[
+"masih",
+106.73
+],
+[
+"anget.",
+106.974
+]
+]
+},
+{
+"who": "N",
+"text": "Dan di bawahnya, ada kertas sobekan buku tulis.",
+"t0": 107.513,
+"t1": 109.991,
+"words": [
+[
+"Dan",
+107.513
+],
+[
+"di",
+107.651
+],
+[
+"bawahnya,",
+107.788
+],
+[
+"ada",
+108.339
+],
+[
+"kertas",
+108.614
+],
+[
+"sobekan",
+108.89
+],
+[
+"buku",
+109.303
+],
+[
+"tulis.",
+109.578
+]
+]
+},
+{
+"who": "N",
+"text": "Tulisan Ibu. Miring-miring, hurufnya gede.",
+"t0": 110.165,
+"t1": 112.696,
+"words": [
+[
+"Tulisan",
+110.165
+],
+[
+"Ibu.",
+110.612
+],
+[
+"Miring-miring,",
+111.058
+],
+[
+"hurufnya",
+111.803
+],
+[
+"gede.",
+112.249
+]
+]
+},
+{
+"who": "I",
+"text": "Ka, Ibu nggak berani ngomong di depan kamu.",
+"t0": 112.87,
+"t1": 114.843,
+"words": [
+[
+"Ka,",
+112.87
+],
+[
+"Ibu",
+113.116
+],
+[
+"nggak",
+113.363
+],
+[
+"berani",
+113.486
+],
+[
+"ngomong",
+113.857
+],
+[
+"di",
+114.103
+],
+[
+"depan",
+114.227
+],
+[
+"kamu.",
+114.473
+]
+]
+},
+{
+"who": "I",
+"text": "Takut kamu nggak jadi berangkat.",
+"t0": 115.017,
+"t1": 116.157,
+"words": [
+[
+"Takut",
+115.017
+],
+[
+"kamu",
+115.225
+],
+[
+"nggak",
+115.432
+],
+[
+"jadi",
+115.535
+],
+[
+"berangkat.",
+115.742
+]
+]
+},
+{
+"who": "I",
+"text": "Uang di amplop itu dari burung Bapak.",
+"t0": 116.33,
+"t1": 118.174,
+"words": [
+[
+"Uang",
+116.33
+],
+[
+"di",
+116.594
+],
+[
+"amplop",
+116.725
+],
+[
+"itu",
+116.989
+],
+[
+"dari",
+117.252
+],
+[
+"burung",
+117.516
+],
+[
+"Bapak.",
+117.779
+]
+]
+},
+{
+"who": "I",
+"text": "Jangan bilang Bapak kalau kamu tahu.",
+"t0": 118.348,
+"t1": 119.791,
+"words": [
+[
+"Jangan",
+118.348
+],
+[
+"bilang",
+118.554
+],
+[
+"Bapak",
+118.76
+],
+[
+"kalau",
+118.966
+],
+[
+"kamu",
+119.276
+],
+[
+"tahu.",
+119.482
+]
+]
+},
+{
+"who": "I",
+"text": "Di sana nggak usah buru-buru sukses.",
+"t0": 119.965,
+"t1": 121.791,
+"words": [
+[
+"Di",
+119.965
+],
+[
+"sana",
+120.106
+],
+[
+"nggak",
+120.387
+],
+[
+"usah",
+120.527
+],
+[
+"buru-buru",
+120.808
+],
+[
+"sukses.",
+121.37
+]
+]
+},
+{
+"who": "I",
+"text": "Kalau capek, pulang aja.",
+"t0": 121.922,
+"t1": 123.409,
+"words": [
+[
+"Kalau",
+121.922
+],
+[
+"capek,",
+122.327
+],
+[
+"pulang",
+122.733
+],
+[
+"aja.",
+123.003
+]
+]
+},
+{
+"who": "I",
+"text": "Nasi di rumah masih ada.",
+"t0": 123.583,
+"t1": 124.922,
+"words": [
+[
+"Nasi",
+123.583
+],
+[
+"di",
+123.85
+],
+[
+"rumah",
+123.984
+],
+[
+"masih",
+124.252
+],
+[
+"ada.",
+124.52
+]
+]
+},
+{
+"who": "N",
+"text": "Raka baca sekali. Terus dia baca lagi.",
+"t0": 125.096,
+"t1": 127.339,
+"words": [
+[
+"Raka",
+125.096
+],
+[
+"baca",
+125.36
+],
+[
+"sekali.",
+125.624
+],
+[
+"Terus",
+126.151
+],
+[
+"dia",
+126.415
+],
+[
+"baca",
+126.679
+],
+[
+"lagi.",
+126.943
+]
+]
+},
+{
+"who": "N",
+"text": "Dia suap nasinya pelan-pelan, dan nasi itu mendadak susah banget ditelen.",
+"t0": 127.513,
+"t1": 131.165,
+"words": [
+[
+"Dia",
+127.513
+],
+[
+"suap",
+127.774
+],
+[
+"nasinya",
+128.035
+],
+[
+"pelan-pelan,",
+128.426
+],
+[
+"dan",
+129.078
+],
+[
+"nasi",
+129.209
+],
+[
+"itu",
+129.47
+],
+[
+"mendadak",
+129.73
+],
+[
+"susah",
+130.122
+],
+[
+"banget",
+130.383
+],
+[
+"ditelen.",
+130.643
+]
+]
+},
+{
+"who": "N",
+"text": "Air matanya jatuh, pas di atas telur balado.",
+"t0": 131.339,
+"t1": 133.704,
+"words": [
+[
+"Air",
+131.339
+],
+[
+"matanya",
+131.602
+],
+[
+"jatuh,",
+131.996
+],
+[
+"pas",
+132.39
+],
+[
+"di",
+132.522
+],
+[
+"atas",
+132.653
+],
+[
+"telur",
+132.916
+],
+[
+"balado.",
+133.179
+]
+]
+},
+{
+"who": "N",
+"text": "HP-nya bunyi. Ibu.",
+"t0": 133.878,
+"t1": 134.843,
+"words": [
+[
+"HP-nya",
+133.878
+],
+[
+"bunyi.",
+134.016
+],
+[
+"Ibu.",
+134.43
+]
+]
+},
+{
+"who": "I",
+"text": "Udah dimakan?",
+"t0": 135.017,
+"t1": 136.217,
+"words": [
+[
+"Udah",
+135.017
+],
+[
+"dimakan?",
+135.417
+]
+]
+},
+{
+"who": "R",
+"text": "Udah, Bu.",
+"t0": 136.391,
+"t1": 136.957,
+"words": [
+[
+"Udah,",
+136.391
+],
+[
+"Bu.",
+136.73
+]
+]
+},
+{
+"who": "I",
+"text": "Enak?",
+"t0": 137.13,
+"t1": 137.548,
+"words": [
+[
+"Enak?",
+137.13
+]
+]
+},
+{
+"who": "N",
+"text": "Raka nutup mulutnya, nahan suara.",
+"t0": 137.722,
+"t1": 139.539,
+"words": [
+[
+"Raka",
+137.722
+],
+[
+"nutup",
+137.981
+],
+[
+"mulutnya,",
+138.241
+],
+[
+"nahan",
+138.76
+],
+[
+"suara.",
+139.02
+]
+]
+},
+{
+"who": "R",
+"text": "Biasa aja.",
+"t0": 139.713,
+"t1": 140.426,
+"words": [
+[
+"Biasa",
+139.713
+],
+[
+"aja.",
+140.07
+]
+]
+},
+{
+"who": "I",
+"text": "Suaramu kenapa?",
+"t0": 140.6,
+"t1": 141.478,
+"words": [
+[
+"Suaramu",
+140.6
+],
+[
+"kenapa?",
+141.039
+]
+]
+},
+{
+"who": "R",
+"text": "Sinyal, Bu.",
+"t0": 141.652,
+"t1": 142.4,
+"words": [
+[
+"Sinyal,",
+141.652
+],
+[
+"Bu.",
+142.101
+]
+]
+},
+{
+"who": "N",
+"text": "Di ujung sana, Ibu diem lama.",
+"t0": 142.574,
+"t1": 144.47,
+"words": [
+[
+"Di",
+142.574
+],
+[
+"ujung",
+142.72
+],
+[
+"sana,",
+143.011
+],
+[
+"Ibu",
+143.449
+],
+[
+"diem",
+143.74
+],
+[
+"lama.",
+144.032
+]
+]
+},
+{
+"who": "I",
+"text": "Iya,",
+"t0": 144.643,
+"t1": 145.104,
+"words": [
+[
+"Iya,",
+144.643
+]
+]
+},
+{
+"who": "N",
+"text": "katanya pelan.",
+"t0": 145.278,
+"t1": 145.878,
+"words": [
+[
+"katanya",
+145.278
+],
+[
+"pelan.",
+145.578
+]
+]
+},
+{
+"who": "I",
+"text": "Di sini juga sinyalnya jelek.",
+"t0": 146.052,
+"t1": 147.287,
+"words": [
+[
+"Di",
+146.052
+],
+[
+"sini",
+146.164
+],
+[
+"juga",
+146.389
+],
+[
+"sinyalnya",
+146.613
+],
+[
+"jelek.",
+146.95
+]
+]
+},
+{
+"who": "N",
+"text": "Malemnya, Raka sampai di Jakarta.",
+"t0": 147.461,
+"t1": 149.47,
+"words": [
+[
+"Malemnya,",
+147.461
+],
+[
+"Raka",
+148.035
+],
+[
+"sampai",
+148.322
+],
+[
+"di",
+148.752
+],
+[
+"Jakarta.",
+148.896
+]
+]
+},
+{
+"who": "N",
+"text": "Lampunya banyak, orangnya lebih banyak, dan nggak ada satu pun yang nunggu dia.",
+"t0": 149.643,
+"t1": 154.122,
+"words": [
+[
+"Lampunya",
+149.643
+],
+[
+"banyak,",
+150.141
+],
+[
+"orangnya",
+150.639
+],
+[
+"lebih",
+151.136
+],
+[
+"banyak,",
+151.468
+],
+[
+"dan",
+151.966
+],
+[
+"nggak",
+152.131
+],
+[
+"ada",
+152.297
+],
+[
+"satu",
+152.629
+],
+[
+"pun",
+152.961
+],
+[
+"yang",
+153.127
+],
+[
+"nunggu",
+153.292
+],
+[
+"dia.",
+153.624
+]
+]
+},
+{
+"who": "N",
+"text": "Dia raba kantong celana, mau mastiin satu hal.",
+"t0": 154.296,
+"t1": 156.661,
+"words": [
+[
+"Dia",
+154.296
+],
+[
+"raba",
+154.545
+],
+[
+"kantong",
+154.794
+],
+[
+"celana,",
+155.043
+],
+[
+"mau",
+155.541
+],
+[
+"mastiin",
+155.789
+],
+[
+"satu",
+156.163
+],
+[
+"hal.",
+156.412
+]
+]
+},
+{
+"who": "N",
+"text": "Belum lima menit turun dari kereta, amplop dari Bapak udah nggak ada.",
+"t0": 156.835,
+"t1": 160.426,
+"words": [
+[
+"Belum",
+156.835
+],
+[
+"lima",
+157.111
+],
+[
+"menit",
+157.387
+],
+[
+"turun",
+157.664
+],
+[
+"dari",
+157.94
+],
+[
+"kereta,",
+158.216
+],
+[
+"amplop",
+158.769
+],
+[
+"dari",
+159.045
+],
+[
+"Bapak",
+159.321
+],
+[
+"udah",
+159.597
+],
+[
+"nggak",
+159.874
+],
+[
+"ada.",
+160.012
+]
+]
+},
+{
+"who": "N",
+"text": "Bersambung.",
+"t0": 160.6,
+"t1": 161.253,
+"words": [
+[
+"Bersambung.",
+160.6
+]
+]
+}
+]
+}
