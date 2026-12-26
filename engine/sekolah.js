@@ -161,8 +161,8 @@ const tiangListrik = (x, z) => { CY(0.045, 3.4, M('#6a5a48'), x, 1.7, z); BX(0.6
 const rumah = (x, z, col, atap) => { BX(1.7, 1.4, 0.3, M(col), x, 0.7, z); BX(0.4, 0.95, 0.04, M('#5a3a22'), x - 0.4, 0.48, z + 0.17); BX(0.55, 0.45, 0.04, M('#35506e'), x + 0.35, 0.8, z + 0.17); BX(0.57, 0.03, 0.05, M('#f6efe0'), x + 0.35, 0.8, z + 0.19); roof(1.9, 0.8, 0.5, x, 1.45, z + 0.35); };
 
 
-const [YARD, KOR, KLS, KTN] = [0, 50, 90, 130];
-Object.assign(sun.shadow.camera, { left: -32, right: 32, top: 32, bottom: -32, far: 120 }); sun.shadow.camera.updateProjectionMatrix(); sun.shadow.mapSize.set(4096, 4096);
+const [YARD, KOR, KLS, KTN] = [0, 300, 340, 380];
+Object.assign(sun.shadow.camera, { left: -48, right: 48, top: 48, bottom: -48, far: 160 }); sun.shadow.camera.updateProjectionMatrix(); sun.shadow.mapSize.set(4096, 4096);
 // seragam untuk orang latar
 for (let i = 0; i < 16; i++) { const cewek = i % 2 === 0; LOOKS[i] = { skin: SKINS[i % 5], shirt: '#f6f6f1', neck: '#c9ccd2', collar: '#ffffff', pants: '#8b929c', sma: true, ...(cewek ? (i % 6 === 4 ? { hair: '#22130d', long: true } : { hijab: '#f4f4f0' }) : { hair: ['#22130d', '#1a1210'][i % 4 === 1 ? 0 : 1], ...(i % 5 === 3 ? { glasses: true } : {}) }) }; }
 LOOKS[16] = { skin: '#d9a675', shirt: '#8a5a2a', stripes: '#e8b02c', collar: '#c9a05a', pants: '#3b3b44', hair: '#1a1210', glasses: true, stache: true };
@@ -174,56 +174,73 @@ const semak = (x, z, s = 1) => { for (let k = 0; k < 4; k++) SP(0.2 * s, M(['#3f
 const bangku = (x, z, ry = 0) => { const g = group(x, 0, z); g.rotation.y = ry; g.userData.h = 1; BX(1.2, 0.06, 0.34, M('#8a5a34'), 0, 0.42, 0, g); BX(1.2, 0.22, 0.05, M('#8a5a34'), 0, 0.68, -0.17, g); for (const a of [-0.5, 0.5]) BX(0.07, 0.4, 0.3, M('#3a4048'), a, 0.2, 0, g); };
 
 // ---------- halaman, gedung, gerbang ----------
-const K = 1.75, awalHalaman = scene.children.length;
-{ const X = YARD; flat(80, 70, '#7faa55', X, -0.09, -6); tiles(X, ['#cfcac2', '#c4bfb6', '#d6d1c8'], -11.5, -8.0, 47, 27, 0.5, 0.5); flat(23.5, 13.5, '#bdb8ae', X, -0.004, -1.5);
-  flat(40, 3.4, '#5d626b', X, -0.03, 7.4); for (let x = -13; x < 13; x += 1.6) flat(0.7, 0.09, '#f4f2ea', X + x, -0.02, 7.4);
-  const dinding = M('#f6ead0'), aksen = M('#2f7f8f'), lis = M('#ffffff');
-  // satu sayap 2 lantai: dinding di z lokal 0, teras ke arah +z
-  const FH = 2.0;
-  const sayap = (px, pz, ry, w, label, gap) => { const g = group(px, 0, pz); g.rotation.y = ry; g.updateMatrixWorld(true);
-    const n = Math.round(w / 1.45), sw = w / n;
-    for (const lantai of [0, 1]) { const y = lantai * FH; BX(w, FH, 1.4, dinding, 0, y + FH / 2, -0.7, g); BX(w + 0.1, 0.14, 1.45, lis, 0, y + FH, 0.65, g); BX(w + 0.1, 0.16, 0.06, aksen, 0, y + FH, 1.38, g);
-      for (let i = 0; i < n; i++) { const x = -w / 2 + (i + 0.5) * sw; BX(0.42, 1.3, 0.03, aksen, x - 0.34, y + 0.67, 0.02, g); SP(0.025, M('#e8c25a'), x - 0.2, y + 0.67, 0.06, g); jendela(x + 0.24, y + 1.05, 0.02, 0.58, 0.62, g); sign(0.4, 0.13, label + (lantai * n + i + 1), '#ffffff', '#1d2a38', x - 0.34, y + 1.55, 0.055, g); }
-      for (let i = 0; i <= n; i++) CY(0.06, FH, lis, -w / 2 + i * sw, y + FH / 2, 1.27, g); }
-    for (let x = -w / 2; x <= w / 2; x += 0.2) if (!(gap && Math.abs(x - gap) < 0.45)) CY(0.01, 0.44, aksen, x, FH + 0.28, 1.34, g);
-    const rail = (a, b) => BX(b - a, 0.05, 0.05, lis, (a + b) / 2, FH + 0.51, 1.34, g); if (gap) { rail(-w / 2, gap - 0.45); rail(gap + 0.45, w / 2); } else rail(-w / 2, w / 2);
-    roof(w + 0.3, 2.3, 0.36, 0, FH * 2 + 0.12, 1.55, g);
+{ const X = YARD, FH = 3.3;
+  const dinding = M('#f4ead2'), aksen = M('#1f7a5a'), lis = M('#ffffff'), kaca = M('#33536e'), pintu = M('#2a6f57'), besi = M('#2a3340');
+  // deretan batang tegak (pagar/railing) sekali gambar
+  const jeruji = (list, r, h, mat, parent = scene) => { const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(r, r, h, 6), mat, list.length), d = new THREE.Object3D(); list.forEach((p, i) => { d.position.set(...p); d.updateMatrix(); im.setMatrixAt(i, d.matrix); }); im.castShadow = true; parent.add(im); };
+  // ---- tanah, halaman, jalan ----
+  flat(240, 240, '#8d9a7c', X, -0.12, -20);
+  tiles(X, ['#cbc7bf', '#c3beb4', '#d2cec5'], -29.5, -37, 60, 52, 1, 1); flat(60, 52, '#b4afa5', X, -0.008, -11.5);
+  flat(140, 1.8, '#c9c4ba', X, -0.02, 15.6); flat(140, 8, '#575c65', X, -0.02, 20.5); for (let x = -60; x < 60; x += 3) flat(1.4, 0.16, '#f4f2ea', X + x, -0.01, 20.5);
+  // ---- blok kelas bertingkat: muka di z lokal 0, koridor ke +z ----
+  const blok = (px, pz, ry, w, lantai, kelas) => { const g = group(px, 0, pz); g.rotation.y = ry; g.updateMatrixWorld(true);
+    const n = Math.floor(w / 3.6), sw = w / n, posts = [], H = lantai * FH;
+    BX(w, H, 6, dinding, 0, H / 2, -3, g);
+    for (let l = 0; l < lantai; l++) { const y = l * FH;
+      for (let i = 0; i < n; i++) { const x = -w / 2 + (i + 0.5) * sw;
+        BX(1.1, 2.3, 0.05, pintu, x - 0.95, y + 1.15, 0.02, g); SP(0.04, M('#e8c25a'), x - 0.55, y + 1.1, 0.07, g);
+        BX(1.75, 1.25, 0.04, lis, x + 0.62, y + 1.65, 0.02, g); BX(1.63, 1.13, 0.02, kaca, x + 0.62, y + 1.65, 0.05, g); for (const a of [-0.28, 0.28]) BX(0.04, 1.13, 0.02, lis, x + 0.62 + a, y + 1.65, 0.07, g); BX(1.63, 0.04, 0.02, lis, x + 0.62, y + 1.85, 0.07, g);
+        sign(0.8, 0.26, kelas + ' ' + (l * n + i + 1), '#ffffff', '#1d2a38', x - 0.95, y + 2.6, 0.06, g); }
+      if (l) { BX(w, 0.22, 2.3, lis, 0, y - 0.11, 1.15, g); BX(w, 0.32, 0.1, aksen, 0, y + 0.05, 2.3, g); BX(w, 0.08, 0.1, lis, 0, y + 0.95, 2.3, g); for (let x = -w / 2 + 0.1; x < w / 2; x += 0.28) posts.push([x, y + 0.56, 2.3]); }
+      for (let i = 0; i <= n; i++) BX(0.24, FH, 0.24, lis, -w / 2 + i * sw, y + FH / 2, 2.2, g); }
+    jeruji(posts, 0.022, 0.74, aksen, g);
+    BX(w, 0.35, 2.5, aksen, 0, H + 0.05, 1.15, g); BX(w, 0.04, 2.3, lis, 0, H - 0.14, 1.1, g); roof(w + 0.6, 9, 0.24, 0, H + 0.3, 2.7, g);
     return g; };
-  // tangga dari halaman ke teras lantai 2 (naik ke arah s)
-  const tangga = (x0, z, s) => { const N = 18, dx = 0.16, dy = FH / N; for (let i = 0; i < N; i++) { BX(dx + 0.02, dy * (i + 1), 0.75, M('#d9d2c0'), x0 + s * i * dx, dy * (i + 1) / 2, z); BX(dx + 0.03, 0.04, 0.78, aksen, x0 + s * i * dx, dy * (i + 1), z); if (i % 2 === 0) CY(0.014, 0.55, aksen, x0 + s * i * dx, dy * (i + 1) + 0.28, z + 0.34); } tube([[x0, dy + 0.56, z + 0.34], [x0 + s * (N - 1) * dx, FH + 0.56, z + 0.34]], 0.028, lis); };
-  const belakangL = sayap(-6.6, -8.6, 0, 8.6, 'XI-', 2.9), belakangR = sayap(6.6, -8.6, 0, 8.6, 'XII-', -2.9);
-  const sisiL = sayap(-11.0, -1.9, PI / 2, 10.8, 'X-'), sisiR = sayap(11.0, -1.9, -PI / 2, 10.8, 'IPS-');
-  tangga(-6.4, -6.9, 1); tangga(6.4, -6.9, -1);
-  // murid di teras lantai 2
-  const atas = (g, x, pose, i) => { const v = new THREE.Vector3(x, 0, 0.95).applyMatrix4(g.matrixWorld); mur(v.x, v.z, pose, i, { y: FH + 0.07 }); };
-  [[belakangL, -2.9, 'ngobrol'], [belakangL, -2.35, 'dengar'], [belakangL, -0.2, 'lambai'], [belakangL, 1.4, 'diam'], [belakangR, -1.3, 'lirik'], [belakangR, 0.6, 'ngobrol'], [belakangR, 1.15, 'dengar'], [belakangR, 3.0, 'hp'], [sisiL, -3.4, 'diam'], [sisiL, -1.75, 'ngobrol'], [sisiL, -1.25, 'dengar'], [sisiL, 1.5, 'lambai'], [sisiR, -2.6, 'hp'], [sisiR, 0.9, 'ngobrol'], [sisiR, 1.45, 'dengar'], [sisiR, 3.9, 'diam']].forEach(([g, x, p], i) => atas(g, x, p, i + 2));
-  // blok tengah (3 tingkat + atap)
-  BX(4.6, 5.6, 1.8, M('#fff4dc'), X, 2.8, -8.0); BX(4.8, 0.2, 2.1, aksen, X, 5.65, -7.95); roof(5.0, 1.9, 0.5, X, 6.05, -7.6);
-  BX(1.7, 1.7, 0.05, M('#35506e'), X, 0.85, -7.08); BX(0.05, 1.7, 0.06, lis, X, 0.85, -7.04); BX(2.2, 0.16, 0.8, aksen, X, 1.85, -6.8); for (const x of [-1.0, 1.0]) CY(0.07, 1.8, lis, X + x, 0.9, -6.5);
-  for (const y of [2.6, 3.65]) for (const x of [-1.55, -0.52, 0.52, 1.55]) jendela(X + x, y, -7.08, 0.7, 0.72);
-  sign(4.0, 0.55, 'SMA NEGERI 1 NUSANTARA', '#1c4f8a', '#ffffff', X, 4.55, -7.06);
-  const jam = group(X, 5.15, -7.05); add(new THREE.CylinderGeometry(0.26, 0.26, 0.04, 32), M('#f4f2ea'), 0, 0, 0, jam).rotation.x = PI / 2; BX(0.15, 0.022, 0.01, M('#111'), 0.075, 0, 0.03, jam); BX(0.018, 0.19, 0.01, M('#111'), 0, 0.095, 0.03, jam);
-  tiangBendera(X - 1.2, -3.4);
-  // lapangan basket
-  flat(5.6, 4.4, '#d8743c', X + 4.6, -0.0, -2.9); for (const [w, d, x, z] of [[5.3, 0.05, 0, -2.05], [5.3, 0.05, 0, 2.05], [0.05, 4.1, -2.65, 0], [0.05, 4.1, 2.65, 0], [0.05, 4.1, 0, 0]]) flat(w, d, '#ffffff', X + 4.6 + x, 0.004, -2.9 + z);
-  const ring = add(new THREE.TorusGeometry(0.55, 0.025, 8, 32), M('#ffffff'), X + 4.6, 0.01, -2.9); ring.rotation.x = -PI / 2;
-  CY(0.05, 2.5, M('#5d646b'), X + 7.4, 1.25, -2.9); BX(0.06, 0.75, 1.1, M('#f4f2ea'), X + 7.3, 2.6, -2.9); add(new THREE.TorusGeometry(0.2, 0.02, 8, 24), M('#e8641c'), X + 7.05, 2.35, -2.9).rotation.x = PI / 2; SP(0.14, M('#d8641c'), X + 5.3, 0.14, -1.8);
-  // gerbang + pagar
-  for (const x of [-2.3, 2.3]) { BX(0.55, 2.5, 0.55, M('#c8584a'), X + x, 1.25, 4.6); BX(0.68, 0.14, 0.68, lis, X + x, 2.55, 4.6); SP(0.14, M('#fff2b0', 0.3, { emissive: '#ffe08a' }), X + x, 2.75, 4.6); }
-  BX(5.2, 0.55, 0.2, M('#1c4f8a'), X, 2.95, 4.6); sign(5.0, 0.45, 'SMA NEGERI 1 NUSANTARA', '#1c4f8a', '#ffd23f', X, 2.95, 4.72);
-  for (const s of [-1, 1]) { for (let i = 0; i < 50; i++) CY(0.016, 1.15, M('#2a3340'), X + s * (2.75 + i * 0.2), 0.62, 4.6); for (const y of [0.3, 1.05]) BX(9.9, 0.05, 0.04, M('#2a3340'), X + s * 7.65, y, 4.6); BX(10, 0.2, 0.3, M('#c8584a'), X + s * 7.65, 0.1, 4.6); }
-  for (const [x, ry] of [[-2.0, -1.25], [2.0, 1.25]]) { const g = group(X + x, 0, 4.6); g.rotation.y = ry; const dir = x < 0 ? 1 : -1; for (let i = 0; i < 9; i++) CY(0.016, 1.3, M('#2a3340'), dir * i * 0.2, 0.68, 0, g); for (const y of [0.25, 1.2]) BX(1.7, 0.05, 0.04, M('#2a3340'), dir * 0.8, y, 0, g); }
-  for (const [x, z, s] of [[-13.8, 3.4, 1.7], [13.8, 3.4, 1.7], [-14, -10, 2.2], [14, -10, 2.2], [0, -13.5, 2.8], [-7.5, -13, 2.5], [7.5, -13, 2.5], [-15, -3, 2], [15, -3, 2]]) tree(X + x, z, s);
-  for (const x of [-7.6, -6.2, -4.8, -3.4, 3.4, 4.8, 6.2, 7.6]) semak(X + x, -6.35);
-  for (let i = 0; i < 6; i++) { const m = motorSamping(scene, ['#2a3f78', '#c8342c', '#1d1f22', '#2f7f74'][i % 4]); m.g.position.set(X - 7.4, 0, -3.6 + i * 0.75); m.g.scale.setScalar(1.15); m.g.rotation.y = 0.25; m.g.userData.h = 1; }
-  sign(1.3, 0.3, 'PARKIR SISWA', '#ffd23f', '#1d2a38', X - 7.4, 1.35, -4.3);
-  bangku(X - 4.2, -1.2, 0.3); bangku(X - 3.4, -5.4);
-  [[-5.0, -5.0, 'ngobrol'], [-4.5, -5.0, 'dengar'], [-2.8, -4.2, 'lambai'], [1.9, -5.0, 'ngobrol'], [2.4, -5.0, 'dengar'], [3.6, -1.6, 'lambai'], [5.8, -3.6, 'lirik'], [-5.4, 0.4, 'hp'], [-4.4, 1.8, 'ngobrol'], [-3.9, 1.8, 'dengar'], [3.4, 1.4, 'diam'], [4.0, 1.4, 'ngobrol'], [-1.9, 3.2, 'tas'], [3.1, 2.4, 'tas'], [-1.0, -1.0, 'tas'], [1.0, -4.6, 'tas'], [-6.0, 6.0, 'tas'], [3.6, 6.1, 'lambai'], [-2.9, 5.4, 'ngobrol'], [0.3, -6.0, 'diam']].forEach(([x, z, p], i) => mur(X + x, z, p, i + 1));
-  extra(16, 'diam', X - 2.0, 0, -3.3); gerobak(X + 6.0, 5.7, 'CILOK - ES TEH', '#d8641c').userData.h = 1; extra(16, 'jual', X + 6.0, 0, 5.25);
+  const belakang = blok(X, -32, 0, 44, 4, 'XII'), kiri = blok(X - 24, -13, PI / 2, 32, 3, 'X'), kanan = blok(X + 24, -13, -PI / 2, 32, 3, 'XI');
+  // menara tangga di sudut
+  for (const s of [-1, 1]) { BX(5.6, 4 * FH + 1.2, 6, M('#1f7a5a'), X + s * 24.6, (4 * FH + 1.2) / 2, -32.6); for (let l = 0; l < 4; l++) for (const a of [-1.1, 0, 1.1]) BX(0.6, 1.9, 0.05, kaca, X + s * 24.6 + a, l * FH + 1.7, -29.56); BX(6, 0.3, 6.4, lis, X + s * 24.6, 4 * FH + 1.35, -32.6); CY(1.0, 1.5, M('#e8781c'), X + s * 24.6, 4 * FH + 2.4, -33); }
+  // ---- gedung utama di tengah ----
+  { const H = 4 * FH, z = -28.6; BX(12, H + 1.8, 2.6, M('#fff6e2'), X, (H + 1.8) / 2, z); BX(12.6, 0.4, 3.2, aksen, X, H + 1.95, z); roof(13, 6, 0.42, X, H + 2.2, z + 1.9);
+    for (const x of [-6.2, -3.6, 3.6, 6.2]) BX(0.6, H + 1.8, 0.5, aksen, X + x, (H + 1.8) / 2, z + 1.4);
+    for (let l = 1; l < 4; l++) for (const x of [-2.4, -0.8, 0.8, 2.4]) jendela(X + x, l * FH + 1.5, z + 1.32, 1.2, 1.5);
+    sign(9.6, 1.15, 'SMA NEGERI 1 NUSANTARA', '#135c43', '#ffffff', X, H + 0.75, z + 1.72);
+    const jam = group(X, H + 1.62, z + 1.74); add(new THREE.CylinderGeometry(0.32, 0.32, 0.05, 32), M('#f4f2ea'), 0, 0, 0, jam).rotation.x = PI / 2; BX(0.2, 0.03, 0.01, M('#111'), 0.09, 0, 0.04, jam); BX(0.025, 0.25, 0.01, M('#111'), 0, 0.12, 0.04, jam);
+    BX(6.4, 0.3, 2.2, aksen, X, 3.0, z + 2.2); for (const x of [-2.9, 2.9]) CY(0.14, 2.9, lis, X + x, 1.45, z + 3.0); BX(4.6, 2.7, 0.06, kaca, X, 1.35, z + 1.33); for (const x of [-1.15, 0, 1.15]) BX(0.08, 2.7, 0.08, lis, X + x, 1.35, z + 1.38);
+    for (let i = 0; i < 3; i++) BX(7.4 - i * 0.5, 0.14, 2.8 - i * 0.6, M('#d9d5cc'), X, 0.07 + i * 0.14, z + 2.5 - i * 0.3); }
+  // ---- lapangan ----
+  flat(24, 30, '#b8503c', X, 0.002, -10.5); flat(20, 26, '#2f8a68', X, 0.006, -10.5);
+  for (const [w, d, x, z] of [[18, 0.12, 0, -12], [18, 0.12, 0, 12], [0.12, 24, -9, 0], [0.12, 24, 9, 0], [18, 0.12, 0, 0]]) flat(w, d, '#ffffff', X + x, 0.012, -10.5 + z);
+  for (const [r, c, x, z] of [[2.4, '#ffffff', 0, 0], [3.4, '#ffd23f', 0, -12], [3.4, '#ffd23f', 0, 12]]) { const o = add(new THREE.TorusGeometry(r, 0.06, 6, 48, z ? PI : PI * 2), M(c), X + x, 0.016, -10.5 + z); o.rotation.x = z < 0 ? PI / 2 : -PI / 2; }
+  for (const s of [-1, 1]) { const x = X + s * 10.6; CY(0.1, 3.4, besi, x, 1.7, -10.5); BX(0.1, 1.2, 1.9, lis, x - s * 0.5, 3.5, -10.5); add(new THREE.TorusGeometry(0.34, 0.035, 8, 24), M('#e8641c'), x - s * 0.95, 3.1, -10.5).rotation.x = PI / 2; BX(0.55, 0.08, 0.08, besi, x - s * 0.25, 3.35, -10.5); }
+  // tiang bendera + mimbar upacara
+  BX(5, 0.35, 2.4, M('#d9d5cc'), X - 6, 0.17, -24.3); BX(2.2, 0.2, 2.2, M('#cfcac2'), X, 0.1, -24.3); CY(0.08, 10, M('#dfe4e8'), X, 5, -24.3); SP(0.14, M('#e8c25a'), X, 10.1, -24.3); BX(2.1, 0.7, 0.04, M('#d8241c'), X + 1.1, 9.55, -24.3); BX(2.1, 0.7, 0.04, M('#f8f8f4'), X + 1.1, 8.85, -24.3);
+  // ---- depan: gerbang, pagar, pos satpam, parkir, musala ----
+  for (const s of [-1, 1]) { BX(1.1, 4.4, 1.1, M('#135c43'), X + s * 4.6, 2.2, 14); BX(1.35, 0.25, 1.35, lis, X + s * 4.6, 4.5, 14); SP(0.24, M('#fff2b0', 0.3, { emissive: '#ffe08a' }), X + s * 4.6, 4.85, 14); }
+  BX(10.4, 1.1, 0.4, M('#135c43'), X, 5.0, 14); sign(10, 0.95, 'SMA NEGERI 1 NUSANTARA', '#135c43', '#ffd23f', X, 5.0, 14.22);
+  { const posts = []; for (const s of [-1, 1]) { for (let x = 5.3; x < 30; x += 0.24) posts.push([X + s * x, 1.35, 14]); BX(25, 0.1, 0.08, besi, X + s * 17.6, 1.95, 14); BX(25, 0.6, 0.45, M('#f4ead2'), X + s * 17.6, 0.3, 14); for (let x = 5.6; x < 31; x += 4) BX(0.5, 2.3, 0.5, M('#135c43'), X + s * x, 1.15, 14);
+      for (let x = 0; x < 3.4; x += 0.24) posts.push([X + s * (4.1 - 0.06), 1.15, 14 - 0.6 - x]); BX(0.08, 0.1, 3.5, besi, X + s * 4.04, 1.85, 11.7); } jeruji(posts, 0.025, 1.5, besi); }
+  BX(2.6, 2.6, 2.2, M('#f4ead2'), X + 7.6, 1.3, 11.6); BX(3.1, 0.22, 2.7, M('#c8342c'), X + 7.6, 2.72, 11.6); jendela(X + 7.6, 1.55, 12.72, 1.7, 0.95); sign(1.9, 0.34, 'POS SATPAM', '#ffffff', '#1d2a38', X + 7.6, 2.35, 12.73);
+  for (const [z, ry] of [[6.2, PI / 2], [10.4, -PI / 2]]) for (let i = 0; i < 11; i++) { const m = motorSamping(scene, ['#2a3f78', '#c8342c', '#1d1f22', '#2f7f74', '#d9d9de'][(i + (z > 8 ? 2 : 0)) % 5]); m.g.position.set(X - 23 + i * 1.15, 0, z); m.g.scale.setScalar(1.15); m.g.rotation.y = ry; }
+  for (const x of [-23.6, -18, -11.4]) for (const z of [5.2, 11.4]) CY(0.07, 2.6, besi, X + x, 1.3, z); BX(13, 0.12, 6.8, M('#3f7fa8'), X - 17.5, 2.65, 8.3); sign(3, 0.55, 'PARKIR SISWA', '#ffd23f', '#1d2a38', X - 13, 2.4, 11.75);
+  BX(7, 3.4, 5, M('#eef4ea'), X + 19, 1.7, 7.5); BX(7.4, 0.3, 5.4, aksen, X + 19, 3.55, 7.5); SP(1.5, M('#2fa07a', 0.3), X + 19, 3.9, 7.5); CY(0.03, 0.8, M('#e8c25a'), X + 19, 5.6, 7.5); for (const x of [-2.2, 0, 2.2]) { BX(1.3, 2.1, 0.05, x ? kaca : pintu, X + 19 + x, 1.05, 10.02); add(new THREE.CircleGeometry(0.65, 24, 0, PI), x ? kaca : pintu, X + 19 + x, 2.1, 10.04); } sign(3, 0.45, 'MUSALA AL-ILMI', '#135c43', '#ffffff', X + 19, 3.05, 10.05);
+  gerobak(X + 9.5, 15.6, 'CILOK - ES TEH', '#d8641c'); gerobak(X - 10, 15.6, 'BAKSO BAKAR', '#c8342c');
+  for (const [x, z, s] of [[-27, -2, 1.6], [-27, 4, 1.4], [27, -1, 1.6], [27, 5, 1.5], [-12.5, 12.4, 1.1], [13, 12.4, 1.1], [-16.5, -2, 1.1], [-16.5, -19, 1.1], [16.5, -2, 1.1], [16.5, -19, 1.1]]) tree(X + x, z, s);
+  for (const s of [-1, 1]) for (const z of [-6, -13, -20]) { bangku(X + s * 15.6, z, -s * PI / 2); BX(1.6, 0.45, 0.7, M('#c8584a'), X + s * 15.6, 0.22, z + 3); semak(X + s * 15.6, z + 3, 1.6); }
+  // ---- kota Jakarta di sekeliling ----
+  { const fasad = ['#9fb4c8', '#c9b9a0', '#8aa6b4', '#d8d2c4', '#b58f7a'].map(c => tx((g, w, h) => { g.fillStyle = c; g.fillRect(0, 0, w, h); for (let y = 10; y < h; y += 32) for (let x = 8; x < w; x += 32) { g.fillStyle = rnd() < 0.2 ? '#f6e8b0' : '#48637d'; g.fillRect(x, y, 20, 20); } }, 256, 512));
+    const gedung = (x, z, w, h, d) => { const t = fasad[Math.floor(rnd() * 5)]; const m = add(new THREE.BoxGeometry(w, h, d), new THREE.MeshToonMaterial({ gradientMap: ramp, map: t }), X + x, h / 2, z); m.castShadow = false; BX(w * 0.5, 1.2, d * 0.5, M('#8a9098'), X + x, h + 0.6, z); };
+    for (let x = -62; x <= 62; x += 9.5) gedung(x + R(-1.5, 1.5), -56 - R(0, 14), R(5.5, 8), R(14, 40), 6);
+    for (const s of [-1, 1]) for (let z = -38; z < 18; z += 9) gedung(s * R(40, 48), z, 6, R(8, 26), R(5.5, 8)); }
+  // ---- murid ----
+  const bebas = ['diam', 'lirik', 'kiri', 'tas', 'hp', 'lambai']; let k = 0;
+  // kelompok ngobrol di halaman
+  for (const [x, z] of [[-7, -3], [6, -5], [-4, -15], [8, -17], [-12, -9], [12.5, -12], [-8, -21], [4, -21], [-5, 4], [7, 3], [13, 1], [-13, -23], [13, -23], [3, 9], [-7, 10]]) { mur(X + x, z, 'ngobrol', k++); mur(X + x + 1.0, z + 0.05, 'dengar', k++); if (k % 3 === 0) mur(X + x + 2.0, z - 0.3, 'diam', k++); }
+  for (let i = 0; i < 26; i++) mur(X + R(-13, 13), R(-25, -7), bebas[i % 6], k++);
+  for (const x of [-2.6, -1.4, 1.6, 3.2]) mur(X + x, 16, 'tas', k++);
+  // murid di koridor lantai atas
+  for (const [g, w, lantai] of [[belakang, 44, 4], [kiri, 32, 3], [kanan, 32, 3]]) for (let l = 1; l < lantai; l++) for (let x = -w / 2 + 2.5; x < w / 2 - 2; x += R(3.5, 6.5)) { const v = new THREE.Vector3(x, 0, 1.6).applyMatrix4(g.matrixWorld); if (g === kiri && l === 2 && v.z > -9) continue; mur(v.x, v.z, bebas[k % 6], k++, { y: l * FH }); if (rnd() < 0.5) { const u = new THREE.Vector3(x + 0.95, 0, 1.55).applyMatrix4(g.matrixWorld); mur(u.x, u.z, 'ngobrol', k++, { y: l * FH }); } }
+  extra(16, 'diam', X - 6, 0.35, -24.3); extra(17, 'ngobrol', X - 4.5, 0.35, -24.3); extra(16, 'diam', X + 7.6, 0, 13.0); extra(16, 'jual', X + 9.5, 0, 15.1);
 }
-{ const besar = group(); besar.scale.setScalar(K); const orang = new Set(extras.map(e => e.m));
-  for (const o of scene.children.slice(awalHalaman)) { if (o === besar) continue; if (orang.has(o) || o.userData.h) o.position.multiplyScalar(K); else besar.add(o); }
-  for (const e of extras) { e.x *= K; e.y *= K; e.z *= K; } }
 // ---------- koridor ----------
 { const X = KOR; flat(30, 20, '#7faa55', X, -0.09, 0); tiles(X, ['#e8e2d2', '#d9d2c0'], -3.5, -1.2, 20, 26, 0.36, 0.36);
   BX(9, 3.0, 0.15, M('#f6ead0'), X, 1.5, -1.35); BX(9, 0.7, 0.03, M('#2f7f8f'), X, 0.35, -1.26);
@@ -296,19 +313,19 @@ const draw = () => { renderer.setRenderTarget(rt); renderer.render(scene, camera
 // ---------- tokoh ----------
 const raka = actor({ ...RAKA, shirt: '#f6f6f1', pants: '#8b929c', neck: '#c9ccd2', collar: '#ffffff', sma: true, nama: 'RAKA' });
 const VIEWS = [ // [fov, kamera, lihat, posisi Raka [x, z, y] | null]
-  [72, [0.3, 1.7, 5.6], [0, 4.0, -12], [0.45, 2.0]],
-  [62, [21, 22, 27], [-1.2, 0, -6], [0, 2.1]],
-  [66, [1.8, 1.4, 5.0], [-3.4, 3.4, -10], [0.6, 1.4]],
+  [72, [0.2, 1.9, 24.5], [0, 6.6, -20], [0.5, 17.6]],
+  [68, [30, 36, 40], [-1, -1, -12], [0, 0]],
+  [74, [1.6, 1.5, 3.4], [-1.2, 5.6, -26], [0.55, 0.1]],
   [50, [KOR + 1.5, 1.65, 3.9], [KOR - 0.1, 1.15, -0.5], [KOR + 0.1, 0.35]],
   [56, [KLS + 0.9, 2.5, 4.6], [KLS - 0.2, 0.9, -0.9], [KLS + 0.75, 0, 0.89]],
   [62, [KTN - 0.5, 2.0, 6.2], [KTN, 1.05, -0.6], [KTN + 0.1, 0.55]],
-  [68, [-9.6, 2.6, -1.6], [-18, 3.3, -3.5], [-16.95, -3.3, 3.62]],
+  [66, [-22.9, 8.4, -1.4], [-19.4, 6.9, -12], [-22.3, -4.0, 6.6]],
 ];
 window.DUR = VIEWS.length;
 window.frame = t => {
   const i = Math.min(VIEWS.length - 1, Math.round(t)), [fov, p, look, r] = VIEWS[i];
   camera.fov = fov; camera.updateProjectionMatrix(); camera.position.set(...p); camera.lookAt(...look); FOCUS.value = r && i !== 1 ? Math.hypot(p[0] - r[0], p[1] - 1.2 - (i !== 4 && r[2] || 0), p[2] - (i === 4 ? r[2] : r[1])) : Math.hypot(p[0] - look[0], p[1] - look[1], p[2] - look[2]); camera.updateMatrixWorld();
-  sky.position.copy(camera.position); scene.fog.near = 55; scene.fog.far = 160;
+  sky.position.copy(camera.position); sky.scale.setScalar(1.8); scene.fog.near = 70; scene.fog.far = 210;
   const X = look[0]; sun.position.set(X + 14, 28, 18); sun.target.position.set(X, 0, -3); sun.target.updateMatrixWorld();
   poseExtras(0);
   if (r) { const sit = i === 4, ry = r[2] !== undefined && !sit ? r[2] : 0.008; raka.m.visible = true; raka.set({ eyes: 'dot', mouth: 'flat', turn: 0, armL: REST, armR: REST, bag: sit ? 0 : 1, sit }); raka.m.position.set(r[0], sit ? -0.22 : ry, sit ? r[2] : r[1]); raka.m.rotation.y = Math.atan2(camera.position.x - r[0], camera.position.z - (sit ? r[2] : r[1])); } else raka.m.visible = false;
