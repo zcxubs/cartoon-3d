@@ -42,7 +42,52 @@ export const EKSPRESI = {
   happy: { eye: 'happy', brow: [8, 6] }, merem: { eye: 'merem', brow: [4, 4] }, jepit: { eye: 'jepit', brow: [14, -8] }, wide: { eye: 'wide', brow: [20, 14] },
 };
 
+// tampak samping (menghadap kanan; S.side = -1 untuk menghadap kiri)
+function drawSide(g, L, S) {
+  g.save(); g.translate(-OX, -OY); g.lineJoin = 'round'; g.lineCap = 'round';
+  if (S.side < 0) { g.translate(1080, 0); g.scale(-1, 1); }
+  const amt = S.walkAmt || 0, ph = S.walk || 0, kaki = '#1b100b';
+  const shape = (d, fill, lw = 18) => { const p = new Path2D(d); if (fill) { g.fillStyle = fill; g.fill(p); } if (lw) { g.lineWidth = lw; g.strokeStyle = INK; g.stroke(p); } return p; };
+  // kaki: paha + betis dengan lutut menekuk, telapak menghadap depan
+  const leg = (p, hipx) => { const sw = Math.sin(p) * amt, angkat = Math.max(0, Math.cos(p)) * amt;
+    const fx = hipx + sw * 170, fy = 1720 - angkat * 95, kx = (hipx + fx) / 2 + 12 + angkat * 75, ky = 1405 - angkat * 45;
+    line(g, [[hipx, 1080], [kx, ky], [fx, fy]], q => q, 19, kaki); g.beginPath(); g.ellipse(fx + 24, fy + 6, 50, 23, 0, 0, 7); g.fillStyle = kaki; g.fill(); };
+  const arm1 = (p, dx) => { const sw = -Math.sin(p) * amt, hx = 540 + dx + sw * 150, hy = 1030 - Math.abs(sw) * 35; g.beginPath(); g.moveTo(536 + dx, 745); g.quadraticCurveTo(505 + dx + sw * 40, 905, hx, hy); g.lineWidth = 19; g.strokeStyle = INK; g.stroke(); dot(g, hx, hy, 26); };
+  arm1(ph + Math.PI, 14); leg(ph + Math.PI, 562); leg(ph, 522);
+  // ransel di punggung
+  if (S.bag) shape('M470 672 C380 668 318 720 316 830 C314 930 350 985 468 985 Z', '#2f2f36', 16);
+  // badan
+  const body = 'M505 630 C560 622 612 660 636 760 C668 860 680 950 660 1030 C640 1108 590 1125 530 1122 C460 1120 420 1085 418 990 C416 880 430 760 448 700 C462 650 478 634 505 630 Z';
+  g.save(); g.clip(new Path2D(body)); g.fillStyle = L.shirt; g.fillRect(300, 560, 500, 620); g.fillStyle = L.pants; g.fillRect(300, 975, 500, 200);
+  if (L.sma) { g.beginPath(); g.moveTo(596, 690); g.quadraticCurveTo(652, 790, 650, 905); g.lineTo(622, 932); g.quadraticCurveTo(618, 800, 574, 706); g.closePath(); g.fillStyle = L.tie || '#7b838f'; g.fill(); g.lineWidth = 8; g.strokeStyle = INK; g.stroke(); g.fillStyle = '#22222a'; g.fillRect(300, 962, 500, 30); g.fillStyle = '#e8c25a'; g.fillRect(640, 960, 40, 34); }
+  g.restore(); shape(body, null, 22);
+  if (S.bag) for (const [w, c] of [[44, INK], [24, '#3a3a44']]) line(g, [[512, 648], [566, 720], [558, 860], [470, 950]], q => q, w, c);
+  arm1(ph, -8);
+  // kepala dari samping (tanpa telinga)
+  g.save(); g.translate(540, 660); g.rotate(S.tilt || 0); g.translate(-540, -660);
+  const head = 'M540 112 C665 110 748 180 774 280 C792 345 790 395 796 440 C830 468 836 496 800 508 C806 560 790 616 732 646 C676 676 600 680 520 672 C385 660 292 566 290 408 C288 240 392 114 540 112 Z';
+  shape(head, L.skin, 0); g.save(); g.clip(new Path2D(head));
+  shape('M200 40 L860 40 L860 262 C780 268 700 250 650 214 C640 300 604 352 540 384 C520 470 492 560 430 640 L380 760 L200 760 Z', L.hair || HAIR, 0); g.restore();
+  shape(head, null, 24);
+  const eyes = S.eyes || 'dot', ex = 706, ey = 420;
+  const EX = EKSPRESI[eyes] || EKSPRESI.dot;
+  g.beginPath(); g.moveTo(ex - 40, ey - 56 - EX.brow[1] * 0.6); g.lineTo(ex + 46, ey - 62 - EX.brow[0] * 0.6); g.lineWidth = 20; g.strokeStyle = INK; g.stroke();
+  g.lineWidth = 13;
+  if (eyes === 'happy') { g.beginPath(); g.moveTo(ex - 22, ey + 8); g.quadraticCurveTo(ex, ey - 24, ex + 22, ey + 8); g.stroke(); }
+  else if (eyes === 'merem' || (S.blink || 0) > 0.8) { g.beginPath(); g.moveTo(ex - 24, ey - 4); g.quadraticCurveTo(ex, ey + 14, ex + 24, ey - 4); g.stroke(); }
+  else if (eyes === 'wide') { g.beginPath(); g.ellipse(ex, ey, 30, 38, 0, 0, 7); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 9; g.stroke(); dot(g, ex + 8, ey, 10); }
+  else if (EX.eye === 'dot') dot(g, ex + 4, ey, 19);
+  else { g.save(); g.beginPath(); g.rect(ex - 40, ey - 4, 90, 60); g.clip(); dot(g, ex + 4, ey - 3, 23); g.restore(); g.beginPath(); g.moveTo(ex - 28, ey - 4); g.lineTo(ex + 34, ey - 4); g.lineWidth = 14; g.stroke(); }
+  const mouth = S.mouth || 'flat', mx = 718, my = 562; g.lineWidth = 12; g.strokeStyle = INK;
+  if (mouth === 'open' || mouth === 'grin') shape('M678 550 Q722 560 762 548 Q746 600 714 604 Q688 596 678 550 Z', '#4a0f1c', 10);
+  else if (mouth === 'o') { g.beginPath(); g.ellipse(mx + 18, my + 8, 15, 22, 0, 0, 7); g.fillStyle = '#4a0f1c'; g.fill(); g.stroke(); }
+  else if (mouth === 'smile') { g.beginPath(); g.moveTo(mx - 30, my - 6); g.quadraticCurveTo(mx + 6, my + 24, mx + 40, my - 4); g.stroke(); }
+  else { g.beginPath(); g.moveTo(mx - 20, my + 4); g.lineTo(mx + 36, my); g.stroke(); }
+  g.restore(); g.restore();
+}
+
 export function drawChar(g, L, S) {
+  if (S.side) return drawSide(g, L, S);
   const turn = S.turn || 0, A = Math.abs(turn), blink = S.blink || 0;
   g.save(); g.translate(-OX, -OY); g.lineJoin = 'round'; g.lineCap = 'round';
   // kaki + telapak (+ sandal / sepatu bot, satu kaki bisa diangkat)
