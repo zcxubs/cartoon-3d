@@ -87,7 +87,7 @@ export function drawChar(g, L, S) {
     else { g.beginPath(); g.ellipse(fx + s * 14, fy + 6, 40, 23, s * 0.08, 0, 7); g.fillStyle = INK; g.fill();
       if (sd) { g.beginPath(); g.roundRect(fx + s * 16 - 62, fy + 17, 124, 30, 15); g.fillStyle = sd; g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.stroke(); g.beginPath(); g.moveTo(fx + s * 16 - 34, fy + 16); g.lineTo(fx + s * 16, fy - 14); g.lineTo(fx + s * 16 + 34, fy + 16); g.lineWidth = 15; g.strokeStyle = sd; g.stroke(); } }
   }
-  if (S.bag) { const box = (x, y, w, h, rr, c, lw = 14) => { g.beginPath(); g.roundRect(x, y, w, h, rr); g.fillStyle = c; g.fill(); g.lineWidth = lw; g.strokeStyle = INK; g.stroke(); }; if (L.sma) box(352, 690, 376, 290, 95, '#2f2f36'); else { box(325, 660, 430, 400, 110, '#2f2f36'); box(303, 850, 60, 150, 24, '#202026', 11); box(717, 850, 60, 150, 24, '#202026', 11); } }
+  if (S.bag && !(S.back && L.sma)) { const box = (x, y, w, h, rr, c, lw = 14) => { g.beginPath(); g.roundRect(x, y, w, h, rr); g.fillStyle = c; g.fill(); g.lineWidth = lw; g.strokeStyle = INK; g.stroke(); }; if (L.sma) box(352, 690, 376, 290, 95, '#2f2f36'); else { box(325, 660, 430, 400, 110, '#2f2f36'); box(303, 850, 60, 150, 24, '#202026', 11); box(717, 850, 60, 150, 24, '#202026', 11); } }
   if (L.rok && L.long && !L.hijab) { g.beginPath(); g.moveTo(350, 380); g.bezierCurveTo(300, 520, 330, 660, 318, 815); g.quadraticCurveTo(385, 865, 455, 800); g.lineTo(625, 800); g.quadraticCurveTo(695, 865, 762, 815); g.bezierCurveTo(750, 660, 780, 520, 730, 380); g.closePath(); g.fillStyle = L.hair || HAIR; g.fill(); g.lineWidth = 16; g.strokeStyle = INK; g.stroke(); }
   // badan
   g.fillStyle = INK; curve(g, BOUT, B); g.fill();
@@ -106,9 +106,15 @@ export function drawChar(g, L, S) {
     g.beginPath(); g.moveTo(378, 978); g.lineTo(702, 978); g.bezierCurveTo(722, 1060, 540 + w - 12, hem - 150, 540 + w, hem); g.quadraticCurveTo(540, hem + 34, 540 - w, hem); g.bezierCurveTo(540 - w + 12, hem - 150, 358, 1060, 378, 978); g.closePath(); g.fillStyle = L.rok; g.fill(); g.lineWidth = 17; g.strokeStyle = INK; g.stroke();
     for (const k of [-1, 0, 1]) line(g, [[540 + k * 74, 1040], [540 + k * 104, hem - 12]], p => p, 7, 'rgba(27,16,11,0.45)'); }
   if (L.jas) for (const k of [-1, 1]) { g.beginPath(); g.moveTo(540 + k * 48, 652); g.bezierCurveTo(540 + k * 120, 660, 540 + k * 168, 760, 540 + k * 170, 900); g.quadraticCurveTo(540 + k * 165, 1020, 540 + k * 112, 1050); g.lineTo(540 + k * 62, 975); g.lineTo(540 + k * 40, 760); g.closePath(); g.fillStyle = L.jas; g.fill(); g.lineWidth = 12; g.strokeStyle = INK; g.stroke(); }
-  if (S.bag && L.sma) for (const k of [-1, 1]) for (const [w, c] of [[44, INK], [24, '#3a3a44']]) line(g, [[540 + k * 96, 640], [540 + k * 116, 790], [540 + k * 128, 880], [540 + k * 162, 945]], p => p, w, c);
+  if (S.back && L.sma) {
+    line(g, [[402, 978], [678, 978]], p => p, 30, '#22222a');
+    if (S.bag) { const box = (x, y, w, h, rr, c, lw = 14) => { g.beginPath(); g.roundRect(x, y, w, h, rr); g.fillStyle = c; g.fill(); g.lineWidth = lw; g.strokeStyle = INK; g.stroke(); };
+      for (const k of [-1, 1]) for (const [w, c] of [[44, INK], [24, '#3a3a44']]) line(g, [[540 + k * 70, 640], [540 + k * 122, 700], [540 + k * 140, 790]], p => p, w, c);
+      box(392, 668, 296, 290, 95, '#2f2f36'); box(428, 815, 224, 112, 40, '#3a3a44', 11); line(g, [[446, 846], [634, 846]], p => p, 8); }
+  }
+  if (S.bag && L.sma && !S.back) for (const k of [-1, 1]) for (const [w, c] of [[44, INK], [24, '#3a3a44']]) line(g, [[540 + k * 96, 640], [540 + k * 116, 790], [540 + k * 128, 880], [540 + k * 162, 945]], p => p, w, c);
   if (S.bag && !L.sma) for (const k of [-1, 1]) { for (const [w, c] of [[44, INK], [24, '#3a3a44']]) line(g, [[540 + k * 92, 690], [540 + k * 118, 800], [540 + k * 130, 940]], p => p, w, c); g.beginPath(); g.roundRect(540 + k * 130 - 18, 930, 36, 40, 8); g.fillStyle = '#c9ced6'; g.fill(); g.lineWidth = 7; g.strokeStyle = INK; g.stroke(); }
-  if (L.sma) { const box = (x, y, w, h, rr, c, lw = 6) => { g.beginPath(); g.roundRect(x, y, w, h, rr); g.fillStyle = c; g.fill(); g.lineWidth = lw; g.strokeStyle = INK; g.stroke(); };
+  if (L.sma && !S.back) { const box = (x, y, w, h, rr, c, lw = 6) => { g.beginPath(); g.roundRect(x, y, w, h, rr); g.fillStyle = c; g.fill(); g.lineWidth = lw; g.strokeStyle = INK; g.stroke(); };
     g.beginPath(); g.moveTo(520, 705); g.lineTo(562, 705); g.lineTo(552, 735); g.lineTo(574, 890); g.lineTo(541, 935); g.lineTo(508, 890); g.lineTo(530, 735); g.closePath(); g.fillStyle = L.tie || '#7b838f'; g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.stroke();
     box(572, 780, 56, 66, 9, '#f6f6f1', 5); g.beginPath(); g.arc(600, 812, 17, 0, 7); g.fillStyle = '#e8b02c'; g.fill(); g.lineWidth = 6; g.stroke(); box(592, 804, 16, 16, 3, '#8a5a2a', 3);
     box(450, 796, 62, 26, 5, '#1d2a38', 4); if (L.nama) { g.font = '900 18px sans-serif'; g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText(L.nama, 481, 816); }
@@ -146,7 +152,14 @@ export function drawChar(g, L, S) {
   if (S.blush && !S.back) for (const x of [285, 665]) { g.fillStyle = 'rgba(232,80,90,0.6)'; g.beginPath(); g.ellipse(...T([x + turn * 140, 735]), 34, 18, 0, 0, 7); g.fill(); }
   if (L.pin && L.hijab && !S.back) { const [x, y] = T([175 + turn * 60, 800]); for (let k = 0; k < 5; k++) dot(g, x + Math.cos(k * 1.256) * 17, y + Math.sin(k * 1.256) * 17, 12, L.pin); dot(g, x, y, 9, '#ffd23f'); }
   if (S.back) {
-    g.save(); curve(g, OUT, T); g.clip(); poly(g, [[0,0],[1040,0],[1040,1100],[0,1100]], T, L.hijab || L.hair || HAIR); if (!L.hijab) poly(g, [[250,1090],[300,940],[500,985],[700,940],[760,1090]], T, L.skin); line(g, [[300,940],[500,985],[700,940]], T, 9);
+    g.save(); curve(g, OUT, T); g.clip(); poly(g, [[0,0],[1040,0],[1040,1100],[0,1100]], T, L.hijab || L.hair || HAIR);
+    if (L.sma && !L.hijab) {   // tengkuk bulat + pusaran rambut, biar belakang kepala tidak seperti gumpalan
+      const q = (a, b) => g.quadraticCurveTo(...T(a), ...T(b));
+      g.beginPath(); g.moveTo(...T([40, 1150])); g.lineTo(...T([90, 800])); q([200, 930], [360, 885]); q([440, 865], [500, 930]); q([560, 865], [640, 885]); q([800, 930], [910, 800]); g.lineTo(...T([960, 1150])); g.closePath(); g.fillStyle = L.skin; g.fill(); g.lineWidth = 10; g.strokeStyle = INK; g.stroke();
+      g.lineWidth = 14; g.strokeStyle = 'rgba(150,112,88,0.55)';
+      for (const [p0, c, p1] of [[[500, 200], [330, 230], [250, 400]], [[505, 200], [690, 215], [790, 370]], [[500, 205], [470, 330], [360, 500]]]) { g.beginPath(); g.moveTo(...T(p0)); q(c, p1); g.stroke(); }
+    }
+    else if (!L.hijab) { poly(g, [[250,1090],[300,940],[500,985],[700,940],[760,1090]], T, L.skin); line(g, [[300,940],[500,985],[700,940]], T, 9); }
     if (L.cap && !L.hijab) { poly(g, [[0,0],[1040,0],[1040,560],[700,620],[500,635],[300,620],[0,560]], T, L.cap); line(g, [[0,560],[300,620],[500,635],[700,620],[1040,560]], T, 12); line(g, [[510,60],[505,635]], T, 6, '#14141c'); }
     g.restore(); g.lineWidth = 30 * K; g.strokeStyle = INK; curve(g, OUT, T); g.stroke();
     g.restore(); g.restore(); if (up(aL)) arm(g, -1, aL); if (up(aR)) arm(g, 1, aR); g.restore(); return;
