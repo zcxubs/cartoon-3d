@@ -164,7 +164,7 @@ const rumah = (x, z, col, atap) => { BX(1.7, 1.4, 0.3, M(col), x, 0.7, z); BX(0.
 const [YARD, KOR, KLS, KTN] = [0, 300, 340, 380];
 Object.assign(sun.shadow.camera, { left: -48, right: 48, top: 48, bottom: -48, far: 160 }); sun.shadow.camera.updateProjectionMatrix(); sun.shadow.mapSize.set(4096, 4096);
 // seragam untuk orang latar
-for (let i = 0; i < 16; i++) { const cewek = i % 2 === 0; LOOKS[i] = { skin: SKINS[i % 5], shirt: '#f6f6f1', neck: '#c9ccd2', collar: '#ffffff', pants: '#8b929c', sma: true, ...(cewek ? (i % 6 === 4 ? { hair: '#22130d', long: true } : { hijab: '#f4f4f0' }) : { hair: ['#22130d', '#1a1210'][i % 4 === 1 ? 0 : 1], ...(i % 5 === 3 ? { glasses: true } : {}) }) }; }
+for (let i = 0; i < 16; i++) { const cewek = i % 2 === 0; LOOKS[i] = { skin: SKINS[i % 5], shirt: '#f6f6f1', neck: '#c9ccd2', collar: '#ffffff', pants: '#8b929c', sma: true, ...(cewek ? { rok: '#8b929c', ...(i % 6 === 4 ? { hair: '#22130d', long: true } : { hijab: '#f4f4f0' }) } : { hair: ['#22130d', '#1a1210'][i % 4 === 1 ? 0 : 1], ...(i % 5 === 3 ? { glasses: true } : {}) }) }; }
 LOOKS[16] = { skin: '#d9a675', shirt: '#8a5a2a', stripes: '#e8b02c', collar: '#c9a05a', pants: '#3b3b44', hair: '#1a1210', glasses: true, stache: true };
 LOOKS[17] = { skin: '#eec19a', shirt: '#c8842c', flowers: '#ffe8b0', pants: '#4a3a30', hijab: '#2f6a52', glasses: true };
 const mur = (x, z, pose, i, o = {}) => extra(i % 16, pose, x, o.y || 0, z, { S: { bag: i % 3 === 0 ? 1 : 0, ...o.S } });
