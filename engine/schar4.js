@@ -57,6 +57,7 @@ export function drawChar(g, L, S) {
     else { g.beginPath(); g.ellipse(fx + s * 14, fy + 6, 40, 23, s * 0.08, 0, 7); g.fillStyle = INK; g.fill();
       if (sd) { g.beginPath(); g.roundRect(fx + s * 16 - 62, fy + 17, 124, 30, 15); g.fillStyle = sd; g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.stroke(); g.beginPath(); g.moveTo(fx + s * 16 - 34, fy + 16); g.lineTo(fx + s * 16, fy - 14); g.lineTo(fx + s * 16 + 34, fy + 16); g.lineWidth = 15; g.strokeStyle = sd; g.stroke(); } }
   }
+  if (S.bag) { const box = (x, y, w, h, rr, c, lw = 14) => { g.beginPath(); g.roundRect(x, y, w, h, rr); g.fillStyle = c; g.fill(); g.lineWidth = lw; g.strokeStyle = INK; g.stroke(); }; box(325, 660, 430, 400, 110, '#2f2f36'); box(303, 850, 60, 150, 24, '#202026', 11); box(717, 850, 60, 150, 24, '#202026', 11); }
   // badan
   g.fillStyle = INK; curve(g, BOUT, B); g.fill();
   g.save(); curve(g, BIN, B); g.clip();
@@ -70,10 +71,13 @@ export function drawChar(g, L, S) {
   line(g, [[130, 794], [450, 788], [760, 774]], B, 9);
   if (L.flowers) for (let i = 0; i < 22; i++) { const x = 170 + (i * 137) % 560, y = 160 + (i * 211) % 820; for (let k = 0; k < 4; k++) dot(g, ...B([x + Math.cos(k * 1.57) * 20, y + Math.sin(k * 1.57) * 20]), 7, L.flowers); dot(g, ...B([x, y]), 5, '#f6d24a'); }
   g.restore();
+  if (S.bag) for (const k of [-1, 1]) { for (const [w, c] of [[44, INK], [24, '#3a3a44']]) line(g, [[540 + k * 92, 690], [540 + k * 118, 800], [540 + k * 130, 940]], p => p, w, c); g.beginPath(); g.roundRect(540 + k * 130 - 18, 930, 36, 40, 8); g.fillStyle = '#c9ced6'; g.fill(); g.lineWidth = 7; g.strokeStyle = INK; g.stroke(); }
   const aL = S.armL || REST, aR = S.armR || REST;
   const up = a => a.h[1] < 700;
   if (S.phone) { g.save(); g.translate(540, 865); g.rotate(-0.04); g.beginPath(); g.roundRect(-62, -108, 124, 216, 18); g.fillStyle = '#16161c'; g.fill(); g.fillStyle = '#f4f6f8'; g.fillRect(-52, -92, 104, 182); g.fillStyle = S.phone === 'ok' ? '#22a05a' : '#2f6fe0'; g.fillRect(-52, -92, 104, 40); g.fillStyle = '#c4c8d0'; for (let i = 0; i < 4; i++) g.fillRect(-40, -34 + i * 24, 80, 9); g.fillStyle = S.phone === 'ok' ? '#22a05a' : '#f08a1c'; g.fillRect(-40, 62, 80, 22); g.restore(); }
   if (!up(aL)) arm(g, -1, aL); if (!up(aR)) arm(g, 1, aR);
+  if (S.kardus) { const x = 540 - aL.h[0], y = aL.h[1]; line(g, [[x - 60, y + 70], [x, y], [x + 60, y + 70]], p => p, 10, '#d8342a'); g.beginPath(); g.roundRect(x - 125, y + 62, 250, 190, 12); g.fillStyle = '#cf9c5e'; g.fill(); g.lineWidth = 14; g.strokeStyle = INK; g.stroke(); line(g, [[x, y + 62], [x, y + 252]], p => p, 12, '#d8342a'); line(g, [[x - 125, y + 150], [x + 125, y + 150]], p => p, 12, '#d8342a'); g.fillStyle = '#d8342a'; g.fillRect(x - 28, y + 136, 56, 28); g.font = '900 34px sans-serif'; g.fillStyle = INK; g.textAlign = 'center'; g.fillText('OLEH2', x - 62, y + 216); }
+  if (S.kresek) { const x = 540 + aR.h[0], y = aR.h[1]; line(g, [[x - 40, y + 60], [x, y], [x + 40, y + 60]], p => p, 9); g.beginPath(); g.moveTo(x - 52, y + 52); g.bezierCurveTo(x - 100, y + 190, x + 100, y + 190, x + 52, y + 52); g.quadraticCurveTo(x, y + 76, x - 52, y + 52); g.fillStyle = '#eef0f2'; g.fill(); g.lineWidth = 11; g.strokeStyle = INK; g.stroke(); g.fillStyle = '#3f8a3a'; g.fillRect(x - 36, y + 90, 72, 48); g.lineWidth = 7; g.strokeRect(x - 36, y + 90, 72, 48); }
   // kepala
   g.save(); g.translate(540, 660); g.rotate(turn * 0.045 + (S.tilt || 0)); g.translate(-540, -660);
   g.fillStyle = HAIR; curve(g, OUT, T); g.fill();
