@@ -352,6 +352,12 @@ const rumah = (x, z, col, atap) => { BX(1.7, 1.4, 0.3, M(col), x, 0.7, z); BX(0.
   const straps = [];
   for (const z of [-0.45, 0.25]) for (let i = -5; i <= 5; i++) { const g = group(X + i * 0.36 + (z > 0 ? 0.18 : 0), 2.3, z); BX(0.035, 0.24, 0.012, M('#3a4048'), 0, -0.12, 0, g); add(new THREE.TorusGeometry(0.062, 0.016, 8, 20), ora, 0, -0.3, 0, g); straps.push(g); }
   window.STRAPS = straps;
+  // gerbong tertutup: langit-langit, sambungan dinding atas, dinding ujung, lampu
+  const plafon = new THREE.MeshBasicMaterial({ color: '#cfcabb' }), atas = new THREE.MeshBasicMaterial({ color: '#b9b4a6' }), neon = new THREE.MeshBasicMaterial({ color: '#fffbe6' });
+  const tutup = (w, h, d, m, x, y, z) => { const o = add(new THREE.BoxGeometry(w, h, d), m, X + x, y, z); o.castShadow = o.receiveShadow = false; return o; };
+  tutup(8, 0.08, 7.4, plafon, 0, 2.94, 2.9); tutup(8, 0.1, 0.06, atas, 0, 2.86, -0.76);
+  for (const x of [-3.45, 3.45]) { BX(2.3, 2.95, 0.1, M('#d9d4c4'), X + x, 1.475, -0.8); BX(0.7, 1.95, 0.02, M('#8a9098'), X + x, 0.98, -0.74); BX(0.45, 0.6, 0.02, M('#35506e'), X + x, 1.45, -0.725); }
+  for (const x of [-2.2, -0.75, 0.75, 2.2]) tutup(0.9, 0.03, 0.16, neon, x, 2.89, -0.3);
   for (const x of [-1.22, 1.55]) CY(0.022, 2.6, bar, X + x, 1.3, -0.28);
   for (const x of [-1.6, -1.05, 1.0, 1.55]) koper(X + x, -0.62, ['#c8342c', '#2f8fd8', '#35a860', '#7544c4'][Math.floor(rnd() * 4)], 0.6), 0;
   for (let i = 0; i < 7; i++) kotak(X - 1.3 + i * 0.42 + (i % 2) * 0.05, 2.47, -0.62, 0.55 + (i % 3) * 0.12);
