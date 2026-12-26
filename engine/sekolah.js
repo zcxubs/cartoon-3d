@@ -183,7 +183,7 @@ const bangku = (x, z, ry = 0) => { const g = group(x, 0, z); g.rotation.y = ry; 
   tiles(X, ['#cbc7bf', '#c3beb4', '#d2cec5'], -29.5, -37, 60, 52, 1, 1); flat(60, 52, '#b4afa5', X, -0.008, -11.5);
   flat(140, 1.8, '#c9c4ba', X, -0.02, 15.6); flat(140, 8, '#575c65', X, -0.02, 20.5); for (let x = -60; x < 60; x += 3) flat(1.4, 0.16, '#f4f2ea', X + x, -0.01, 20.5);
   // ---- blok kelas bertingkat: muka di z lokal 0, koridor ke +z ----
-  const blok = (px, pz, ry, w, lantai, kelas) => { const g = group(px, 0, pz); g.rotation.y = ry; g.updateMatrixWorld(true);
+  const blok = (px, pz, ry, w, lantai, kelas, r0 = -w / 2, r1 = w / 2) => { const g = group(px, 0, pz); g.rotation.y = ry; g.updateMatrixWorld(true);
     const n = Math.floor(w / 3.6), sw = w / n, posts = [], H = lantai * FH;
     BX(w, H, 6, dinding, 0, H / 2, -3, g);
     for (let l = 0; l < lantai; l++) { const y = l * FH;
@@ -191,14 +191,14 @@ const bangku = (x, z, ry = 0) => { const g = group(x, 0, z); g.rotation.y = ry; 
         BX(1.1, 2.3, 0.05, pintu, x - 0.95, y + 1.15, 0.02, g); SP(0.04, M('#e8c25a'), x - 0.55, y + 1.1, 0.07, g);
         BX(1.75, 1.25, 0.04, lis, x + 0.62, y + 1.65, 0.02, g); BX(1.63, 1.13, 0.02, kaca, x + 0.62, y + 1.65, 0.05, g); for (const a of [-0.28, 0.28]) BX(0.04, 1.13, 0.02, lis, x + 0.62 + a, y + 1.65, 0.07, g); BX(1.63, 0.04, 0.02, lis, x + 0.62, y + 1.85, 0.07, g);
         sign(0.8, 0.26, kelas + ' ' + (l * n + i + 1), '#ffffff', '#1d2a38', x - 0.95, y + 2.6, 0.06, g); }
-      if (l) { BX(w, 0.22, 2.3, lis, 0, y - 0.11, 1.15, g); BX(w, 0.32, 0.1, aksen, 0, y + 0.05, 2.3, g); BX(w, 0.08, 0.1, lis, 0, y + 0.95, 2.3, g); for (let x = -w / 2 + 0.1; x < w / 2; x += 0.28) posts.push([x, y + 0.56, 2.3]); }
+      if (l) { BX(w, 0.22, 2.3, lis, 0, y - 0.11, 1.15, g); BX(r1 - r0, 0.32, 0.1, aksen, (r0 + r1) / 2, y + 0.05, 2.3, g); BX(r1 - r0, 0.08, 0.1, lis, (r0 + r1) / 2, y + 0.95, 2.3, g); for (let x = r0 + 0.1; x < r1; x += 0.28) posts.push([x, y + 0.56, 2.3]); }
       for (let i = 0; i <= n; i++) BX(0.24, FH, 0.24, lis, -w / 2 + i * sw, y + FH / 2, 2.2, g); }
-    jeruji(posts, 0.022, 0.74, aksen, g);
+    jeruji(posts, 0.022, 0.74, aksen, g); for (const x of [r0, r1]) BX(0.24, H, 0.24, lis, x, H / 2, 2.2, g);
     BX(w, 0.35, 2.5, aksen, 0, H + 0.05, 1.15, g); BX(w, 0.04, 2.3, lis, 0, H - 0.14, 1.1, g); roof(w + 0.6, 9, 0.24, 0, H + 0.3, 2.7, g);
     return g; };
-  const belakang = blok(X, -32, 0, 44, 4, 'XII'), kiri = blok(X - 24, -13, PI / 2, 32, 3, 'X'), kanan = blok(X + 24, -13, -PI / 2, 32, 3, 'XI');
-  // menara tangga di sudut
-  for (const s of [-1, 1]) { BX(5.6, 4 * FH + 1.2, 6, M('#1f7a5a'), X + s * 24.6, (4 * FH + 1.2) / 2, -32.6); for (let l = 0; l < 4; l++) for (const a of [-1.1, 0, 1.1]) BX(0.6, 1.9, 0.05, kaca, X + s * 24.6 + a, l * FH + 1.7, -29.56); BX(6, 0.3, 6.4, lis, X + s * 24.6, 4 * FH + 1.35, -32.6); CY(1.0, 1.5, M('#e8781c'), X + s * 24.6, 4 * FH + 2.4, -33); }
+  // bentuk U menyambung: koridor belakang dan sayap bertemu di sudut pada tiap lantai
+  const belakang = blok(X, -32, 0, 48, 4, 'XII', -21.8, 21.8), kiri = blok(X - 24, -14.5, PI / 2, 35, 4, 'X', -17.5, 15.3), kanan = blok(X + 24, -14.5, -PI / 2, 35, 4, 'XI', -15.3, 17.5);
+  for (const s of [-1, 1]) { BX(6, 4 * FH, 6, dinding, X + s * 27, 2 * FH, -35); BX(6, 0.35, 6, aksen, X + s * 27, 4 * FH + 0.05, -35); roof(6.6, 9, 0.24, X + s * 27.1, 4 * FH + 0.3, -29.4); }
   // ---- gedung utama di tengah ----
   { const H = 4 * FH, z = -28.6; BX(12, H + 1.8, 2.6, M('#fff6e2'), X, (H + 1.8) / 2, z); BX(12.6, 0.4, 3.2, aksen, X, H + 1.95, z); roof(13, 6, 0.42, X, H + 2.2, z + 1.9);
     for (const x of [-6.2, -3.6, 3.6, 6.2]) BX(0.6, H + 1.8, 0.5, aksen, X + x, (H + 1.8) / 2, z + 1.4);
@@ -224,7 +224,7 @@ const bangku = (x, z, ry = 0) => { const g = group(x, 0, z); g.rotation.y = ry; 
   for (const x of [-23.6, -18, -11.4]) for (const z of [5.2, 11.4]) CY(0.07, 2.6, besi, X + x, 1.3, z); BX(13, 0.12, 6.8, M('#3f7fa8'), X - 17.5, 2.65, 8.3); sign(3, 0.55, 'PARKIR SISWA', '#ffd23f', '#1d2a38', X - 13, 2.4, 11.75);
   BX(7, 3.4, 5, M('#eef4ea'), X + 19, 1.7, 7.5); BX(7.4, 0.3, 5.4, aksen, X + 19, 3.55, 7.5); SP(1.5, M('#2fa07a', 0.3), X + 19, 3.9, 7.5); CY(0.03, 0.8, M('#e8c25a'), X + 19, 5.6, 7.5); for (const x of [-2.2, 0, 2.2]) { BX(1.3, 2.1, 0.05, x ? kaca : pintu, X + 19 + x, 1.05, 10.02); add(new THREE.CircleGeometry(0.65, 24, 0, PI), x ? kaca : pintu, X + 19 + x, 2.1, 10.04); } sign(3, 0.45, 'MUSALA AL-ILMI', '#135c43', '#ffffff', X + 19, 3.05, 10.05);
   gerobak(X + 9.5, 15.6, 'CILOK - ES TEH', '#d8641c'); gerobak(X - 10, 15.6, 'BAKSO BAKAR', '#c8342c');
-  for (const [x, z, s] of [[-27, -2, 1.6], [-27, 4, 1.4], [27, -1, 1.6], [27, 5, 1.5], [-12.5, 12.4, 1.1], [13, 12.4, 1.1], [-16.5, -2, 1.1], [-16.5, -19, 1.1], [16.5, -2, 1.1], [16.5, -19, 1.1]]) tree(X + x, z, s);
+  for (const [x, z, s] of [[-27, 4, 1.4], [27, 5, 1.5], [-12.5, 12.4, 1.1], [13, 12.4, 1.1], [-16.5, -2, 1.1], [-16.5, -19, 1.1], [16.5, -2, 1.1], [16.5, -19, 1.1]]) tree(X + x, z, s);
   for (const s of [-1, 1]) for (const z of [-6, -13, -20]) { bangku(X + s * 15.6, z, -s * PI / 2); BX(1.6, 0.45, 0.7, M('#c8584a'), X + s * 15.6, 0.22, z + 3); semak(X + s * 15.6, z + 3, 1.6); }
   // ---- kota Jakarta di sekeliling ----
   { const fasad = ['#9fb4c8', '#c9b9a0', '#8aa6b4', '#d8d2c4', '#b58f7a'].map(c => tx((g, w, h) => { g.fillStyle = c; g.fillRect(0, 0, w, h); for (let y = 10; y < h; y += 32) for (let x = 8; x < w; x += 32) { g.fillStyle = rnd() < 0.2 ? '#f6e8b0' : '#48637d'; g.fillRect(x, y, 20, 20); } }, 256, 512));
@@ -238,7 +238,7 @@ const bangku = (x, z, ry = 0) => { const g = group(x, 0, z); g.rotation.y = ry; 
   for (let i = 0; i < 26; i++) mur(X + R(-13, 13), R(-25, -7), bebas[i % 6], k++);
   for (const x of [-2.6, -1.4, 1.6, 3.2]) mur(X + x, 16, 'tas', k++);
   // murid di koridor lantai atas
-  for (const [g, w, lantai] of [[belakang, 44, 4], [kiri, 32, 3], [kanan, 32, 3]]) for (let l = 1; l < lantai; l++) for (let x = -w / 2 + 2.5; x < w / 2 - 2; x += R(3.5, 6.5)) { const v = new THREE.Vector3(x, 0, 1.6).applyMatrix4(g.matrixWorld); if (g === kiri && l === 2 && v.z > -9) continue; mur(v.x, v.z, bebas[k % 6], k++, { y: l * FH }); if (rnd() < 0.5) { const u = new THREE.Vector3(x + 0.95, 0, 1.55).applyMatrix4(g.matrixWorld); mur(u.x, u.z, 'ngobrol', k++, { y: l * FH }); } }
+  for (const [g, w, lantai] of [[belakang, 44, 4], [kiri, 35, 4], [kanan, 35, 4]]) for (let l = 1; l < lantai; l++) for (let x = -w / 2 + 2.5; x < w / 2 - 2; x += R(3.5, 6.5)) { const v = new THREE.Vector3(x, 0, 1.6).applyMatrix4(g.matrixWorld); if (g === kiri && l === 2 && v.z > -9) continue; mur(v.x, v.z, bebas[k % 6], k++, { y: l * FH }); if (rnd() < 0.5) { const u = new THREE.Vector3(x + 0.95, 0, 1.55).applyMatrix4(g.matrixWorld); mur(u.x, u.z, 'ngobrol', k++, { y: l * FH }); } }
   extra(16, 'diam', X - 6, 0.35, -24.3); extra(17, 'ngobrol', X - 4.5, 0.35, -24.3); extra(16, 'diam', X + 7.6, 0, 13.0); extra(16, 'jual', X + 9.5, 0, 15.1);
 }
 // ---------- koridor ----------
@@ -320,6 +320,7 @@ const VIEWS = [ // [fov, kamera, lihat, posisi Raka [x, z, y] | null]
   [56, [KLS + 0.9, 2.5, 4.6], [KLS - 0.2, 0.9, -0.9], [KLS + 0.75, 0, 0.89]],
   [62, [KTN - 0.5, 2.0, 6.2], [KTN, 1.05, -0.6], [KTN + 0.1, 0.55]],
   [66, [-22.9, 8.4, -1.4], [-19.4, 6.9, -12], [-22.3, -4.0, 6.6]],
+  [62, [-2, 24, -6], [-21, 7, -30], null],
 ];
 window.DUR = VIEWS.length;
 window.frame = t => {
