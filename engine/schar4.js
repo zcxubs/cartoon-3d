@@ -46,7 +46,8 @@ export function drawChar(g, L, S) {
   const turn = S.turn || 0, A = Math.abs(turn), blink = S.blink || 0;
   g.save(); g.translate(-OX, -OY); g.lineJoin = 'round'; g.lineCap = 'round';
   // kaki + telapak (+ sandal / sepatu bot, satu kaki bisa diangkat)
-  for (const s of [-1, 1]) {
+  if (S.sit) for (const s of [-1, 1]) { line(g, [[540 + s * 62, 1086], [540 + s * 150, 1150], [540 + s * 138, 1440]], p => p, 18); g.beginPath(); g.ellipse(540 + s * 152, 1446, 40, 23, s * 0.08, 0, 7); g.fillStyle = INK; g.fill(); }
+  else for (const s of [-1, 1]) {
     const ph = (S.walk || 0) + (s > 0 ? Math.PI : 0), amt = S.walkAmt || 0, up2 = s > 0 ? (S.lift || 0) : 0;
     const fx = 540 + s * 66 + Math.sin(ph) * 62 * amt + up2 * 70, fy = 1720 - Math.max(0, Math.cos(ph)) * 55 * amt - up2 * 230;
     if (up2 > 0.02) line(g, [[540 + s * 62, 1086], [540 + s * 70 + up2 * 140, 1400 - up2 * 90], [fx, fy]], p => p, 18);
@@ -120,6 +121,7 @@ export function drawChar(g, L, S) {
     else if (k === 'jepit') { g.beginPath(); g.moveTo(x + s * 26 * far, y - 20); g.lineTo(x - s * 18 * far, y); g.lineTo(x + s * 26 * far, y + 20); g.lineWidth = 12; g.lineJoin = 'round'; g.stroke(); }
     else if (k === 'wide') { g.beginPath(); g.arc(x, y, 43 * far, 0, 7); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 9; g.stroke(); dot(g, x - s * 4 + turn * 8, y, 10 * far); }
   }
+  if (S.tear) for (const e of [[340, 632], [594, 622]]) { const [x, y] = T(F(e)); g.lineWidth = 9; g.strokeStyle = '#8fd4f4'; g.beginPath(); g.moveTo(x, y + 22); g.lineTo(x, y + 22 + 80 * S.tear); g.stroke(); const d = y + 34 + 80 * S.tear; g.beginPath(); g.moveTo(x, d - 26); g.quadraticCurveTo(x + 20, d + 8, x, d + 12); g.quadraticCurveTo(x - 20, d + 8, x, d - 26); g.fillStyle = '#8fd4f4'; g.fill(); g.lineWidth = 5; g.strokeStyle = INK; g.stroke(); }
   if (L.glasses) { g.lineWidth = 9; g.strokeStyle = INK; for (const e of [[340,620],[594,610]]) { const [x, y] = T(F(e)); g.beginPath(); g.ellipse(x, y, 46, 46, 0, 0, 7); g.stroke(); } g.beginPath(); g.moveTo(T(F([340,620]))[0] + 46, T(F([340,620]))[1] - 6); g.lineTo(T(F([594,610]))[0] - 46, T(F([594,610]))[1] - 6); g.stroke(); }
   if (S.marah) { const [x, y] = T([835 + turn * 60, 300]); g.save(); g.translate(x, y); for (let k = 0; k < 4; k++) { g.rotate(Math.PI / 2); g.beginPath(); g.moveTo(7, -28); g.quadraticCurveTo(7, -7, 28, -7); g.lineWidth = 15; g.strokeStyle = '#fff'; g.stroke(); g.lineWidth = 8; g.strokeStyle = '#e02b35'; g.stroke(); } g.restore(); }
   if (S.sweat) { const [x, y] = T([855 + turn * 60, 470]); g.beginPath(); g.moveTo(x, y - 46); g.quadraticCurveTo(x + 34, y + 12, x, y + 20); g.quadraticCurveTo(x - 34, y + 12, x, y - 46); g.fillStyle = '#8fd4f4'; g.fill(); g.lineWidth = 7; g.strokeStyle = INK; g.stroke(); }
